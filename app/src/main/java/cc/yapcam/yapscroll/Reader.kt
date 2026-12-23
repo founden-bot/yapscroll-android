@@ -43,7 +43,12 @@ class Reader(val script: Script) : Listener.Events {
     var followed = false
         private set
 
+    /** Whether the video went without sound for a moment in this run. */
+    var silenced = false
+        private set
+
     private var listener: Listener? = null
+    private var video: Voice? = null
     private var speaking = false
     private var firstWords = 0L
     private var layout: StaticLayout? = null
@@ -141,7 +146,7 @@ class Reader(val script: Script) : Listener.Events {
     fun start(ear: Ear?) {
         stop()
         if (ended || place >= words) seek(0)
-        followed = false; slow = false; running = true; firstWords = 0
+        followed = false; slow = false; silenced = false; video = null; running = true; firstWords = 0
         if (ear != null) { hearing = if (ear.folder == null) Hearing.SPEAKING_ONLY else Hearing.OPENING; speaking = false; listener = Listener(ear.folder, this) }
     }
 
@@ -157,6 +162,18 @@ class Reader(val script: Script) : Listener.Events {
     fun stop() {
         listener?.stop(); listener = null
         running = false; speaking = false; hearing = Hearing.OFF
+    }
+
+    /**
+     * The video's own sound goes before the listening. A phone that cannot give its microphone to both (some with Android 10)
+     * moves the text at the reader's speed instead, by how loud the video's sound is.
+     */
+    fun videoSound(kept: Boolean, peak: Double) {
+        if (!running || listener == null) return
+        if (!kept) silenced = true
+        if (video == null && (!kept || hearing == Hearing.CLOSED)) { listener?.stop(); video = Voice(); hearing = Hearing.SPEAKING_ONLY }
+        // The peak of speech is about four times its mean level.
+        video?.let { speaking = it.hears(peak / 4, SystemClock.elapsedRealtime()) }
     }
 
     class Ear(val folder: java.io.File?)

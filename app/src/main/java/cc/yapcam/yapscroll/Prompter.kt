@@ -16,6 +16,7 @@ import androidx.camera.video.MediaStoreOutputOptions
 import androidx.camera.video.Quality
 import androidx.camera.video.QualitySelector
 import androidx.camera.video.Recording
+import androidx.camera.video.AudioStats
 import androidx.camera.video.VideoRecordEvent
 import androidx.camera.view.CameraController
 import androidx.camera.view.LifecycleCameraController
@@ -192,14 +193,19 @@ fun Prompter(activity: MainActivity) {
         val into = MediaStoreOutputOptions.Builder(context.contentResolver, MediaStore.Video.Media.EXTERNAL_CONTENT_URI).setContentValues(values).build()
         take = null; failed = false; seconds = 0
         val voice = options.voice
+        var going = false
         recording = runCatching {
             controller.startRecording(into, AudioConfig.create(microphone), ContextCompat.getMainExecutor(context)) { event ->
                 when (event) {
-                    // The script waits for the camera: whoever starts to speak now is in the video from the first word.
-                    is VideoRecordEvent.Start -> { counting = 0; begin() }
                     is VideoRecordEvent.Status -> {
-                        seconds = event.recordingStats.recordedDurationNanos / 1_000_000_000
                         val sound = event.recordingStats.audioStats.audioState
+                        // The script waits for the first picture and sound in the file: whoever starts to speak now is in the video from the
+                        // first word. The listening opens the microphone second, since Android 10 may keep it from whoever comes later.
+                        if (event.recordingStats.recordedDurationNanos > 0) {
+                            if (!going) { going = true; counting = 0; begin() }
+                            else if (sound != AudioStats.AUDIO_STATE_DISABLED) reader.videoSound(sound != AudioStats.AUDIO_STATE_SOURCE_SILENCED, event.recordingStats.audioStats.audioAmplitude)
+                        }
+                        seconds = event.recordingStats.recordedDurationNanos / 1_000_000_000
                         if (sound != soundState) { soundState = sound; android.util.Log.i(Listener.TAG, "the video's sound: state $sound") }
                     }
                     is VideoRecordEvent.Finalize -> {

@@ -197,12 +197,15 @@ class Walk {
         find("timer", 20_000)
         SystemClock.sleep(6000)
         val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
+        val lost = reader().silenced; val hearing = reader().hearing
         find("record").click()
         find("saved")
-        say("both microphones: $now (source, silenced), ${read / 16000f} s heard")
-        assertEquals("two are open: $now", 2, now.size)
+        say("both microphones: $now (source, silenced), ${read / 16000f} s heard, $hearing, the video's sound was lost: $lost")
+        assertTrue("the video lost its sound", !lost)
         assertTrue("one is silenced: $now", now.none { it.second })
-        assertTrue("only ${read / 16000f} s were heard", read > 16000 * 5)
+        // Android 10 may give the microphone to the video alone; the text then moves by the video's sound.
+        if (android.os.Build.VERSION.SDK_INT >= 30) assertEquals("two are open: $now", 2, now.size)
+        assertTrue("only ${read / 16000f} s were heard", read > 16000 * 5 || (android.os.Build.VERSION.SDK_INT < 30 && hearing == Reader.Hearing.SPEAKING_ONLY))
         assertEquals(before.size + 1, videos().size)
     }
 

@@ -21,6 +21,18 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
+/** Tells someone speaking from the room around them, by loudness alone. */
+class Voice {
+    private var floor = 0.004
+    private var last = 0L
+    fun hears(level: Double, now: Long): Boolean {
+        // The room's own sound is the quietest of the last while; a voice stands clear above it.
+        floor = if (level < floor) level * 0.5 + floor * 0.5 else min(0.03, floor * 1.004)
+        if (level > max(0.006, floor * 3.2)) last = now
+        return last > 0 && now - last < 450
+    }
+}
+
 /**
  * Listens to the reader on the phone itself. With the language's speech files it says which words it hears; without
  * them it says only whether someone is speaking, so the script can still move at the reader's speed and wait in a pause.
@@ -58,24 +70,24 @@ class Listener(private val folder: File?, private val events: Events) {
         // Getting ready to hear words can take a few seconds; the microphone is already open, so nothing said is lost: it is caught up right after.
         val ear = folder?.let { dir -> thread(name = "ear") { runCatching { ready(dir) { hear(it, queue) } }.onFailure { android.util.Log.e(TAG, "speech files", it); say { withoutWords(Why.FAILED) } } } }
         val samples = ShortArray(RATE / 10)
-        var floor = 0.004
-        var last = 0L
+        val ears = Voice()
         var speaking = false
+        var spoken = false
         try {
             while (running) {
                 val n = sound.read(samples)
                 if (n <= 0) { if (n < 0) { say { closed() }; break } else continue }
                 val part = FloatArray(n) { samples[it] / 32768f }
-                if (ear != null) queue.offer(part)
                 var sum = 0.0
                 for (x in part) sum += x * x
-                val level = sqrt(sum / n)
-                // The room's own sound is the quietest of the last while; a voice stands clear above it.
-                floor = if (level < floor) level * 0.5 + floor * 0.5 else min(0.03, floor * 1.004)
-                val now = SystemClock.elapsedRealtime()
-                if (level > max(0.006, floor * 3.2)) last = now
-                val voice = last > 0 && now - last < 450
+                val voice = ears.hears(sqrt(sum / n), SystemClock.elapsedRealtime())
                 if (voice != speaking) { speaking = voice; say { speaking(voice) } }
+                if (ear != null) {
+                    // Until the first word there is nothing to catch up with but the last second.
+                    if (voice) spoken = true
+                    if (!spoken) while (queue.size > 9) queue.poll()
+                    queue.offer(part)
+                }
             }
         } finally {
             running = false
