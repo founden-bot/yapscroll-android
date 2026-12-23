@@ -354,19 +354,18 @@ class Walk {
     /** The phone's own camera app films with sound while the script runs over it. */
     @Test fun theCameraAppKeepsItsSoundUnderTheWindow() {
         shell("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
-        val intent = Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val camera = context.packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName
-        org.junit.Assume.assumeTrue("no camera app on this phone: $camera", camera != null && camera != "android")
+        // Asked by the shell: an app itself does not see which others are there. Every phone image of these tests has a camera app.
+        val answer = shell("cmd package resolve-activity --brief -a android.media.action.VIDEO_CAMERA")
+        val camera = answer.lineSequence().map { it.trim() }.lastOrNull { "/" in it }?.substringBefore("/") ?: error("no camera app on this phone: $answer")
         for (p in listOf("CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_MEDIA_VIDEO", "READ_MEDIA_IMAGES")) shell("pm grant $camera android.permission.$p")
         script("Over the camera", (1..200).joinToString(" ") { "word$it" })
         find("float").click(); find("float-play")
-        context.startActivity(intent); SystemClock.sleep(6000); shot("camera-app")
+        say(shell("am start -a android.media.action.VIDEO_CAMERA").trim()); SystemClock.sleep(6000); shot("camera-app")
         repeat(3) { device.findObject(By.res("$camera:id/confirm_button") )?.click(); SystemClock.sleep(500) }
         find("float-play").click(); SystemClock.sleep(4000)
-        val shutter = device.findObject(By.res("$camera:id/shutter_button"))
-        org.junit.Assume.assumeTrue("$camera has no button this test knows", shutter != null)
+        val shutter = device.findObject(By.res("$camera:id/shutter_button")) ?: run { shot("no-shutter"); error("$camera has no button this test knows") }
         val from = float().reader.place
-        shutter!!.click(); SystemClock.sleep(4000)
+        shutter.click(); SystemClock.sleep(4000)
         val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
         SystemClock.sleep(3000); shot("camera-app-films")
         val to = float().reader.place

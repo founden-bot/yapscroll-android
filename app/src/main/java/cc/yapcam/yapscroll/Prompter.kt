@@ -86,6 +86,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -109,6 +111,7 @@ object Stage { var picture by mutableStateOf<android.graphics.Bitmap?>(null) }
 /** What the last finished take left behind. */
 class Take(val uri: Uri, val followed: Boolean)
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun Prompter(activity: MainActivity) {
     val context = LocalContext.current
@@ -340,7 +343,8 @@ fun Prompter(activity: MainActivity) {
             dismissButton = { TextButton({ askFetch = null; then() }) { Text(stringResource(R.string.not_now)) } })
     }
     askFloat?.let { go ->
-        AlertDialog({ askFloat = null }, containerColor = Card, title = { Text(stringResource(R.string.float_over)) }, text = { Text(stringResource(R.string.float_how, stringResource(R.string.app_name)), Modifier.testTag("float-how"), color = Color.White) },
+        // A dialog is a window of its own, which does not take over that tags count as resource ids.
+        AlertDialog({ askFloat = null }, Modifier.semantics { testTagsAsResourceId = true }, containerColor = Card, title = { Text(stringResource(R.string.float_over)) }, text = { Text(stringResource(R.string.float_how, stringResource(R.string.app_name)), Modifier.testTag("float-how"), color = Color.White) },
             confirmButton = { TextButton(go, Modifier.testTag("float-go")) { Text(stringResource(R.string.go_on)) } }, dismissButton = { TextButton({ askFloat = null }) { Text(stringResource(R.string.not_now)) } })
     }
     if (settings) SettingsSheet(activity, script, language) { settings = false }
