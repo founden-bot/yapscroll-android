@@ -40,7 +40,7 @@ class Walk {
     private fun find(tag: String, wait: Long = 12_000): UiObject2 = device.wait(Until.findObject(By.res(tag)), wait) ?: run { shot("missing-$tag"); error("no $tag on screen") }
     private fun gone(tag: String) = assertTrue("$tag stays", device.wait(Until.gone(By.res(tag)), 8000))
     private fun <T> main(what: () -> T): T { var out: Result<T>? = null; test.runOnMainSync { out = runCatching(what) }; return out!!.getOrThrow() }
-    private fun activity(): MainActivity = main { ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(LifeStage.RESUMED).first() as MainActivity }
+    private fun activity(): MainActivity = shown()
 
     /** A recording read out at the speed it was spoken, starting when the app opens its microphone. */
     private class Recording(bytes: ByteArray) : Listener.Sound {
@@ -207,5 +207,14 @@ class Walk {
         assertNotNull(find("buy"))
         main { Shop.of(context).plans = emptyList() }
         device.pressBack()
+    }
+
+    companion object {
+        /** The app's screen as it is now. */
+        fun shown(): MainActivity {
+            lateinit var it: MainActivity
+            InstrumentationRegistry.getInstrumentation().runOnMainSync { it = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(LifeStage.RESUMED).first() as MainActivity }
+            return it
+        }
     }
 }

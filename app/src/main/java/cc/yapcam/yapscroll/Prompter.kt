@@ -248,11 +248,10 @@ fun Prompter(activity: MainActivity) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > maxHeight
         val showCamera = camera && options.camera
-        val stage = Stage.picture
-        if (showCamera && stage != null) Image(stage.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else if (showCamera) {
-            AndroidView({ PreviewView(it).apply { scaleType = PreviewView.ScaleType.FILL_CENTER; this.controller = controller } }, Modifier.fillMaxSize())
+        if (showCamera) {
+            AndroidView({ PreviewView(it).apply { scaleType = PreviewView.ScaleType.FILL_CENTER; implementationMode = PreviewView.ImplementationMode.COMPATIBLE; this.controller = controller } }, Modifier.fillMaxSize())
             DisposableEffect(Unit) { runCatching { controller.bindToLifecycle(owner) }; onDispose { controller.unbind() } }
+            Stage.picture?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         }
         val panel = if (!showCamera) maxHeight * (if (wide) 0.72f else 0.7f) else maxHeight * (if (wide) 0.52f else 0.42f)
         Column(Modifier.fillMaxSize()) {
