@@ -182,7 +182,10 @@ class Follower(script: String) {
         }
 
         fun fold(word: String): String =
-            Normalizer.normalize(MARKS.replace(Normalizer.normalize(word, Normalizer.Form.NFKD), ""), Normalizer.Form.NFC).lowercase(Locale.ROOT).replace('’', '\'')
+            Normalizer.normalize(MARKS.replace(Normalizer.normalize(word, Normalizer.Form.NFKD), ""), Normalizer.Form.NFC).lowercase(Locale.ROOT).replace('’', '\'').let { if (UNSPACED.containsMatchIn(it)) simplified(it) else it }
+
+        /** Speech is heard in simplified Chinese characters; a script in traditional ones is matched in the same. Set by the app: only Android knows the table. */
+        var simplified: (String) -> String = { it }
 
         fun tokenize(text: String): List<String> = wordRanges(text).map { fold(text.substring(it)).replace("'", "") }
 

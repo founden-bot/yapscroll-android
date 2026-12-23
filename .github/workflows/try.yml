@@ -1,0 +1,36 @@
+name: try
+on:
+  workflow_dispatch:
+    inputs:
+      build: { description: 'Number of the build to try', type: string, required: true }
+      phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
+      only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+  workflow_call:
+    inputs:
+      build: { description: 'Number of the build to try', type: string, required: true }
+      phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
+      only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+permissions: { contents: write }
+jobs:
+  phone:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: { api: '${{ fromJSON(inputs.phones) }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - run: gh release download "build-${{ inputs.build }}" --dir out --pattern 'app-debug*.apk'
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: tools/emulator.sh ${{ matrix.api }} google_apis
+      - run: |
+          adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
+          adb logcat -G 8M; adb logcat -c
+          C="Walk,cc.yapcam.yapscroll.UnspacedTest"; [ -n "${{ inputs.only }}" ] && C="${{ inputs.only }}"
+          timeout 900 adb shell am instrument -w -e class cc.yapcam.yapscroll.$C cc.yapcam.yapscroll.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt || true
+          adb logcat -d -s WALK:I YapScroll:E AndroidRuntime:E | cut -c1-300 | tail -90
+          grep -vE '^\s+at (org|java|android|kotlin|androidx)' result.txt | cut -c1-300 | tail -60
+          adb pull /sdcard/Download shots-${{ matrix.api }}; tar cf shots-${{ matrix.api }}.tar shots-${{ matrix.api }}
+          grep -q '^OK (' result.txt
+      - if: always()
+        run: gh release upload "build-${{ inputs.build }}" shots-*.tar --clobber || true
+        env: { GH_TOKEN: '${{ github.token }}' }

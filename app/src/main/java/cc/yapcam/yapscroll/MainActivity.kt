@@ -1,0 +1,77 @@
+package cc.yapcam.yapscroll
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+
+private val simplify: (String) -> String by lazy {
+    runCatching { android.icu.text.Transliterator.getInstance("Traditional-Simplified") }.getOrNull()?.let { t -> { word: String -> t.transliterate(word) } } ?: { word: String -> word }
+}
+
+/** One window: the prompter, and what opens over it. */
+class MainActivity : ComponentActivity() {
+    sealed interface Page { object Prompter : Page; object Scripts : Page; class Edit(val script: Script?) : Page; class Pro(val why: Why) : Page }
+    enum class Why { SETTINGS, FIRST_TAKE, FIRST_READ, USED }
+
+    var page by mutableStateOf<Page>(Page.Prompter)
+    /** What the prompter shows now, for the tests to read. */
+    var reader: Reader? = null
+
+    @OptIn(ExperimentalComposeUiApi::class)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Follower.simplified = simplify
+        enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0))
+        if (savedInstanceState == null) take(intent)
+        setContent {
+            YapTheme {
+                Box(Modifier.fillMaxSize().background(Ground).semantics { testTagsAsResourceId = true }) {
+                    when (val p = page) {
+                        is Page.Prompter -> Prompter(this@MainActivity)
+                        is Page.Scripts -> { BackHandler { page = Page.Prompter }; ScriptsPage(this@MainActivity) }
+                        is Page.Edit -> EditPage(this@MainActivity, p.script)
+                        is Page.Pro -> { BackHandler { page = Page.Prompter }; ProPage(this@MainActivity, p.why) }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onResume() { super.onResume(); Shop.of(this).open() }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); take(intent) }
+
+    /** A script another app shares: its words, or a file. */
+    private fun take(intent: Intent?) {
+        val i = intent ?: return
+        if (i.action == Intent.ACTION_SEND) {
+            val words = i.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+            @Suppress("DEPRECATION") val file = i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+            if (file != null) openFile(file) else if (!words.isNullOrBlank()) page = Page.Edit(Script(title = i.getStringExtra(Intent.EXTRA_SUBJECT) ?: "", body = words.take(ScriptFile.LONGEST)))
+        } else if (i.action == Intent.ACTION_VIEW) i.data?.let { openFile(it) }
+    }
+
+    fun openFile(uri: Uri) {
+        val read = ScriptFile.read(contentResolver, uri)
+        if (read == null) Toast.makeText(this, R.string.unreadable, Toast.LENGTH_LONG).show()
+        else page = Page.Edit(Script(title = read.title, body = read.text))
+    }
+
+    fun web(address: String) { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) } }
+}

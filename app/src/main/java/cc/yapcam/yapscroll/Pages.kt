@@ -1,0 +1,310 @@
+package cc.yapcam.yapscroll
+
+import android.content.Intent
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.ULocale
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Locale
+import kotlin.math.roundToInt
+
+@Composable
+private fun Head(title: String, back: () -> Unit, backIcon: Int = R.drawable.ic_back, end: @Composable () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        RoundIcon(backIcon, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = back)
+        Text(title, Modifier.weight(1f).padding(horizontal = 6.dp), fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        end()
+    }
+}
+
+@Composable
+private fun countOf(body: String, wpm: Int): String {
+    val n = remember(body) { Follower.wordRanges(body).size }
+    if (n == 0) return stringResource(R.string.empty)
+    val s = (n * 60f / wpm).roundToInt()
+    val time = if (s < 60) stringResource(R.string.sec, s) else stringResource(R.string.min, s / 60, s % 60)
+    return stringResource(R.string.words, NumberFormat.getInstance().format(n), time)
+}
+
+@Composable
+fun ScriptsPage(activity: MainActivity) {
+    val library = Library.of(activity)
+    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(activity::openFile) }
+    var sure by remember { mutableStateOf<Script?>(null) }
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 12.dp)) {
+        Head(stringResource(R.string.scripts), { activity.page = MainActivity.Page.Prompter })
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), Arrangement.spacedBy(10.dp)) {
+            WideButton(stringResource(R.string.new_script), Modifier.weight(1f).testTag("new")) { activity.page = MainActivity.Page.Edit(null) }
+            WideButton(stringResource(R.string.open_file), Modifier.weight(1f).testTag("open"), filled = false) { files.launch(arrayOf("text/*", "application/rtf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/vnd.oasis.opendocument.text")) }
+        }
+        LazyColumn(Modifier.fillMaxSize().testTag("list"), contentPadding = PaddingValues(4.dp, 8.dp, 4.dp, 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(library.scripts, { it.id }) { script ->
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).clickable(role = Role.Button) { library.change { it.copy(open = script.id) }; activity.page = MainActivity.Page.Prompter }.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(script.title.ifBlank { script.body.lineSequence().first().take(60) }.ifBlank { stringResource(R.string.empty) }, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(countOf(script.body, library.options.wpm), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp)
+                    }
+                    RoundIcon(R.drawable.ic_edit, stringResource(R.string.edit), ground = Color.Transparent, tint = Quiet) { activity.page = MainActivity.Page.Edit(script) }
+                    RoundIcon(R.drawable.ic_delete, stringResource(R.string.delete), ground = Color.Transparent, tint = Quiet) { sure = script }
+                }
+            }
+        }
+    }
+    sure?.let { script ->
+        AlertDialog({ sure = null }, title = { Text(stringResource(R.string.sure)) }, text = { Text(script.title) }, containerColor = Card,
+            confirmButton = { TextButton({ library.delete(script.id); sure = null }) { Text(stringResource(R.string.yes_delete), color = Red) } },
+            dismissButton = { TextButton({ sure = null }) { Text(stringResource(R.string.keep)) } })
+    }
+}
+
+@Composable
+fun EditPage(activity: MainActivity, script: Script?) {
+    val library = Library.of(activity)
+    var title by rememberSaveable { mutableStateOf(script?.title ?: "") }
+    var body by rememberSaveable { mutableStateOf(script?.body ?: "") }
+    fun leave() {
+        val t = title.trim().ifEmpty { body.trim().lineSequence().first().take(48) }
+        val changed = script == null || t != script.title || body != script.body || library.scripts.none { it.id == script.id }
+        if (body.isNotBlank() && changed) library.put((script ?: Script(title = "", body = "")).copy(title = t, body = body.trim(), edited = System.currentTimeMillis()))
+        else if (script != null && library.scripts.any { it.id == script.id }) library.change { it.copy(open = script.id) }
+        activity.page = MainActivity.Page.Prompter
+    }
+    BackHandler { leave() }
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding().padding(horizontal = 12.dp)) {
+        Head(stringResource(if (script == null) R.string.new_script else R.string.edit), ::leave) {
+            Box(Modifier.clip(RoundedCornerShape(20.dp)).background(Blue).clickable(role = Role.Button) { leave() }.testTag("done").padding(horizontal = 18.dp, vertical = 10.dp)) { Text(stringResource(R.string.done), color = Color(0xFF00102B), fontWeight = FontWeight.SemiBold) }
+        }
+        Field(title, { title = it }, stringResource(R.string.title), Modifier.fillMaxWidth().testTag("title"), TextStyle(Color.White, 20.sp, FontWeight.SemiBold, lineHeight = 26.sp), one = true)
+        Field(body, { body = it.take(ScriptFile.LONGEST) }, stringResource(R.string.paste), Modifier.fillMaxWidth().weight(1f).testTag("body"), TextStyle(Color.White, 18.sp, lineHeight = 27.sp), one = false)
+        Text(countOf(body, library.options.wpm), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 18.sp)
+    }
+}
+
+@Composable
+private fun Field(value: String, change: (String) -> Unit, hint: String, modifier: Modifier, style: TextStyle, one: Boolean) {
+    BasicTextField(value, change, modifier.padding(8.dp), textStyle = style, singleLine = one, cursorBrush = SolidColor(Blue), keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)) { inner ->
+        Box { if (value.isEmpty()) Text(hint, color = Quiet, style = style.copy(color = Quiet)); inner() }
+    }
+}
+
+@Composable
+private fun Choice(title: String, note: String? = null, onClick: (() -> Unit)? = null, tag: String = "", end: @Composable () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).testTag(tag).heightIn(min = 52.dp).padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title)
+            if (note != null) Text(note, color = Quiet, fontSize = 14.sp, lineHeight = 19.sp)
+        }
+        end()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, close: () -> Unit) {
+    val library = Library.of(activity)
+    val speech = Speech.of(activity)
+    val shop = Shop.of(activity)
+    val o = library.options
+    var choosing by remember { mutableStateOf(false) }
+    ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color(0xFF15181B), contentColor = Color.White) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
+            if (choosing && script != null) {
+                Head(stringResource(R.string.voice_language), { choosing = false })
+                val all = remember { speech.languages.map { it to Speech.nameOf(it) }.sortedBy { it.second.lowercase() } }
+                Choice(stringResource(R.string.by_itself), onClick = { library.put(script.copy(language = null)); choosing = false }) { if (script.language == null) Icon(painterResource(R.drawable.ic_check), null, tint = Blue) }
+                for ((code, name) in all) {
+                    val pack = speech.pack(code)!!
+                    Choice(name, if (speech.ready(pack)) null else stringResource(R.string.once, pack.megabytes), { library.put(script.copy(language = code)); if (o.voice) speech.fetch(pack); choosing = false }) { if (script.language == code) Icon(painterResource(R.drawable.ic_check), null, tint = Blue) }
+                }
+                return@Column
+            }
+            Label(stringResource(R.string.size), "${o.textSize}")
+            Slider(o.textSize.toFloat(), { v -> library.change { it.copy(textSize = v.roundToInt()) } }, Modifier.testTag("size"), valueRange = 18f..72f)
+            Label(stringResource(R.string.fixed), stringResource(R.string.wpm, o.wpm))
+            Slider(o.wpm.toFloat(), { v -> library.change { it.copy(wpm = (v / 5).roundToInt() * 5) } }, Modifier.testTag("speed"), valueRange = 60f..260f)
+            if (script != null && language != null) Choice(stringResource(R.string.voice_language), Speech.nameOf(language), { choosing = true }, "language")
+            Choice(stringResource(R.string.show_camera), stringResource(R.string.show_camera_note), tag = "camera") { Switch(o.camera, { v -> library.change { it.copy(camera = v) } }) }
+            Choice(stringResource(R.string.countdown)) { Switch(o.countdown, { v -> library.change { it.copy(countdown = v) } }) }
+            Choice(stringResource(R.string.mirror)) { Switch(o.mirror, { v -> library.change { it.copy(mirror = v) } }) }
+            Column(Modifier.padding(vertical = 10.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(8.dp)) {
+                if (library.pro) {
+                    Choice(stringResource(R.string.pro_on, stringResource(R.string.pro_name)), stringResource(R.string.pro_manage), { activity.web("https://play.google.com/store/account/subscriptions?package=" + activity.packageName) })
+                } else {
+                    Choice(stringResource(R.string.get, stringResource(R.string.pro_name)), stringResource(R.string.some_left, library.freeLeft, Library.FREE_TAKES), { close(); activity.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }, "pro")
+                    Choice(stringResource(R.string.restore), onClick = { shop.owned(ask = true) })
+                }
+                shop.news?.let { Text(newsText(it), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 19.sp) }
+            }
+            Text(stringResource(R.string.stays), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp)
+            Choice(stringResource(R.string.rate, stringResource(R.string.app_name)), onClick = { runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + activity.packageName))) }.onFailure { activity.web(STORE + activity.packageName) } })
+            Choice(stringResource(R.string.share_app, stringResource(R.string.app_name)), onClick = { activity.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, STORE + activity.packageName), null)) })
+            Choice(stringResource(R.string.contact), onClick = { activity.web("https://yapcam.cc/support") })
+            Choice(stringResource(R.string.privacy), onClick = { activity.web("https://yapcam.cc/legal/privacy") })
+            Choice(stringResource(R.string.terms), onClick = { activity.web("https://yapcam.cc/legal/terms") })
+            Choice(stringResource(R.string.about_speech), "sherpa-onnx, Kroko ASR, PengChengStarling, Vosk", { activity.web("https://github.com/founden-bot/yapscroll-android/blob/main/NOTICE.md") })
+            Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), Modifier.padding(8.dp), color = Quiet, fontSize = 13.sp)
+        }
+    }
+}
+
+private const val STORE = "https://play.google.com/store/apps/details?id="
+
+@Composable
+private fun Label(name: String, value: String) = Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp)) { Text(name, Modifier.weight(1f)); Text(value, color = Quiet) }
+
+@Composable
+private fun newsText(news: Shop.News) = when (news) {
+    Shop.News.BOUGHT -> stringResource(R.string.pro_on, stringResource(R.string.pro_name))
+    Shop.News.PENDING -> stringResource(R.string.pending, stringResource(R.string.pro_name))
+    Shop.News.FAILED -> stringResource(R.string.unreachable)
+    Shop.News.NOTHING_FOUND -> stringResource(R.string.nothing_found, stringResource(R.string.pro_name))
+}
+
+/** What Pro is and costs, in Google Play's own prices for this person. */
+@Composable
+fun ProPage(activity: MainActivity, why: MainActivity.Why) {
+    val library = Library.of(activity)
+    val shop = Shop.of(activity)
+    val pro = stringResource(R.string.pro_name)
+    val plans = shop.plans
+    var chosen by remember { mutableStateOf(Shop.Period.YEAR) }
+    val plan = plans.firstOrNull { it.period == chosen } ?: plans.firstOrNull()
+    LaunchedEffect(Unit) { shop.news = null; shop.open() }
+    fun leave() { activity.page = MainActivity.Page.Prompter }
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.fillMaxWidth().padding(8.dp)) { RoundIcon(R.drawable.ic_close, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = ::leave) }
+        Column(Modifier.weight(1f).widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp), Arrangement.spacedBy(12.dp)) {
+            Text(when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro }, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
+            val trial = plans.firstOrNull { it.period == Shop.Period.YEAR }?.trialDays ?: 0
+            Text(when {
+                library.pro -> stringResource(R.string.yours)
+                why == MainActivity.Why.USED -> stringResource(R.string.used, Library.FREE_TAKES)
+                why == MainActivity.Why.FIRST_READ && trial > 0 -> stringResource(R.string.like_that_trial, pro, lengthOf(trial))
+                why == MainActivity.Why.FIRST_READ -> stringResource(R.string.like_that, pro, Library.FREE_TAKES)
+                else -> stringResource(R.string.every_take)
+            }, color = Quiet)
+            for ((icon, title, note) in listOf(Triple(R.drawable.ic_mic, R.string.f1, R.string.f1_note), Triple(R.drawable.ic_check, R.string.f2, R.string.f2_note), Triple(R.drawable.ic_file, R.string.f3, R.string.f3_note)))
+                Row(verticalAlignment = Alignment.Top) {
+                    Box(Modifier.padding(top = 2.dp, end = 12.dp).size(36.dp).clip(CircleShape).background(Card), Alignment.Center) { Icon(painterResource(icon), null, Modifier.size(18.dp), tint = Blue) }
+                    Column { Text(stringResource(title), fontWeight = FontWeight.SemiBold); Text(stringResource(note), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp) }
+                }
+            if (!library.pro) {
+                if (plans.isEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(16.dp), Arrangement.spacedBy(10.dp)) {
+                    if (shop.unreachable) { Text(stringResource(R.string.unreachable), color = Quiet); WideButton(stringResource(R.string.again), filled = false) { shop.open() } }
+                    else for (i in 0..2) Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF262A30)))
+                }
+                for (p in plans) PlanCard(p, p == plan) { chosen = p.period }
+                shop.news?.let { Text(newsText(it), color = Quiet) }
+                Text(stringResource(R.string.renews), color = Quiet, fontSize = 13.sp, lineHeight = 18.sp)
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(18.dp)) { Link(R.string.terms) { activity.web("https://yapcam.cc/legal/terms") }; Link(R.string.privacy) { activity.web("https://yapcam.cc/legal/privacy") }; Link(R.string.restore) { shop.owned(ask = true) } }
+                Spacer(Modifier.size(4.dp))
+            }
+        }
+        Column(Modifier.widthIn(max = 520.dp).padding(horizontal = 22.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
+            if (library.pro) WideButton(stringResource(R.string.done), Modifier.fillMaxWidth(), onClick = ::leave)
+            else {
+                WideButton(when { plan == null -> stringResource(R.string.go_on); plan.trialDays > 0 -> stringResource(R.string.start_trial); plan.period == Shop.Period.ONCE -> stringResource(R.string.buy_for, plan.price); else -> stringResource(R.string.subscribe_for, per(plan)) }, Modifier.fillMaxWidth().testTag("buy"), enabled = plan != null) { plan?.let { shop.buy(activity, it) } }
+                WideButton(if (why == MainActivity.Why.USED) stringResource(R.string.fixed_instead) else if (why == MainActivity.Why.SETTINGS) stringResource(R.string.keep_free, Library.FREE_TAKES) else stringResource(R.string.not_now), Modifier.fillMaxWidth().testTag("later"), filled = false) {
+                    if (why == MainActivity.Why.USED) library.change { it.copy(voice = false) }
+                    leave()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Link(text: Int, onClick: () -> Unit) = Text(stringResource(text), Modifier.clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp), color = Quiet, fontSize = 13.sp, lineHeight = 18.sp, textDecoration = TextDecoration.Underline)
+
+/** "1 week" or "3 days", in the phone's language. */
+private fun lengthOf(days: Int): String = MeasureFormat.getInstance(ULocale.getDefault(), MeasureFormat.FormatWidth.WIDE).format(if (days % 7 == 0) Measure(days / 7, MeasureUnit.WEEK) else Measure(days, MeasureUnit.DAY))
+
+@Composable
+private fun per(p: Shop.Plan) = stringResource(if (p.period == Shop.Period.YEAR) R.string.per_year else R.string.per_month, p.price)
+
+@Composable
+private fun PlanCard(p: Shop.Plan, on: Boolean, choose: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    val monthly = if (p.period == Shop.Period.YEAR) NumberFormat.getCurrencyInstance(Locale.getDefault()).apply { currency = Currency.getInstance(p.currency); if ((currency?.defaultFractionDigits ?: 2) == 0) maximumFractionDigits = 0 }.format(p.micros / 12 / 1_000_000.0) else ""
+    Row(Modifier.fillMaxWidth().clip(shape).background(if (on) Color(0x33438CFF) else Card).border(if (on) 2.dp else 1.dp, if (on) Blue else Line, shape).clickable(role = Role.RadioButton, onClick = choose).testTag("plan-${p.period}").padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 10.dp)) {
+            Text(stringResource(when (p.period) { Shop.Period.YEAR -> R.string.yearly; Shop.Period.MONTH -> R.string.monthly; else -> R.string.lifetime }), fontWeight = FontWeight.SemiBold)
+            Text(when (p.period) {
+                Shop.Period.YEAR -> if (p.trialDays > 0) stringResource(R.string.free_then, lengthOf(p.trialDays), per(p)) else stringResource(R.string.month_billed_yearly, monthly)
+                Shop.Period.MONTH -> stringResource(R.string.any_time)
+                else -> stringResource(R.string.for_good)
+            }, color = Quiet, fontSize = 14.sp, lineHeight = 19.sp)
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            if (p.period == Shop.Period.YEAR) Text(stringResource(R.string.best), Modifier.clip(RoundedCornerShape(8.dp)).background(Blue).padding(horizontal = 8.dp, vertical = 2.dp), color = Color(0xFF00102B), fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(p.price, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}

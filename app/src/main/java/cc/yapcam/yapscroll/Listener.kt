@@ -1,0 +1,153 @@
+package cc.yapcam.yapscroll
+
+import android.annotation.SuppressLint
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
+import android.os.SystemClock
+import com.k2fsa.sherpa.onnx.EndpointConfig
+import com.k2fsa.sherpa.onnx.EndpointRule
+import com.k2fsa.sherpa.onnx.OnlineModelConfig
+import com.k2fsa.sherpa.onnx.OnlineRecognizer
+import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig
+import java.io.File
+import kotlin.concurrent.thread
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sqrt
+
+/**
+ * Listens to the reader on the phone itself. With the language's speech files it says which words it hears; without
+ * them it says only whether someone is speaking, so the script can still move at the reader's speed and wait in a pause.
+ * No sound and no words are kept or sent anywhere.
+ */
+class Listener(private val folder: File?, private val events: Events) {
+    interface Events {
+        /** [words]: everything heard in this utterance so far. */
+        fun heard(words: String, utterance: String)
+        fun speaking(now: Boolean)
+        /** The phone hears slower than the reader speaks, or could not start: only [speaking] follows from here on. */
+        fun withoutWords(why: Why)
+        fun closed()
+    }
+    enum class Why { SLOW, FAILED }
+
+    /** Where the sound comes from; tests put a recording here. */
+    interface Sound { fun open(): Boolean; fun read(into: ShortArray): Int; fun close() }
+
+    @Volatile private var running = true
+    private val main = Handler(Looper.getMainLooper())
+    private val worker = thread(name = "listener") { runCatching { run() }.onFailure { android.util.Log.e(TAG, "listening stopped", it); say { closed() } } }
+
+    private fun say(what: Events.() -> Unit) { main.post { if (running) events.what() } }
+
+    fun stop() { running = false }
+
+    private fun run() {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
+        val sound = source()
+        if (!sound.open()) { say { closed() }; return }
+        var recognizer: OnlineRecognizer? = null
+        val queue = java.util.concurrent.LinkedBlockingQueue<FloatArray>(200)
+        // Getting ready to hear words takes a second or two; the microphone is already open, so nothing said is lost.
+        val ear = folder?.let { dir -> thread(name = "ear") { hear(dir, queue) { recognizer = it } } }
+        val samples = ShortArray(RATE / 10)
+        var floor = 0.004
+        var last = 0L
+        var speaking = false
+        try {
+            while (running) {
+                val n = sound.read(samples)
+                if (n <= 0) { if (n < 0) { say { closed() }; break } else continue }
+                val part = FloatArray(n) { samples[it] / 32768f }
+                if (ear != null) queue.offer(part)
+                var sum = 0.0
+                for (x in part) sum += x * x
+                val level = sqrt(sum / n)
+                // The room's own sound is the quietest of the last while; a voice stands clear above it.
+                floor = if (level < floor) level * 0.5 + floor * 0.5 else min(0.03, floor * 1.004)
+                val now = SystemClock.elapsedRealtime()
+                if (level > max(0.006, floor * 3.2)) last = now
+                val voice = last > 0 && now - last < 450
+                if (voice != speaking) { speaking = voice; say { speaking(voice) } }
+            }
+        } finally {
+            running = false
+            sound.close()
+            ear?.join(3000)
+            recognizer?.release()
+        }
+    }
+
+    private fun hear(dir: File, queue: java.util.concurrent.LinkedBlockingQueue<FloatArray>, made: (OnlineRecognizer) -> Unit) {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY)
+        val recognizer = runCatching { recognizerFor(dir) }.getOrElse { android.util.Log.e(TAG, "speech files", it); say { withoutWords(Why.FAILED) }; return }
+        made(recognizer)
+        val stream = recognizer.createStream("")
+        val session = System.nanoTime().toString(36)
+        var utterance = 0
+        var text = ""
+        var busy = 0.0
+        var heard = 0.0
+        // What gathered while the files were read is caught up first, and does not count against the phone.
+        var caughtUp = false
+        try {
+            while (running) {
+                val part = queue.poll(200, java.util.concurrent.TimeUnit.MILLISECONDS) ?: continue
+                val began = System.nanoTime()
+                stream.acceptWaveform(part, RATE)
+                while (running && recognizer.isReady(stream)) recognizer.decode(stream)
+                val now = recognizer.getResult(stream).text.trim()
+                if (now != text) { text = now; if (now.isNotEmpty()) { val id = "$session.$utterance"; say { heard(now, id) } } }
+                if (recognizer.isEndpoint(stream)) { recognizer.reset(stream); utterance++; text = "" }
+                if (!caughtUp) { caughtUp = queue.size < 2; continue }
+                busy += (System.nanoTime() - began) / 1e9
+                heard += part.size / RATE.toDouble()
+                if (heard >= 10) {
+                    if (busy > heard * 0.95) { say { withoutWords(Why.SLOW) }; return }
+                    busy = 0.0; heard = 0.0
+                }
+            }
+        } finally { stream.release() }
+    }
+
+    companion object {
+        const val RATE = 16000
+        const val TAG = "YapScroll"
+        /** Tests replace the microphone. */
+        var source: () -> Sound = { Microphone() }
+
+        fun recognizerFor(dir: File): OnlineRecognizer {
+            fun part(name: String) = File(dir, name).path
+            val config = OnlineRecognizerConfig()
+            config.modelConfig = OnlineModelConfig().apply {
+                transducer = OnlineTransducerModelConfig().apply { encoder = part("encoder.onnx"); decoder = part("decoder.onnx"); joiner = part("joiner.onnx") }
+                tokens = part("tokens.txt")
+                numThreads = 2
+                provider = "cpu"
+                debug = false
+            }
+            config.endpointConfig = EndpointConfig().apply { rule1 = EndpointRule(false, 2.4f, 0f); rule2 = EndpointRule(true, 1.0f, 0f); rule3 = EndpointRule(false, 0f, 20f) }
+            config.enableEndpoint = true
+            config.decodingMethod = "greedy_search"
+            return OnlineRecognizer(null, config)
+        }
+    }
+
+    private class Microphone : Sound {
+        private var record: AudioRecord? = null
+        @SuppressLint("MissingPermission")
+        override fun open(): Boolean = runCatching {
+            val least = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+            val r = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(least, RATE))
+            record = r
+            if (r.state != AudioRecord.STATE_INITIALIZED) false else { r.startRecording(); r.recordingState == AudioRecord.RECORDSTATE_RECORDING }
+        }.getOrDefault(false)
+        override fun read(into: ShortArray): Int = record?.read(into, 0, into.size) ?: -1
+        override fun close() { runCatching { record?.stop() }; record?.release(); record = null }
+    }
+}

@@ -1,0 +1,211 @@
+package cc.yapcam.yapscroll
+
+import android.Manifest
+import android.content.Intent
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.net.Uri
+import android.os.SystemClock
+import android.provider.MediaStore
+import android.util.Log
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage as LifeStage
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+/** The app used the way a person uses it, with a recorded voice in place of the microphone. */
+@RunWith(AndroidJUnit4::class)
+class Walk {
+    private val test = InstrumentationRegistry.getInstrumentation()
+    private val context = test.targetContext
+    private val device = UiDevice.getInstance(test)
+    private val library get() = Library.of(context)
+
+    private fun say(what: String) { Log.i("WALK", what) }
+    private fun shell(command: String) = device.executeShellCommand(command)
+    private fun shot(name: String) { shell("screencap -p /sdcard/Download/$name.png") }
+    private fun find(tag: String, wait: Long = 12_000): UiObject2 = device.wait(Until.findObject(By.res(tag)), wait) ?: run { shot("missing-$tag"); error("no $tag on screen") }
+    private fun gone(tag: String) = assertTrue("$tag stays", device.wait(Until.gone(By.res(tag)), 8000))
+    private fun <T> main(what: () -> T): T { var out: Result<T>? = null; test.runOnMainSync { out = runCatching(what) }; return out!!.getOrThrow() }
+    private fun activity(): MainActivity = main { ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(LifeStage.RESUMED).first() as MainActivity }
+
+    /** A recording read out at the speed it was spoken, starting when the app opens its microphone. */
+    private class Recording(bytes: ByteArray) : Listener.Sound {
+        private val from = (0 until bytes.size - 8).first { bytes[it] == 'd'.code.toByte() && bytes[it + 1] == 'a'.code.toByte() && bytes[it + 2] == 't'.code.toByte() && bytes[it + 3] == 'a'.code.toByte() } + 8
+        private val samples = ShortArray((bytes.size - from) / 2) { ((bytes[from + 2 * it].toInt() and 255) or (bytes[from + 2 * it + 1].toInt() shl 8)).toShort() }
+        private var at = 0
+        private var began = 0L
+        val seconds = samples.size / 16000
+        override fun open(): Boolean { at = 0; began = SystemClock.elapsedRealtime(); return true }
+        override fun read(into: ShortArray): Int {
+            val due = began + (at + into.size) / 16L
+            val wait = due - SystemClock.elapsedRealtime()
+            if (wait > 0) Thread.sleep(wait)
+            for (i in into.indices) into[i] = if (at + i < samples.size) samples[at + i] else 0
+            at += into.size
+            return into.size
+        }
+        override fun close() = Unit
+    }
+
+    private fun asset(name: String) = test.context.assets.open(name).use { it.readBytes() }
+
+    @Before fun open() {
+        shell("mkdir -p /sdcard/Download")
+        for (p in listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)) test.uiAutomation.grantRuntimePermission(context.packageName, p)
+        context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        find("record")
+    }
+
+    @After fun put() { Listener.source = realSource }
+    private val realSource = Listener.source
+
+    private fun script(title: String, body: String, language: String? = null) {
+        main { library.put(Script(title = title, body = body, language = language)) }
+        device.waitForIdle()
+        SystemClock.sleep(700)
+    }
+
+    private fun files(language: String): Speech.Pack {
+        val speech = Speech.of(context)
+        val pack = speech.pack(language)!!
+        val began = SystemClock.elapsedRealtime()
+        main { speech.fetch(pack) }
+        while (!speech.ready(pack)) { assertTrue("the $language files do not arrive", SystemClock.elapsedRealtime() - began < 240_000); assertTrue("fetching failed", main { speech.fetches[pack.id] } !is Speech.Fetch.Failed); SystemClock.sleep(500) }
+        say("$language files: ${pack.megabytes} MB in ${(SystemClock.elapsedRealtime() - began) / 1000} s")
+        SystemClock.sleep(500)
+        return pack
+    }
+
+    private fun follows(name: String, body: String, sound: String, language: String) {
+        files(language)
+        script(name, body, language)
+        val recording = Recording(asset(sound))
+        Listener.source = { recording }
+        find("read").click()
+        val began = SystemClock.elapsedRealtime()
+        var half = -1f
+        var words = 0
+        while (SystemClock.elapsedRealtime() - began < (recording.seconds + 12) * 1000L) {
+            val r = main { activity().reader!! }
+            words = r.words
+            if (half < 0 && SystemClock.elapsedRealtime() - began > recording.seconds * 500L) { half = r.place; shot("voice-$language"); say("$name half way: word ${r.place.toInt()} of $words, ${r.hearing}, slow ${r.slow}") }
+            if (r.ended) break
+            SystemClock.sleep(250)
+        }
+        val r = main { activity().reader!! }
+        val end = if (r.ended) words else r.place.toInt()
+        say("$name: the voice led to word $end of $words in ${(SystemClock.elapsedRealtime() - began) / 1000} s of ${recording.seconds}")
+        assertTrue("half way it stands at $half of $words", half > words * 0.25f && half < words * 0.75f)
+        assertTrue("it reached $end of $words", end >= words * 0.93f)
+    }
+
+    @Test fun followsAnEnglishReading() = follows("Gettysburg", String(asset("reading.txt")).trim(), "reading.wav", "en")
+
+    @Test fun followsADutchReading() = follows("Zinnen", JSONObject(String(asset("dutch.json"))).getString("text"), "dutch.wav", "nl")
+
+    @Test fun aFixedSpeedRunsToTheEnd() {
+        script("Fixed", "One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty.")
+        find("fixed").click()
+        main { library.change { it.copy(wpm = 200) } }
+        find("read").click()
+        SystemClock.sleep(3000)
+        val at = main { activity().reader!!.place }
+        shot("fixed")
+        assertTrue("after 3 seconds at $at", at in 4f..16f)
+        SystemClock.sleep(8000)
+        assertTrue("it stops at the end", !main { activity().reader!!.running })
+        find("voice").click()
+    }
+
+    @Test fun aTakeIsSavedWithSoundAndPictureWhileTheVoiceLeads() {
+        files("en")
+        script("Take", String(asset("reading.txt")).trim(), "en")
+        val recording = Recording(asset("reading.wav"))
+        Listener.source = { recording }
+        val before = videos()
+        find("record").click()
+        find("countdown")
+        shot("countdown")
+        find("timer", 20_000)
+        SystemClock.sleep(9000)
+        shot("recording")
+        val at = main { activity().reader!!.place }
+        find("record").click()
+        find("later", 15_000)
+        shot("first-take")
+        assertTrue("the voice led to $at", at > 8)
+        find("later").click()
+        find("record")
+        val after = videos()
+        assertEquals("one new video", before.size + 1, after.size)
+        val uri = after.first { it !in before }
+        val m = MediaExtractor().apply { setDataSource(context, uri, null) }
+        val kinds = (0 until m.trackCount).map { m.getTrackFormat(it).run { getString(MediaFormat.KEY_MIME) + " " + getLong(MediaFormat.KEY_DURATION) / 1000 + " ms" } }
+        say("the take: $kinds")
+        assertTrue("picture and sound: $kinds", kinds.any { it.startsWith("video/") } && kinds.any { it.startsWith("audio/") })
+        assertEquals("one of three used", 2, main { library.freeLeft })
+        find("record"); shot("after-take")
+        main { library.countTake(); library.countTake() }
+        find("record").click()
+        find("later"); shot("used")
+        find("later").click()
+        assertTrue("a fixed speed instead", !main { library.options.voice })
+        find("voice").click()
+    }
+
+    private fun videos(): List<Uri> = context.contentResolver.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Video.Media._ID), null, null, null)!!.use { c -> buildList { while (c.moveToNext()) add(Uri.withAppendedPath(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, c.getString(0))) } }
+
+    @Test fun writesAndChoosesScripts() {
+        find("scripts").click()
+        find("list"); shot("scripts")
+        find("new").click()
+        find("title").text = "My talk"
+        find("body").text = "Good morning everyone. This is my talk."
+        shot("edit")
+        find("done").click()
+        find("record")
+        assertEquals("My talk", main { library.current!!.title })
+        shot("prompter")
+        find("settings").click()
+        find("size"); shot("settings")
+        find("language").click()
+        SystemClock.sleep(800); shot("languages")
+        device.pressBack()
+        SystemClock.sleep(500)
+    }
+
+    @Test fun readsAFileAnotherAppShares() {
+        context.startActivity(Intent(context, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Shared words to read.").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        assertTrue(find("body").text.contains("Shared words"))
+        find("done").click()
+        find("record")
+        assertEquals("Shared words to read.", main { library.current!!.body })
+    }
+
+    @Test fun showsThePlansGooglePlayHas() {
+        val y = Shop.Plan(Shop.Period.YEAR, "$29.99", 29_990_000, "USD", 7, null, null)
+        val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0, null, null)
+        val o = Shop.Plan(Shop.Period.ONCE, "$79.99", 79_990_000, "USD", 0, null, null)
+        val a = activity()
+        main { Shop.of(context).plans = listOf(y, m, o); a.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }
+        find("plan-YEAR"); shot("pro")
+        find("plan-MONTH").click(); SystemClock.sleep(400); shot("pro-month")
+        assertNotNull(find("buy"))
+        main { Shop.of(context).plans = emptyList() }
+        device.pressBack()
+    }
+}
