@@ -252,10 +252,16 @@ class Walk {
                 else assertTrue("$text of $wide", text.right > wide * 0.85f && text.left > wide * 0.45f && button.right < text.left)
             }
             find("settings").click(); find("size"); shot("side-settings"); device.pressBack()
+            find("record")
+            plansShown()
+            for (seen in listOf("plan-YEAR", "plan-MONTH", "plan-ONCE", "buy", "later")) find(seen, 5000)
+            shot("side-pro")
+            main { Shop.of(context).plans = emptyList() }
         } finally { device.setOrientationNatural(); device.unfreezeRotation() }
     }
 
-    @Test fun showsThePlansGooglePlayHas() {
+    /** The price page with plans as Google Play gives them. */
+    private fun plansShown() {
         val y = Shop.Plan(Shop.Period.YEAR, "$29.99", 29_990_000, "USD", 7, null, null)
         val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0, null, null)
         val o = Shop.Plan(Shop.Period.ONCE, "$79.99", 79_990_000, "USD", 0, null, null)
@@ -266,6 +272,10 @@ class Walk {
         val began = SystemClock.elapsedRealtime()
         while (!main { Shop.of(context).unreachable } && SystemClock.elapsedRealtime() - began < 10_000) SystemClock.sleep(200)
         main { Shop.of(context).plans = listOf(y, m, o) }
+    }
+
+    @Test fun showsThePlansGooglePlayHas() {
+        plansShown()
         find("plan-YEAR"); shot("pro")
         find("plan-MONTH").click(); SystemClock.sleep(400); shot("pro-month")
         assertNotNull(find("buy"))

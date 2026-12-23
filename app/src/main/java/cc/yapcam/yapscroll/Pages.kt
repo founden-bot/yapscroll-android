@@ -1,5 +1,7 @@
 package cc.yapcam.yapscroll
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
 import android.content.Intent
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
@@ -241,44 +243,59 @@ fun ProPage(activity: MainActivity, why: MainActivity.Why) {
     val plan = plans.firstOrNull { it.period == chosen } ?: plans.firstOrNull()
     LaunchedEffect(Unit) { shop.news = null; shop.open() }
     fun leave() { activity.page = MainActivity.Page.Prompter }
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(Modifier.fillMaxWidth().padding(8.dp)) { RoundIcon(R.drawable.ic_close, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = ::leave) }
-        Column(Modifier.weight(1f).widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp), Arrangement.spacedBy(10.dp)) {
-            Text(when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro }, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
-            val trial = plans.firstOrNull { it.period == Shop.Period.YEAR }?.trialDays ?: 0
-            Text(when {
-                library.pro -> stringResource(R.string.yours)
-                why == MainActivity.Why.USED -> stringResource(R.string.used, Library.FREE_TAKES)
-                why == MainActivity.Why.FIRST_READ && trial > 0 -> stringResource(R.string.like_that_trial, pro, lengthOf(trial))
-                why == MainActivity.Why.FIRST_READ -> stringResource(R.string.like_that, pro, Library.FREE_TAKES)
-                else -> stringResource(R.string.every_take)
-            }, color = Quiet)
-            for ((icon, title, note) in listOf(Triple(R.drawable.ic_mic, R.string.f1, R.string.f1_note), Triple(R.drawable.ic_check, R.string.f2, R.string.f2_note), Triple(R.drawable.ic_file, R.string.f3, R.string.f3_note)))
-                Row(verticalAlignment = Alignment.Top) {
-                    Box(Modifier.padding(top = 2.dp, end = 12.dp).size(36.dp).clip(CircleShape).background(Card), Alignment.Center) { Icon(painterResource(icon), null, Modifier.size(18.dp), tint = Blue) }
-                    Column { Text(stringResource(title), fontWeight = FontWeight.SemiBold); Text(stringResource(note), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp) }
-                }
-            if (!library.pro) {
-                if (plans.isEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(16.dp), Arrangement.spacedBy(10.dp)) {
-                    if (shop.unreachable) { Text(stringResource(R.string.unreachable), color = Quiet); WideButton(stringResource(R.string.again), filled = false) { shop.open() } }
-                    else for (i in 0..2) Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF262A30)))
-                }
-                for (p in plans) PlanCard(p, p == plan) { chosen = p.period }
-                shop.news?.let { Text(newsText(it), color = Quiet) }
-                Text(stringResource(R.string.renews), color = Quiet, fontSize = 13.sp, lineHeight = 18.sp)
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(18.dp)) { Link(R.string.terms) { activity.web("https://yapcam.cc/legal/terms") }; Link(R.string.privacy) { activity.web("https://yapcam.cc/legal/privacy") }; Link(R.string.restore) { shop.owned(ask = true) } }
-                Spacer(Modifier.size(4.dp))
+    val close: @Composable () -> Unit = { RoundIcon(R.drawable.ic_close, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = ::leave) }
+    val what: @Composable () -> Unit = {
+        Text(when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro }, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
+        val trial = plans.firstOrNull { it.period == Shop.Period.YEAR }?.trialDays ?: 0
+        Text(when {
+            library.pro -> stringResource(R.string.yours)
+            why == MainActivity.Why.USED -> stringResource(R.string.used, Library.FREE_TAKES)
+            why == MainActivity.Why.FIRST_READ && trial > 0 -> stringResource(R.string.like_that_trial, pro, lengthOf(trial))
+            why == MainActivity.Why.FIRST_READ -> stringResource(R.string.like_that, pro, Library.FREE_TAKES)
+            else -> stringResource(R.string.every_take)
+        }, color = Quiet)
+        for ((icon, title, note) in listOf(Triple(R.drawable.ic_mic, R.string.f1, R.string.f1_note), Triple(R.drawable.ic_check, R.string.f2, R.string.f2_note), Triple(R.drawable.ic_file, R.string.f3, R.string.f3_note)))
+            Row(verticalAlignment = Alignment.Top) {
+                Box(Modifier.padding(top = 2.dp, end = 12.dp).size(36.dp).clip(CircleShape).background(Card), Alignment.Center) { Icon(painterResource(icon), null, Modifier.size(18.dp), tint = Blue) }
+                Column { Text(stringResource(title), fontWeight = FontWeight.SemiBold); Text(stringResource(note), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp) }
+            }
+    }
+    val offers: @Composable () -> Unit = {
+        if (plans.isEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(16.dp), Arrangement.spacedBy(10.dp)) {
+            if (shop.unreachable) { Text(stringResource(R.string.unreachable), color = Quiet); WideButton(stringResource(R.string.again), filled = false) { shop.open() } }
+            else for (i in 0..2) Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF262A30)))
+        }
+        for (p in plans) PlanCard(p, p == plan) { chosen = p.period }
+        shop.news?.let { Text(newsText(it), color = Quiet) }
+    }
+    val small: @Composable () -> Unit = {
+        Text(stringResource(R.string.renews), color = Quiet, fontSize = 13.sp, lineHeight = 18.sp)
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(18.dp)) { Link(R.string.terms) { activity.web("https://yapcam.cc/legal/terms") }; Link(R.string.privacy) { activity.web("https://yapcam.cc/legal/privacy") }; Link(R.string.restore) { shop.owned(ask = true) } }
+    }
+    val buttons: @Composable () -> Unit = {
+        if (library.pro) WideButton(stringResource(R.string.done), Modifier.fillMaxWidth(), onClick = ::leave)
+        else {
+            WideButton(when { plan == null -> stringResource(R.string.go_on); plan.trialDays > 0 -> stringResource(R.string.start_trial); plan.period == Shop.Period.ONCE -> stringResource(R.string.buy_for, plan.price); else -> stringResource(R.string.subscribe_for, per(plan)) }, Modifier.fillMaxWidth().testTag("buy"), enabled = plan != null) { plan?.let { shop.buy(activity, it) } }
+            WideButton(if (why == MainActivity.Why.USED) stringResource(R.string.fixed_instead) else if (why == MainActivity.Why.SETTINGS) stringResource(R.string.keep_free, Library.FREE_TAKES) else stringResource(R.string.not_now), Modifier.fillMaxWidth().testTag("later"), filled = false) {
+                if (why == MainActivity.Why.USED) library.change { it.copy(voice = false) }
+                leave()
             }
         }
-        Column(Modifier.widthIn(max = 520.dp).padding(horizontal = 22.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
-            if (library.pro) WideButton(stringResource(R.string.done), Modifier.fillMaxWidth(), onClick = ::leave)
-            else {
-                WideButton(when { plan == null -> stringResource(R.string.go_on); plan.trialDays > 0 -> stringResource(R.string.start_trial); plan.period == Shop.Period.ONCE -> stringResource(R.string.buy_for, plan.price); else -> stringResource(R.string.subscribe_for, per(plan)) }, Modifier.fillMaxWidth().testTag("buy"), enabled = plan != null) { plan?.let { shop.buy(activity, it) } }
-                WideButton(if (why == MainActivity.Why.USED) stringResource(R.string.fixed_instead) else if (why == MainActivity.Why.SETTINGS) stringResource(R.string.keep_free, Library.FREE_TAKES) else stringResource(R.string.not_now), Modifier.fillMaxWidth().testTag("later"), filled = false) {
-                    if (why == MainActivity.Why.USED) library.change { it.copy(voice = false) }
-                    leave()
-                }
+    }
+    val gap = Arrangement.spacedBy(10.dp)
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        // A phone on its side is too low for everything below each other: the prices stand beside what they buy.
+        if (maxHeight < 480.dp && maxWidth > maxHeight) Row(Modifier.fillMaxSize().padding(8.dp)) {
+            close()
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 6.dp), gap) { what(); if (!library.pro) small() }
+            Column(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 12.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { if (!library.pro) offers() }
+                Column(Modifier.padding(top = 8.dp), Arrangement.spacedBy(6.dp)) { buttons() }
             }
+        } else Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(Modifier.fillMaxWidth().padding(8.dp)) { close() }
+            Column(Modifier.weight(1f).widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp), gap) { what(); if (!library.pro) { offers(); small(); Spacer(Modifier.size(4.dp)) } }
+            Column(Modifier.widthIn(max = 520.dp).padding(horizontal = 22.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp)) { buttons() }
         }
     }
 }
