@@ -157,6 +157,8 @@ fun Prompter(activity: MainActivity) {
     var counting by remember { mutableStateOf(0) }
     var count by remember { mutableStateOf<Job?>(null) }
     var take by remember { mutableStateOf<Take?>(null) }
+    /** How CameraX stands with the video's microphone, kept to log each change. */
+    var soundState by remember { mutableStateOf(-1) }
     var failed by remember { mutableStateOf(false) }
     var settings by remember { mutableStateOf(false) }
     var askFetch by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -195,7 +197,11 @@ fun Prompter(activity: MainActivity) {
                 when (event) {
                     // The script waits for the camera: whoever starts to speak now is in the video from the first word.
                     is VideoRecordEvent.Start -> { counting = 0; begin() }
-                    is VideoRecordEvent.Status -> seconds = event.recordingStats.recordedDurationNanos / 1_000_000_000
+                    is VideoRecordEvent.Status -> {
+                        seconds = event.recordingStats.recordedDurationNanos / 1_000_000_000
+                        val sound = event.recordingStats.audioStats.audioState
+                        if (sound != soundState) { soundState = sound; android.util.Log.i(Listener.TAG, "the video's sound: state $sound") }
+                    }
                     is VideoRecordEvent.Finalize -> {
                         val long = event.recordingStats.recordedDurationNanos
                         val followed = voice && reader.followed

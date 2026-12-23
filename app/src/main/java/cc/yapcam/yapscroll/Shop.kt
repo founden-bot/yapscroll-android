@@ -2,6 +2,8 @@ package cc.yapcam.yapscroll
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,16 +34,19 @@ class Shop private constructor(context: Context) {
         private set
     var news by mutableStateOf<News?>(null)
     private var found = HashMap<String, ProductDetails>()
+    private var answered = 0
+    /** Google Play answers on threads of its own; everything here happens on the app's. */
+    private val main = Handler(Looper.getMainLooper())
 
     private val client = BillingClient.newBuilder(context)
-        .setListener { result, purchases ->
+        .setListener { result, purchases -> main.post {
             when (result.responseCode) {
                 BillingResponseCode.OK -> purchases.orEmpty().forEach { take(it, said = true) }
                 BillingResponseCode.ITEM_ALREADY_OWNED -> owned(ask = true)
                 BillingResponseCode.USER_CANCELED -> Unit
                 else -> news = News.FAILED
             }
-        }
+        } }
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
         .enableAutoServiceReconnection()
         .build()
@@ -50,7 +55,7 @@ class Shop private constructor(context: Context) {
     fun open() {
         if (client.isReady) { ask(); return }
         client.startConnection(object : BillingClientStateListener {
-            override fun onBillingSetupFinished(result: BillingResult) { if (result.responseCode == BillingResponseCode.OK) ask() else unreachable = true }
+            override fun onBillingSetupFinished(result: BillingResult) { main.post { if (result.responseCode == BillingResponseCode.OK) ask() else unreachable = true } }
             override fun onBillingServiceDisconnected() = Unit
         })
     }
@@ -58,17 +63,19 @@ class Shop private constructor(context: Context) {
     private fun ask() {
         owned(ask = false)
         if (plans.isNotEmpty()) return
+        answered = 0
         query(ProductType.SUBS, PRO)
         query(ProductType.INAPP, LIFETIME)
     }
 
     private fun query(type: String, id: String) {
         val one = QueryProductDetailsParams.Product.newBuilder().setProductId(id).setProductType(type).build()
-        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(one)).build()) { result, answer ->
+        client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(one)).build()) { _, answer -> main.post {
             answer.productDetailsList.forEach { found[it.productId] = it }
-            unreachable = result.responseCode != BillingResponseCode.OK
+            answered++
             plans = plansOf(found[PRO], found[LIFETIME])
-        }
+            unreachable = answered >= 2 && plans.isEmpty()
+        } }
     }
 
     private fun plansOf(sub: ProductDetails?, once: ProductDetails?): List<Plan> {
@@ -92,19 +99,17 @@ class Shop private constructor(context: Context) {
         val all = ArrayList<Purchase>()
         var answers = 0
         var good = true
-        for (type in listOf(ProductType.SUBS, ProductType.INAPP)) client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { result, purchases ->
-            synchronized(all) {
-                all += purchases
-                good = good && result.responseCode == BillingResponseCode.OK
-                if (++answers < 2) return@queryPurchasesAsync
-            }
-            if (!good) { if (ask) news = News.FAILED; return@queryPurchasesAsync }
+        for (type in listOf(ProductType.SUBS, ProductType.INAPP)) client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(type).build()) { result, purchases -> main.post {
+            all += purchases
+            good = good && result.responseCode == BillingResponseCode.OK
+            if (++answers < 2) return@post
+            if (!good) { if (ask) news = News.FAILED; return@post }
             val mine = all.filter { p -> p.products.any { it == PRO || it == LIFETIME } }
             if (mine.none { it.purchaseState == Purchase.PurchaseState.PURCHASED }) {
                 library.own(false)
                 if (ask) news = if (mine.isEmpty()) News.NOTHING_FOUND else News.PENDING
             } else mine.forEach { take(it, said = ask) }
-        }
+        } }
     }
 
     private fun take(p: Purchase, said: Boolean) {

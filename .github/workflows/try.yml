@@ -34,7 +34,7 @@ jobs:
           # "Walk#a,b" is what the runner calls "cc...Walk#a,cc...Walk#b".
           P="${{ matrix.part }}"; K="${P%%#*}"; C="cc.yapcam.yapscroll.$K"; case "$P" in *#*) C=$(echo "${P#*#}" | tr ',' '\n' | sed "s/^/cc.yapcam.yapscroll.$K#/" | paste -sd, -);; esac
           timeout 300 adb shell am instrument -w -e class "$C" cc.yapcam.yapscroll.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt || true
-          adb logcat -d -s WALK:I YapScroll:I AndroidRuntime:E | cut -c1-300 | tail -90
+          adb logcat -d -s WALK:I YapScroll:I AndroidRuntime:E Recorder:W AudioSource:V AudioRecord:W AudioStreamImpl:V AudioFlinger:W APM_AudioPolicyManager:W AudioPolicyService:W | cut -c1-260 | tail -70
           grep -vE '^\s+at (org|java|android|kotlin|androidx)' result.txt | cut -c1-300 | tail -60
           N=shots-${{ matrix.api }}-$(echo "$P" | tr -dc 'A-Za-z' | cut -c1-14); adb pull /sdcard/Download $N; tar cf $N.tar $N
           grep -q '^OK (' result.txt
