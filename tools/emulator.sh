@@ -16,5 +16,6 @@ for try in 1 2 3; do
   timeout 150 sh -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' && break
   tail -5 emulator.log; pkill -9 -f qemu-system || true; adb kill-server || true; sleep 3
 done
-adb shell 'settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put secure show_ime_with_hard_keyboard 1; wm dismiss-keyguard'
+# The phone's own "System UI isn't responding" would lie over the app; a crash of the app still fails its test.
+adb shell 'settings put global hide_error_dialogs 1; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put secure show_ime_with_hard_keyboard 1; wm dismiss-keyguard'
 adb shell getprop ro.build.version.release
