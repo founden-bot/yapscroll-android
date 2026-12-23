@@ -24,7 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** The five pictures for Google Play in the language the app is set to: -e lang de. The app is used as it is, with a presenter where the camera would be. */
+/** The six pictures for Google Play in the language the app is set to: -e lang de. The app is used as it is, with a presenter where the camera would be. */
 @RunWith(AndroidJUnit4::class)
 class Pictures {
     private val test = InstrumentationRegistry.getInstrumentation()
@@ -69,17 +69,25 @@ class Pictures {
         picture(1, 0)
         find("read").click(); SystemClock.sleep(500)
         find("record").click(); find("timer"); SystemClock.sleep(if (hears) 6500 else 2500); say(0.2f); SystemClock.sleep(300); say(0.45f); SystemClock.sleep(1200)
-        picture(2, 2)
+        picture(3, 2)
         find("record").click(); find("saved"); SystemClock.sleep(700)
         find("scripts").click(); find("list"); SystemClock.sleep(900)
-        picture(4, 3)
+        picture(5, 3)
         find("back").click(); find("settings").click(); find("size"); SystemClock.sleep(1000)
-        picture(5, 4)
+        picture(6, 4)
         device.pressBack(); SystemClock.sleep(700)
         test.runOnMainSync { library.change { it.copy(camera = false, textSize = 40) } }; SystemClock.sleep(600)
         find("read").click(); SystemClock.sleep(900); say(0.1f); SystemClock.sleep(300); say(0.24f); SystemClock.sleep(1300)
-        picture(3, 1)
-        test.runOnMainSync { Stage.picture = null }
+        picture(4, 1)
+        find("read").click(); SystemClock.sleep(500)
+
+        // The script over another app that films.
+        device.executeShellCommand("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
+        context.startActivity(Intent().setClassName(test.context.packageName, OtherApp::class.java.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); SystemClock.sleep(2000)
+        test.runOnMainSync { library.change { it.copy(countdown = false) }; check(Floating.show(context, starter, 0)) }
+        find("float-play").click(); SystemClock.sleep(if (hears) 5200 else 4200)
+        picture(2, 5)
+        test.runOnMainSync { Floating.close(); Stage.picture = null }
     }
 
     /** The screen as it is, on a light ground, with one line above it. */

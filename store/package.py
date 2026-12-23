@@ -1,5 +1,5 @@
 """Everything Google Play is given, in one zip: python3 store/package.py <signed .aab> <folder with the pictures> <out.zip>
-Pictures are the app's own (`<app language>-<1..5>.png`, made by the "pictures" workflow); each Play language gets those of its app language."""
+Pictures are the app's own (`<app language>-<1..6>.png`, made by the "pictures" workflow); each Play language gets those of its app language."""
 import io, json, pathlib, sys, zipfile
 from PIL import Image
 HERE = pathlib.Path(__file__).parent
@@ -11,10 +11,10 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
     for name in ("play-console.md", "listing.json", "prices.json", "icon-512.png", "feature-1024x500.png"): z.write(HERE / name, name)
     for place in listing:
         app = APP.get(place, place.split("-")[0])
-        for n in range(1, 6):
+        for n in range(1, 7):
             picture = Image.open(pictures / f"{app}-{n}.png").convert("RGB")
             assert picture.size == (1080, 1920), (app, n)
-            # Google Play takes no transparent layer; as JPEG the 160 pictures are a third of the size.
+            # Google Play takes no transparent layer; as JPEG the 192 pictures are a third of the size.
             made = io.BytesIO(); picture.save(made, "JPEG", quality=92, subsampling=0)
             z.writestr(f"screenshots/{place}/{n}.jpg", made.getvalue())
 print(out, pathlib.Path(out).stat().st_size // 1000, "KB,", len(listing), "languages")

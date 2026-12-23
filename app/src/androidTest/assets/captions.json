@@ -1,422 +1,452 @@
 {
-"en": {
-"captions": [
-"Your script follows your voice",
-"Your voice stays on your phone",
-"Film while you read. The text is never in the video",
-"Opens Word, PowerPoint and text files",
-"Set up the way you read"
-],
-"titles": [
-"Welcome to my channel",
-"Product launch",
-"Course, lesson 1"
-]
-},
-"de": {
-"captions": [
-"Dein Skript folgt deiner Stimme",
-"Deine Stimme bleibt auf deinem Handy",
-"Filmen beim Lesen. Der Text ist nie im Video",
-"Öffnet Word-, PowerPoint- und Textdateien",
-"Eingestellt, wie du liest"
-],
-"titles": [
-"Willkommen auf meinem Kanal",
-"Produktvorstellung",
-"Kurs, Lektion 1"
-]
-},
-"fr": {
-"captions": [
-"Votre texte suit votre voix",
-"Votre voix reste sur votre téléphone",
-"Filmez en lisant. Le texte n’est jamais dans la vidéo",
-"Ouvre Word, PowerPoint et les fichiers texte",
-"Réglé à votre façon de lire"
-],
-"titles": [
-"Bienvenue sur ma chaîne",
-"Lancement du produit",
-"Cours, leçon 1"
-]
-},
-"es": {
-"captions": [
-"Tu guion sigue tu voz",
-"Tu voz se queda en tu teléfono",
-"Graba mientras lees. El texto nunca sale en el vídeo",
-"Abre Word, PowerPoint y archivos de texto",
-"A tu forma de leer"
-],
-"titles": [
-"Bienvenida al canal",
-"Lanzamiento del producto",
-"Curso, lección 1"
-]
-},
-"it": {
-"captions": [
-"Il tuo testo segue la tua voce",
-"La tua voce resta sul tuo telefono",
-"Registra mentre leggi. Il testo non è mai nel video",
-"Apre Word, PowerPoint e file di testo",
-"Come leggi tu"
-],
-"titles": [
-"Benvenuti sul mio canale",
-"Lancio del prodotto",
-"Corso, lezione 1"
-]
-},
-"pt": {
-"captions": [
-"Seu roteiro acompanha a sua voz",
-"A sua voz fica no seu celular",
-"Grave enquanto lê. O texto nunca aparece no vídeo",
-"Abre Word, PowerPoint e arquivos de texto",
-"Do jeito que você lê"
-],
-"titles": [
-"Boas-vindas ao canal",
-"Lançamento do produto",
-"Curso, aula 1"
-]
-},
-"nl": {
-"captions": [
-"Je tekst volgt je stem",
-"Je stem blijft op je telefoon",
-"Film terwijl je leest. De tekst staat nooit in de video",
-"Opent Word, PowerPoint en tekstbestanden",
-"Zoals jij leest"
-],
-"titles": [
-"Welkom op mijn kanaal",
-"Productlancering",
-"Cursus, les 1"
-]
-},
-"sv": {
-"captions": [
-"Ditt manus följer din röst",
-"Din röst stannar i telefonen",
-"Filma medan du läser. Texten syns aldrig i videon",
-"Öppnar Word, PowerPoint och textfiler",
-"Som du läser"
-],
-"titles": [
-"Välkommen till min kanal",
-"Produktlansering",
-"Kurs, lektion 1"
-]
-},
-"da": {
-"captions": [
-"Dit manuskript følger din stemme",
-"Din stemme bliver på telefonen",
-"Film, mens du læser. Teksten er aldrig med i videoen",
-"Åbner Word, PowerPoint og tekstfiler",
-"Som du læser"
-],
-"titles": [
-"Velkommen til min kanal",
-"Produktlancering",
-"Kursus, lektion 1"
-]
-},
-"nb": {
-"captions": [
-"Manuset følger stemmen din",
-"Stemmen din blir på telefonen",
-"Film mens du leser. Teksten er aldri med i videoen",
-"Åpner Word, PowerPoint og tekstfiler",
-"Slik du leser"
-],
-"titles": [
-"Velkommen til kanalen min",
-"Produktlansering",
-"Kurs, leksjon 1"
-]
-},
-"pl": {
-"captions": [
-"Tekst idzie za twoim głosem",
-"Twój głos zostaje w telefonie",
-"Nagrywaj, czytając. Tekstu nigdy nie ma w filmie",
-"Otwiera Word, PowerPoint i pliki tekstowe",
-"Tak, jak czytasz"
-],
-"titles": [
-"Witaj na moim kanale",
-"Premiera produktu",
-"Kurs, lekcja 1"
-]
-},
-"tr": {
-"captions": [
-"Metnin sesini takip eder",
-"Sesin telefonunda kalır",
-"Okurken çek. Metin videoda hiç görünmez",
-"Word, PowerPoint ve metin dosyalarını açar",
-"Okuduğun gibi"
-],
-"titles": [
-"Kanalıma hoş geldin",
-"Ürün lansmanı",
-"Kurs, 1. ders"
-]
-},
-"ja": {
-"captions": [
-"台本が声についてくる",
-"声はスマホの中だけで認識",
-"読みながら撮影。台本は動画に映りません",
-"Word、PowerPoint、テキストを開ける",
-"読みやすいように設定"
-],
-"titles": [
-"チャンネルへようこそ",
-"新製品の発表",
-"講座 第1回"
-]
-},
-"ko": {
-"captions": [
-"대본이 목소리를 따라갑니다",
-"목소리는 내 휴대폰에만",
-"읽으면서 촬영. 대본은 영상에 나오지 않아요",
-"Word, PowerPoint, 텍스트 파일 열기",
-"읽기 편하게 설정"
-],
-"titles": [
-"채널에 오신 것을 환영합니다",
-"제품 출시",
-"강의 1강"
-]
-},
-"zh-CN": {
-"captions": [
-"台词跟着你的声音走",
-"声音只留在手机上",
-"边读边录，台词不会出现在视频里",
-"可打开 Word、PowerPoint 和文本文件",
-"按你的习惯设置"
-],
-"titles": [
-"欢迎来到我的频道",
-"产品发布",
-"课程第 1 课"
-]
-},
-"zh-TW": {
-"captions": [
-"講稿跟著你的聲音走",
-"聲音只留在手機上",
-"邊唸邊錄，講稿不會出現在影片裡",
-"可開啟 Word、PowerPoint 和文字檔",
-"照你的習慣設定"
-],
-"titles": [
-"歡迎來到我的頻道",
-"產品發表",
-"課程第 1 課"
-]
-},
-"uk": {
-"captions": [
-"Текст іде за вашим голосом",
-"Ваш голос лишається в телефоні",
-"Знімайте, читаючи. Тексту ніколи немає у відео",
-"Відкриває Word, PowerPoint і текстові файли",
-"Так, як ви читаєте"
-],
-"titles": [
-"Вітаю на моєму каналі",
-"Презентація продукту",
-"Курс, урок 1"
-]
-},
-"ru": {
-"captions": [
-"Текст идёт за вашим голосом",
-"Ваш голос остаётся в телефоне",
-"Снимайте, читая. Текста никогда нет в видео",
-"Открывает Word, PowerPoint и текстовые файлы",
-"Так, как вы читаете"
-],
-"titles": [
-"Добро пожаловать на канал",
-"Запуск продукта",
-"Курс, урок 1"
-]
-},
-"cs": {
-"captions": [
-"Text jde za vaším hlasem",
-"Váš hlas zůstává v telefonu",
-"Natáčejte při čtení. Text ve videu nikdy není",
-"Otevře Word, PowerPoint i textové soubory",
-"Tak, jak čtete"
-],
-"titles": [
-"Vítejte na mém kanálu",
-"Uvedení produktu",
-"Kurz, lekce 1"
-]
-},
-"sk": {
-"captions": [
-"Text ide za vaším hlasom",
-"Váš hlas zostáva v telefóne",
-"Nakrúcajte pri čítaní. Text vo videu nikdy nie je",
-"Otvorí Word, PowerPoint aj textové súbory",
-"Tak, ako čítate"
-],
-"titles": [
-"Vitajte na mojom kanáli",
-"Uvedenie produktu",
-"Kurz, lekcia 1"
-]
-},
-"fi": {
-"captions": [
-"Tekstisi seuraa ääntäsi",
-"Äänesi pysyy puhelimessasi",
-"Kuvaa lukiessasi. Teksti ei koskaan näy videossa",
-"Avaa Word-, PowerPoint- ja tekstitiedostot",
-"Niin kuin sinä luet"
-],
-"titles": [
-"Tervetuloa kanavalleni",
-"Tuotejulkistus",
-"Kurssi, oppitunti 1"
-]
-},
-"hu": {
-"captions": [
-"A szöveged követi a hangodat",
-"A hangod a telefonodon marad",
-"Vedd fel olvasás közben. A szöveg soha nem látszik a videón",
-"Megnyitja a Word-, PowerPoint- és szövegfájlokat",
-"Ahogy te olvasol"
-],
-"titles": [
-"Üdv a csatornámon",
-"Termékbemutató",
-"Tanfolyam, 1. lecke"
-]
-},
-"ro": {
-"captions": [
-"Textul îți urmează vocea",
-"Vocea ta rămâne pe telefon",
-"Filmează în timp ce citești. Textul nu apare niciodată în video",
-"Deschide Word, PowerPoint și fișiere text",
-"Așa cum citești tu"
-],
-"titles": [
-"Bun venit pe canalul meu",
-"Lansarea produsului",
-"Curs, lecția 1"
-]
-},
-"el": {
-"captions": [
-"Το κείμενο ακολουθεί τη φωνή σου",
-"Η φωνή σου μένει στο κινητό σου",
-"Τράβα βίντεο καθώς διαβάζεις. Το κείμενο δεν φαίνεται ποτέ",
-"Ανοίγει Word, PowerPoint και αρχεία κειμένου",
-"Όπως διαβάζεις εσύ"
-],
-"titles": [
-"Καλώς ήρθατε στο κανάλι μου",
-"Παρουσίαση προϊόντος",
-"Μάθημα 1"
-]
-},
-"hr": {
-"captions": [
-"Tekst prati tvoj glas",
-"Tvoj glas ostaje na mobitelu",
-"Snimaj dok čitaš. Teksta nikad nema u videu",
-"Otvara Word, PowerPoint i tekstualne datoteke",
-"Kako ti čitaš"
-],
-"titles": [
-"Dobro došli na moj kanal",
-"Predstavljanje proizvoda",
-"Tečaj, lekcija 1"
-]
-},
-"vi": {
-"captions": [
-"Kịch bản chạy theo giọng nói",
-"Giọng nói ở lại trên điện thoại",
-"Vừa đọc vừa quay. Chữ không bao giờ có trong video",
-"Mở tệp Word, PowerPoint và văn bản",
-"Theo cách bạn đọc"
-],
-"titles": [
-"Chào mừng đến với kênh",
-"Ra mắt sản phẩm",
-"Khóa học, bài 1"
-]
-},
-"in": {
-"captions": [
-"Naskahmu mengikuti suaramu",
-"Suaramu tetap di ponselmu",
-"Rekam sambil membaca. Teks tidak pernah ada di video",
-"Membuka file Word, PowerPoint, dan teks",
-"Sesuai caramu membaca"
-],
-"titles": [
-"Selamat datang di kanalku",
-"Peluncuran produk",
-"Kursus, pelajaran 1"
-]
-},
-"th": {
-"captions": [
-"สคริปต์เลื่อนตามเสียงคุณ",
-"เสียงของคุณอยู่ในมือถือเท่านั้น",
-"ถ่ายไปอ่านไป ข้อความไม่ปรากฏในวิดีโอ",
-"เปิดไฟล์ Word, PowerPoint และข้อความ",
-"ตั้งค่าในแบบที่คุณอ่าน"
-],
-"titles": [
-"ยินดีต้อนรับสู่ช่อง",
-"เปิดตัวสินค้า",
-"คอร์สเรียน บทที่ 1"
-]
-},
-"ar": {
-"captions": [
-"نصك يتبع صوتك",
-"صوتك يبقى على هاتفك",
-"صوّر وأنت تقرأ. لا يظهر النص في الفيديو أبدًا",
-"يفتح ملفات Word وPowerPoint والنصوص",
-"كما تحب أن تقرأ"
-],
-"titles": [
-"مرحبًا بكم في قناتي",
-"إطلاق المنتج",
-"الدورة، الدرس 1"
-]
-},
-"iw": {
-"captions": [
-"הטקסט זז לפי הקול שלך",
-"הקול שלך נשאר בטלפון",
-"מצלמים תוך כדי קריאה. הטקסט אף פעם לא בסרטון",
-"פותח קובצי Word‏, PowerPoint וטקסט",
-"כמו שנוח לך לקרוא"
-],
-"titles": [
-"ברוכים הבאים לערוץ",
-"השקת המוצר",
-"קורס, שיעור 1"
-]
-}
+ "en": {
+  "captions": [
+   "Your script follows your voice",
+   "Your voice stays on your phone",
+   "Film while you read. The text is never in the video",
+   "Opens Word, PowerPoint and text files",
+   "Set up the way you read",
+   "Floats over any app you film with"
+  ],
+  "titles": [
+   "Welcome to my channel",
+   "Product launch",
+   "Course, lesson 1"
+  ]
+ },
+ "de": {
+  "captions": [
+   "Dein Skript folgt deiner Stimme",
+   "Deine Stimme bleibt auf deinem Handy",
+   "Filmen beim Lesen. Der Text ist nie im Video",
+   "Öffnet Word-, PowerPoint- und Textdateien",
+   "Eingestellt, wie du liest",
+   "Schwebt über jeder App, mit der du filmst"
+  ],
+  "titles": [
+   "Willkommen auf meinem Kanal",
+   "Produktvorstellung",
+   "Kurs, Lektion 1"
+  ]
+ },
+ "fr": {
+  "captions": [
+   "Votre texte suit votre voix",
+   "Votre voix reste sur votre téléphone",
+   "Filmez en lisant. Le texte n’est jamais dans la vidéo",
+   "Ouvre Word, PowerPoint et les fichiers texte",
+   "Réglé à votre façon de lire",
+   "Flotte au-dessus de l’app avec laquelle vous filmez"
+  ],
+  "titles": [
+   "Bienvenue sur ma chaîne",
+   "Lancement du produit",
+   "Cours, leçon 1"
+  ]
+ },
+ "es": {
+  "captions": [
+   "Tu guion sigue tu voz",
+   "Tu voz se queda en tu teléfono",
+   "Graba mientras lees. El texto nunca sale en el vídeo",
+   "Abre Word, PowerPoint y archivos de texto",
+   "A tu forma de leer",
+   "Flota sobre la app con la que grabas"
+  ],
+  "titles": [
+   "Bienvenida al canal",
+   "Lanzamiento del producto",
+   "Curso, lección 1"
+  ]
+ },
+ "it": {
+  "captions": [
+   "Il tuo testo segue la tua voce",
+   "La tua voce resta sul tuo telefono",
+   "Registra mentre leggi. Il testo non è mai nel video",
+   "Apre Word, PowerPoint e file di testo",
+   "Come leggi tu",
+   "Fluttua sopra l’app con cui filmi"
+  ],
+  "titles": [
+   "Benvenuti sul mio canale",
+   "Lancio del prodotto",
+   "Corso, lezione 1"
+  ]
+ },
+ "pt": {
+  "captions": [
+   "Seu roteiro acompanha a sua voz",
+   "A sua voz fica no seu celular",
+   "Grave enquanto lê. O texto nunca aparece no vídeo",
+   "Abre Word, PowerPoint e arquivos de texto",
+   "Do jeito que você lê",
+   "Flutua sobre o app com que você grava"
+  ],
+  "titles": [
+   "Boas-vindas ao canal",
+   "Lançamento do produto",
+   "Curso, aula 1"
+  ]
+ },
+ "nl": {
+  "captions": [
+   "Je tekst volgt je stem",
+   "Je stem blijft op je telefoon",
+   "Film terwijl je leest. De tekst staat nooit in de video",
+   "Opent Word, PowerPoint en tekstbestanden",
+   "Zoals jij leest",
+   "Zweeft boven elke app waarmee je filmt"
+  ],
+  "titles": [
+   "Welkom op mijn kanaal",
+   "Productlancering",
+   "Cursus, les 1"
+  ]
+ },
+ "sv": {
+  "captions": [
+   "Ditt manus följer din röst",
+   "Din röst stannar i telefonen",
+   "Filma medan du läser. Texten syns aldrig i videon",
+   "Öppnar Word, PowerPoint och textfiler",
+   "Som du läser",
+   "Svävar ovanpå appen du filmar med"
+  ],
+  "titles": [
+   "Välkommen till min kanal",
+   "Produktlansering",
+   "Kurs, lektion 1"
+  ]
+ },
+ "da": {
+  "captions": [
+   "Dit manuskript følger din stemme",
+   "Din stemme bliver på telefonen",
+   "Film, mens du læser. Teksten er aldrig med i videoen",
+   "Åbner Word, PowerPoint og tekstfiler",
+   "Som du læser",
+   "Svæver over den app, du filmer med"
+  ],
+  "titles": [
+   "Velkommen til min kanal",
+   "Produktlancering",
+   "Kursus, lektion 1"
+  ]
+ },
+ "nb": {
+  "captions": [
+   "Manuset følger stemmen din",
+   "Stemmen din blir på telefonen",
+   "Film mens du leser. Teksten er aldri med i videoen",
+   "Åpner Word, PowerPoint og tekstfiler",
+   "Slik du leser",
+   "Svever over appen du filmer med"
+  ],
+  "titles": [
+   "Velkommen til kanalen min",
+   "Produktlansering",
+   "Kurs, leksjon 1"
+  ]
+ },
+ "pl": {
+  "captions": [
+   "Tekst idzie za twoim głosem",
+   "Twój głos zostaje w telefonie",
+   "Nagrywaj, czytając. Tekstu nigdy nie ma w filmie",
+   "Otwiera Word, PowerPoint i pliki tekstowe",
+   "Tak, jak czytasz",
+   "Okno z tekstem nad aplikacją, w której nagrywasz"
+  ],
+  "titles": [
+   "Witaj na moim kanale",
+   "Premiera produktu",
+   "Kurs, lekcja 1"
+  ]
+ },
+ "tr": {
+  "captions": [
+   "Metnin sesini takip eder",
+   "Sesin telefonunda kalır",
+   "Okurken çek. Metin videoda hiç görünmez",
+   "Word, PowerPoint ve metin dosyalarını açar",
+   "Okuduğun gibi",
+   "Çekim yaptığın uygulamanın üstünde durur"
+  ],
+  "titles": [
+   "Kanalıma hoş geldin",
+   "Ürün lansmanı",
+   "Kurs, 1. ders"
+  ]
+ },
+ "ja": {
+  "captions": [
+   "台本が声についてくる",
+   "声はスマホの中だけで認識",
+   "読みながら撮影。台本は動画に映りません",
+   "Word、PowerPoint、テキストを開ける",
+   "読みやすいように設定",
+   "撮影するアプリの上に台本を表示"
+  ],
+  "titles": [
+   "チャンネルへようこそ",
+   "新製品の発表",
+   "講座 第1回"
+  ]
+ },
+ "ko": {
+  "captions": [
+   "대본이 목소리를 따라갑니다",
+   "목소리는 내 휴대폰에만",
+   "읽으면서 촬영. 대본은 영상에 나오지 않아요",
+   "Word, PowerPoint, 텍스트 파일 열기",
+   "읽기 편하게 설정",
+   "촬영하는 앱 위에 대본이 떠요"
+  ],
+  "titles": [
+   "채널에 오신 것을 환영합니다",
+   "제품 출시",
+   "강의 1강"
+  ]
+ },
+ "zh-CN": {
+  "captions": [
+   "台词跟着你的声音走",
+   "声音只留在手机上",
+   "边读边录，台词不会出现在视频里",
+   "可打开 Word、PowerPoint 和文本文件",
+   "按你的习惯设置",
+   "悬浮在你用来拍摄的应用上方"
+  ],
+  "titles": [
+   "欢迎来到我的频道",
+   "产品发布",
+   "课程第 1 课"
+  ]
+ },
+ "zh-TW": {
+  "captions": [
+   "講稿跟著你的聲音走",
+   "聲音只留在手機上",
+   "邊唸邊錄，講稿不會出現在影片裡",
+   "可開啟 Word、PowerPoint 和文字檔",
+   "照你的習慣設定",
+   "懸浮在你用來拍攝的 App 上方"
+  ],
+  "titles": [
+   "歡迎來到我的頻道",
+   "產品發表",
+   "課程第 1 課"
+  ]
+ },
+ "uk": {
+  "captions": [
+   "Текст іде за вашим голосом",
+   "Ваш голос лишається в телефоні",
+   "Знімайте, читаючи. Тексту ніколи немає у відео",
+   "Відкриває Word, PowerPoint і текстові файли",
+   "Так, як ви читаєте",
+   "Текст поверх застосунку, у якому ви знімаєте"
+  ],
+  "titles": [
+   "Вітаю на моєму каналі",
+   "Презентація продукту",
+   "Курс, урок 1"
+  ]
+ },
+ "ru": {
+  "captions": [
+   "Текст идёт за вашим голосом",
+   "Ваш голос остаётся в телефоне",
+   "Снимайте, читая. Текста никогда нет в видео",
+   "Открывает Word, PowerPoint и текстовые файлы",
+   "Так, как вы читаете",
+   "Текст поверх приложения, в котором вы снимаете"
+  ],
+  "titles": [
+   "Добро пожаловать на канал",
+   "Запуск продукта",
+   "Курс, урок 1"
+  ]
+ },
+ "cs": {
+  "captions": [
+   "Text jde za vaším hlasem",
+   "Váš hlas zůstává v telefonu",
+   "Natáčejte při čtení. Text ve videu nikdy není",
+   "Otevře Word, PowerPoint i textové soubory",
+   "Tak, jak čtete",
+   "Text nad aplikací, ve které natáčíte"
+  ],
+  "titles": [
+   "Vítejte na mém kanálu",
+   "Uvedení produktu",
+   "Kurz, lekce 1"
+  ]
+ },
+ "sk": {
+  "captions": [
+   "Text ide za vaším hlasom",
+   "Váš hlas zostáva v telefóne",
+   "Nakrúcajte pri čítaní. Text vo videu nikdy nie je",
+   "Otvorí Word, PowerPoint aj textové súbory",
+   "Tak, ako čítate",
+   "Text nad aplikáciou, v ktorej natáčate"
+  ],
+  "titles": [
+   "Vitajte na mojom kanáli",
+   "Uvedenie produktu",
+   "Kurz, lekcia 1"
+  ]
+ },
+ "fi": {
+  "captions": [
+   "Tekstisi seuraa ääntäsi",
+   "Äänesi pysyy puhelimessasi",
+   "Kuvaa lukiessasi. Teksti ei koskaan näy videossa",
+   "Avaa Word-, PowerPoint- ja tekstitiedostot",
+   "Niin kuin sinä luet",
+   "Leijuu kuvaussovelluksesi päällä"
+  ],
+  "titles": [
+   "Tervetuloa kanavalleni",
+   "Tuotejulkistus",
+   "Kurssi, oppitunti 1"
+  ]
+ },
+ "hu": {
+  "captions": [
+   "A szöveged követi a hangodat",
+   "A hangod a telefonodon marad",
+   "Vedd fel olvasás közben. A szöveg soha nem látszik a videón",
+   "Megnyitja a Word-, PowerPoint- és szövegfájlokat",
+   "Ahogy te olvasol",
+   "Lebeg az app felett, amivel filmezel"
+  ],
+  "titles": [
+   "Üdv a csatornámon",
+   "Termékbemutató",
+   "Tanfolyam, 1. lecke"
+  ]
+ },
+ "ro": {
+  "captions": [
+   "Textul îți urmează vocea",
+   "Vocea ta rămâne pe telefon",
+   "Filmează în timp ce citești. Textul nu apare niciodată în video",
+   "Deschide Word, PowerPoint și fișiere text",
+   "Așa cum citești tu",
+   "Plutește peste aplicația cu care filmezi"
+  ],
+  "titles": [
+   "Bun venit pe canalul meu",
+   "Lansarea produsului",
+   "Curs, lecția 1"
+  ]
+ },
+ "el": {
+  "captions": [
+   "Το κείμενο ακολουθεί τη φωνή σου",
+   "Η φωνή σου μένει στο κινητό σου",
+   "Τράβα βίντεο καθώς διαβάζεις. Το κείμενο δεν φαίνεται ποτέ",
+   "Ανοίγει Word, PowerPoint και αρχεία κειμένου",
+   "Όπως διαβάζεις εσύ",
+   "Πάνω από την εφαρμογή με την οποία γράφεις βίντεο"
+  ],
+  "titles": [
+   "Καλώς ήρθατε στο κανάλι μου",
+   "Παρουσίαση προϊόντος",
+   "Μάθημα 1"
+  ]
+ },
+ "hr": {
+  "captions": [
+   "Tekst prati tvoj glas",
+   "Tvoj glas ostaje na mobitelu",
+   "Snimaj dok čitaš. Teksta nikad nema u videu",
+   "Otvara Word, PowerPoint i tekstualne datoteke",
+   "Kako ti čitaš",
+   "Lebdi iznad aplikacije kojom snimaš"
+  ],
+  "titles": [
+   "Dobro došli na moj kanal",
+   "Predstavljanje proizvoda",
+   "Tečaj, lekcija 1"
+  ]
+ },
+ "vi": {
+  "captions": [
+   "Kịch bản chạy theo giọng nói",
+   "Giọng nói ở lại trên điện thoại",
+   "Vừa đọc vừa quay. Chữ không bao giờ có trong video",
+   "Mở tệp Word, PowerPoint và văn bản",
+   "Theo cách bạn đọc",
+   "Nổi trên ứng dụng bạn dùng để quay"
+  ],
+  "titles": [
+   "Chào mừng đến với kênh",
+   "Ra mắt sản phẩm",
+   "Khóa học, bài 1"
+  ]
+ },
+ "in": {
+  "captions": [
+   "Naskahmu mengikuti suaramu",
+   "Suaramu tetap di ponselmu",
+   "Rekam sambil membaca. Teks tidak pernah ada di video",
+   "Membuka file Word, PowerPoint, dan teks",
+   "Sesuai caramu membaca",
+   "Melayang di atas aplikasi perekammu"
+  ],
+  "titles": [
+   "Selamat datang di kanalku",
+   "Peluncuran produk",
+   "Kursus, pelajaran 1"
+  ]
+ },
+ "th": {
+  "captions": [
+   "สคริปต์เลื่อนตามเสียงคุณ",
+   "เสียงของคุณอยู่ในมือถือเท่านั้น",
+   "ถ่ายไปอ่านไป ข้อความไม่ปรากฏในวิดีโอ",
+   "เปิดไฟล์ Word, PowerPoint และข้อความ",
+   "ตั้งค่าในแบบที่คุณอ่าน",
+   "ลอยเหนือแอปที่คุณใช้ถ่าย"
+  ],
+  "titles": [
+   "ยินดีต้อนรับสู่ช่อง",
+   "เปิดตัวสินค้า",
+   "คอร์สเรียน บทที่ 1"
+  ]
+ },
+ "ar": {
+  "captions": [
+   "نصك يتبع صوتك",
+   "صوتك يبقى على هاتفك",
+   "صوّر وأنت تقرأ. لا يظهر النص في الفيديو أبدًا",
+   "يفتح ملفات Word وPowerPoint والنصوص",
+   "كما تحب أن تقرأ",
+   "نص عائم فوق التطبيق الذي تصوّر به"
+  ],
+  "titles": [
+   "مرحبًا بكم في قناتي",
+   "إطلاق المنتج",
+   "الدورة، الدرس 1"
+  ]
+ },
+ "iw": {
+  "captions": [
+   "הטקסט זז לפי הקול שלך",
+   "הקול שלך נשאר בטלפון",
+   "מצלמים תוך כדי קריאה. הטקסט אף פעם לא בסרטון",
+   "פותח קובצי Word‏, PowerPoint וטקסט",
+   "כמו שנוח לך לקרוא",
+   "מרחף מעל האפליקציה שבה מצלמים"
+  ],
+  "titles": [
+   "ברוכים הבאים לערוץ",
+   "השקת המוצר",
+   "קורס, שיעור 1"
+  ]
+ }
 }

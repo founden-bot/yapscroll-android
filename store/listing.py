@@ -1,5 +1,6 @@
 """The Google Play page in every language, checked against Play's lengths: python3 store/listing.py writes listing.json."""
 import json, pathlib
+from floating import F
 T = "YapScroll: "
 L = {
 "en-US": ("Voice Teleprompter", "Your script sits under the camera and follows your voice while you record.",
@@ -672,10 +673,13 @@ P = {
 }
 SAME = {"en-GB": "en-US", "es-419": "es-ES"}
 out = {}
-for k, (title, short, full) in L.items():
+for k, (title, _, full) in L.items():
+    # The window over other apps stands second, after the voice.
+    short, head, first, rest = F[k]
+    parts = full.split("\n\n"); parts.insert(2, f"{head}\n{first} {rest}" if k not in ("ja-JP", "zh-CN", "zh-TW") else f"{head}\n{first}{rest}"); full = "\n\n".join(parts)
     assert len(T + title) <= 30 and len(short) <= 80 and len(full) <= 4000 and len(P[k][0]) <= 80, (k, len(T + title), len(short), len(full), len(P[k][0]))
-    assert "\u2014" not in full + short and "YapCam" not in full + short and "iPhone" not in full
-    out[k] = {"title": T + title, "shortDescription": short, "fullDescription": full, "releaseNotes": P[k][1], "product": {"title": "YapScroll Pro", "description": P[k][0]}}
+    assert len(first) <= 500 and "\u2014" not in full + short and "YapCam" not in full + short and "iPhone" not in full
+    out[k] = {"title": T + title, "shortDescription": short, "fullDescription": full, "releaseNotes": P[k][1], "updateNotes": first, "product": {"title": "YapScroll Pro", "description": P[k][0]}}
 for k, v in SAME.items():
     out[k] = out[v]
 pathlib.Path(__file__).with_name("listing.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
