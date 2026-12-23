@@ -170,6 +170,27 @@ class Walk {
         find("voice").click()
     }
 
+    /** The video's sound and the listening each have the microphone open at the same time; Android must silence neither. */
+    @Test fun theMicrophoneServesTheVideoAndTheListening() {
+        script("Both", String(asset("reading.txt")).trim(), "en")
+        main { library.markOffered() }
+        val own = realSource()
+        var read = 0L
+        Listener.source = { object : Listener.Sound { override fun open() = own.open(); override fun read(into: ShortArray) = own.read(into).also { read += it }; override fun close() = own.close() } }
+        val before = videos()
+        find("record").click()
+        find("timer", 20_000)
+        SystemClock.sleep(6000)
+        val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
+        find("record").click()
+        find("saved")
+        say("both microphones: $now (source, silenced), ${read / 16000f} s heard")
+        assertEquals("two are open: $now", 2, now.size)
+        assertTrue("one is silenced: $now", now.none { it.second })
+        assertTrue("only ${read / 16000f} s were heard", read > 16000 * 5)
+        assertEquals(before.size + 1, videos().size)
+    }
+
     private fun videos(): List<Uri> = context.contentResolver.query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Video.Media._ID), null, null, null)!!.use { c -> buildList { while (c.moveToNext()) add(Uri.withAppendedPath(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, c.getString(0))) } }
 
     @Test fun writesAndChoosesScripts() {

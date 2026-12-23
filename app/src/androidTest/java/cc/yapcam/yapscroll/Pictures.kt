@@ -36,8 +36,21 @@ class Pictures {
 
     @Test fun all() {
         for (p in listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)) test.uiAutomation.grantRuntimePermission(context.packageName, p)
-        Listener.source = { object : Listener.Sound { override fun open() = true; override fun read(into: ShortArray): Int { Thread.sleep(into.size / 16L); into.fill(0); return into.size }; override fun close() = Unit } }
-        val stage = test.context.assets.open("presenter.jpg").use(BitmapFactory::decodeStream)
+        // Where the app hears the words of this language the pictures show that; elsewhere they show the text moving while someone speaks.
+        val hears = Speech.of(context).pack(mapOf("in" to "id", "iw" to "he", "zh-CN" to "zh", "zh-TW" to "zh")[lang] ?: lang) != null
+        Listener.source = { object : Listener.Sound {
+            private val dice = java.util.Random(7)
+            override fun open() = true
+            override fun read(into: ShortArray): Int { Thread.sleep(into.size / 16L); for (i in into.indices) into[i] = if (hears) 0 else dice.nextInt(9000).toShort(); return into.size }
+            override fun close() = Unit
+        } }
+        // The presenter sits lower than in the footage, so the script lies above the eyes; what is left open above is under the script.
+        val film = test.context.assets.open("presenter.jpg").use(BitmapFactory::decodeStream)
+        val stage = Bitmap.createBitmap(film.width, film.height, Bitmap.Config.ARGB_8888).also { b ->
+            val down = film.height * 0.2f; val c = Canvas(b); val smooth = Paint(Paint.FILTER_BITMAP_FLAG)
+            c.drawBitmap(film, android.graphics.Rect(0, 0, film.width, 40), RectF(0f, 0f, film.width.toFloat(), down + 1), smooth)
+            c.drawBitmap(film, 0f, down, smooth)
+        }
         val library = Library.of(context)
         val starter = library.current!!
         test.runOnMainSync {
@@ -50,12 +63,12 @@ class Pictures {
         find("read"); SystemClock.sleep(1500)
         val activity = Walk.shown()
         val reader = activity.reader!!
-        fun say(share: Float) = test.runOnMainSync { reader.heard(starter.body.take((starter.body.length * share).toInt()), "one") }
+        fun say(share: Float) { if (hears) { test.runOnMainSync { reader.heard(starter.body.take((starter.body.length * share).toInt()), "one") }; SystemClock.sleep(300) } else SystemClock.sleep(2300) }
 
         find("read").click(); SystemClock.sleep(900); say(0.12f); SystemClock.sleep(300); say(0.3f); SystemClock.sleep(1300)
         picture(1, 0)
         find("read").click(); SystemClock.sleep(500)
-        find("record").click(); find("timer"); SystemClock.sleep(6500); say(0.2f); SystemClock.sleep(300); say(0.45f); SystemClock.sleep(1200)
+        find("record").click(); find("timer"); SystemClock.sleep(if (hears) 6500 else 2500); say(0.2f); SystemClock.sleep(300); say(0.45f); SystemClock.sleep(1200)
         picture(2, 2)
         find("record").click(); find("saved"); SystemClock.sleep(700)
         find("scripts").click(); find("list"); SystemClock.sleep(900)

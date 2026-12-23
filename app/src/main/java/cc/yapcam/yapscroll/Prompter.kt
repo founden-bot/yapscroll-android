@@ -94,7 +94,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-/** Store pictures are taken on a phone without a camera: a test puts a picture here, and nothing else ever does. */
+/** Store pictures are taken on a phone without a camera: a test puts a picture here, and nothing else ever does. No speech files are fetched then. */
 object Stage { var picture by mutableStateOf<android.graphics.Bitmap?>(null) }
 
 /** What the last finished take left behind. */
@@ -131,9 +131,9 @@ fun Prompter(activity: MainActivity) {
         language = script?.let { speech.languageOf(it) }
         val pack = language?.let { speech.pack(it) }
         // Ready before it is needed, on a connection that costs nothing by the megabyte.
-        if (options.voice && pack != null && pack.megabytes < 200 && !speech.ready(pack) && speech.unmetered()) speech.fetch(pack)
+        if (Stage.picture == null && options.voice && pack != null && pack.megabytes < 200 && !speech.ready(pack) && speech.unmetered()) speech.fetch(pack)
     }
-    val pack = language?.let { speech.pack(it) }
+    val pack = language?.let { speech.pack(it) }.takeIf { Stage.picture == null }
     val fetch = pack?.let { speech.fetches[it.id] }
 
     val controller = remember {

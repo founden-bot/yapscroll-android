@@ -9,7 +9,7 @@ S="$ANDROID_HOME/cmdline-tools/latest/bin"
 IMAGE="system-images;android-$1;$2;x86_64"
 yes | "$S/sdkmanager" --install emulator platform-tools "$IMAGE" >/dev/null 2>&1 || yes | "$S/sdkmanager" --install emulator platform-tools "$IMAGE"
 echo no | "$S/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_6 --force >/dev/null
-printf 'hw.keyboard=no\nhw.ramSize=4096\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+printf 'hw.keyboard=no\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=6G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
 # A phone that has not started after two and a half minutes never does: it is started anew.
 for try in 1 2 3; do
   nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -camera-back emulated -camera-front emulated >emulator.log 2>&1 &

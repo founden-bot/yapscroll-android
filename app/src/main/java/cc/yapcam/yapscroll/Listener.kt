@@ -53,7 +53,7 @@ class Listener(private val folder: File?, private val events: Events) {
         if (!sound.open()) { say { closed() }; return }
         var recognizer: OnlineRecognizer? = null
         val queue = java.util.concurrent.LinkedBlockingQueue<FloatArray>(200)
-        // Getting ready to hear words takes a second or two; the microphone is already open, so nothing said is lost.
+        // Getting ready to hear words takes a second or two; the microphone is already open, so nothing said is lost: it is caught up right after.
         val ear = folder?.let { dir -> thread(name = "ear") { hear(dir, queue) { recognizer = it } } }
         val samples = ShortArray(RATE / 10)
         var floor = 0.004
@@ -93,8 +93,6 @@ class Listener(private val folder: File?, private val events: Events) {
         var text = ""
         var busy = 0.0
         var heard = 0.0
-        // What gathered while the files were read is caught up first, and does not count against the phone.
-        var caughtUp = false
         try {
             while (running) {
                 val part = queue.poll(200, java.util.concurrent.TimeUnit.MILLISECONDS) ?: continue
@@ -104,11 +102,12 @@ class Listener(private val folder: File?, private val events: Events) {
                 val now = recognizer.getResult(stream).text.trim()
                 if (now != text) { text = now; if (now.isNotEmpty()) { val id = "$session.$utterance"; say { heard(now, id) } } }
                 if (recognizer.isEndpoint(stream)) { recognizer.reset(stream); utterance++; text = "" }
-                if (!caughtUp) { caughtUp = queue.size < 2; continue }
                 busy += (System.nanoTime() - began) / 1e9
                 heard += part.size / RATE.toDouble()
-                if (heard >= 10) {
-                    if (busy > heard * 0.95) { say { withoutWords(Why.SLOW) }; return }
+                if (heard >= 8) {
+                    if (BuildConfig.DEBUG) android.util.Log.i(TAG, "hearing takes %.2f of real time, %.1f s behind".format(busy / heard, queue.size / 10f))
+                    // A phone that hears slower than people speak falls behind further with every sentence.
+                    if (busy > heard * 0.9) { say { withoutWords(Why.SLOW) }; return }
                     busy = 0.0; heard = 0.0
                 }
             }
