@@ -33,6 +33,7 @@ jobs:
           adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
           # A screen of a quarter of the pixels: this machine draws them without a graphics card, on the processor the listening needs too.
           set -- ${{ inputs.screen }}; adb shell wm size $1; adb shell wm density $2
+          python3 tools/settle.py
           adb logcat -G 8M; adb logcat -c
           # "Walk#a,b" is what the runner calls "cc...Walk#a,cc...Walk#b".
           P="${{ matrix.part }}"; K="${P%%#*}"; C="cc.yapcam.yapscroll.$K"; case "$P" in *#*) C=$(echo "${P#*#}" | tr ',' '\n' | sed "s/^/cc.yapcam.yapscroll.$K#/" | paste -sd, -);; esac
