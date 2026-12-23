@@ -283,6 +283,99 @@ class Walk {
         device.pressBack()
     }
 
+    private fun float(): Floating = main { Floating.open } ?: run { shot("no-float"); error("no window over the other apps") }
+
+    /** The script over another app: asked for once, moved and pulled by its bar, beside the lens when the phone is turned, and gone in the app itself. */
+    @Test fun theScriptFloatsOverOtherApps() {
+        val mine = context.packageName
+        shell("appops set $mine SYSTEM_ALERT_WINDOW deny")
+        script("Over others", (1..300).joinToString(" ") { "word$it" })
+        find("float"); shot("float-chip")
+        find("float").click()
+        find("float-how"); shot("float-ask")
+        find("float-go").click()
+        SystemClock.sleep(4000); shot("float-settings-page")
+        assertTrue("it floats without the permission", main { Floating.open } == null)
+        shell("appops set $mine SYSTEM_ALERT_WINDOW allow")
+        find("float-play"); shot("float-given")
+        // Whoever steps back from the settings page comes through the app, which leaves the window where it is.
+        context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        SystemClock.sleep(2500)
+        find("float-play"); assertTrue("the app stays in front", !front(mine)); shot("float-home")
+
+        context.startActivity(Intent().setClassName(test.context.packageName, OtherApp::class.java.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        SystemClock.sleep(2500)
+        assertTrue("the other app is in front", front(test.context.packageName))
+        find("float-faster").click(); find("float-faster").click()
+        assertEquals(160, main { library.options.wpm })
+        find("float-play").click()
+        find("float-countdown"); shot("float-countdown")
+        SystemClock.sleep(6000); val early = float().reader.place
+        SystemClock.sleep(9000); val late = float().reader.place
+        shot("float-runs")
+        say("over another app: word ${early.toInt()}, 9 s later ${late.toInt()}")
+        assertTrue("from $early to $late in 9 seconds", late - early in 12f..36f)
+        assertTrue("it counts as used", main { float().counted && library.floatsLeft == 2 })
+        // A tap on the text holds it.
+        find("script").click(); SystemClock.sleep(1200)
+        assertTrue("a tap does not hold it", !float().reader.running)
+
+        val bar = find("float-bar").visibleBounds; val was = float().place.y; val high = float().place.height
+        device.drag(bar.centerX() + 20, bar.centerY(), bar.centerX() + 20, bar.centerY() + 300, 30); SystemClock.sleep(600)
+        val moved = float().place.y - was
+        assertTrue("the bar moved it by $moved", moved in 240..310)
+        val corner = find("float-corner").visibleBounds
+        device.drag(corner.centerX(), corner.centerY(), corner.centerX(), corner.centerY() + 160, 30); SystemClock.sleep(600)
+        assertTrue("the corner pulled it from $high to ${float().place.height}", float().place.height - high in 110..175)
+        find("float-settings").click(); find("float-size"); shot("float-tuning"); find("float-settings").click()
+
+        try {
+            for ((side, turn) in listOf<Pair<String, () -> Unit>>("left" to { device.setOrientationLeft() }, "right" to { device.setOrientationRight() })) {
+                turn(); SystemClock.sleep(2500); shot("float-side-$side")
+                val p = float().place; val wide = maxOf(device.displayWidth, device.displayHeight)
+                say("on its $side: ${p.x} + ${p.width} of $wide")
+                if (side == "left") assertTrue("${p.x} of $wide", p.x < wide * 0.15f && p.x + p.width < wide * 0.65f) else assertTrue("${p.x} of $wide", p.x + p.width > wide * 0.85f && p.x > wide * 0.35f)
+            }
+        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+        SystemClock.sleep(1500); find("float-play")
+
+        // Its button for the scripts opens the app, where the window has nothing to do.
+        find("float-settings").click()
+        find("float-size"); device.findObject(By.res("float-scripts"))?.click() ?: main { context.startActivity(Intent(context, MainActivity::class.java).setAction(MainActivity.SCRIPTS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        find("list"); assertTrue("it still floats in the app", main { Floating.open } == null)
+        find("back").click(); find("float")
+
+        main { library.countFloat(); library.countFloat() }
+        find("float").click(); find("later"); shot("floats-used"); find("later").click()
+    }
+
+    private fun front(app: String) = shell("dumpsys activity activities").lineSequence().firstOrNull { "ResumedActivity" in it }.orEmpty().contains("$app/")
+
+    /** The phone's own camera app films with sound while the script runs over it. */
+    @Test fun theCameraAppKeepsItsSoundUnderTheWindow() {
+        shell("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
+        val intent = Intent(MediaStore.INTENT_ACTION_VIDEO_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val camera = context.packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName
+        org.junit.Assume.assumeTrue("no camera app on this phone: $camera", camera != null && camera != "android")
+        for (p in listOf("CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_MEDIA_VIDEO", "READ_MEDIA_IMAGES")) shell("pm grant $camera android.permission.$p")
+        script("Over the camera", (1..200).joinToString(" ") { "word$it" })
+        find("float").click(); find("float-play")
+        context.startActivity(intent); SystemClock.sleep(6000); shot("camera-app")
+        repeat(3) { device.findObject(By.res("$camera:id/confirm_button") )?.click(); SystemClock.sleep(500) }
+        find("float-play").click(); SystemClock.sleep(4000)
+        val shutter = device.findObject(By.res("$camera:id/shutter_button"))
+        org.junit.Assume.assumeTrue("$camera has no button this test knows", shutter != null)
+        val from = float().reader.place
+        shutter!!.click(); SystemClock.sleep(4000)
+        val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
+        SystemClock.sleep(3000); shot("camera-app-films")
+        val to = float().reader.place
+        say("over $camera: word ${from.toInt()} to ${to.toInt()}; microphones $now")
+        device.findObject(By.res("$camera:id/shutter_button"))?.click()
+        assertTrue("the text ran from $from to $to", to - from > 8)
+        assertTrue("a microphone is silenced: $now", now.none { it.second })
+    }
+
     companion object {
         /** The app's screen as it is now. */
         fun shown(): MainActivity {

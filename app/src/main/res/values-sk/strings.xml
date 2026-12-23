@@ -23,7 +23,7 @@
     <string name="pending">Nákup čaká na schválenie. %1$s sa zapne hneď, ako ho schvália.</string>
     <string name="that_was">Takto funguje „Podľa hlasu“</string>
     <string name="yours">„Podľa hlasu“ teraz máte v každom zábere.</string>
-    <string name="used">Bezplatné zábery s „Podľa hlasu“ na tento týždeň sú vyčerpané, týžtýždenne ich máte %1$d. Pro tento limit ruší.</string>
+    <string name="used">Bezplatné zábery s „Podľa hlasu“ na tento týždeň sú vyčerpané, týždenne ich máte %1$d. Pro tento limit ruší.</string>
     <string name="like_that_trial">Natáčajte tak každý záber, koľko ich potrebujete. Vyskúšajte %1$s: %2$s zadarmo.</string>
     <string name="like_that">S %1$s natočíte takto každý záber, koľko ich potrebujete. Bez neho sleduje „Podľa hlasu“ váš hlas zadarmo pri %2$d záberoch týždenne.</string>
     <string name="every_take">Text sleduje váš hlas v každom zábere a záberov natočíte, koľko potrebujete.</string>
@@ -31,8 +31,6 @@
     <string name="f1_note">Bez týždenného limitu. Drží s vami krok, keď hovoríte, robíte pauzy aj preskakujete.</string>
     <string name="f2">Skúšanie zostáva zadarmo</string>
     <string name="f2_note">Skúšanie s „Podľa hlasu“ a zábery s pevnou rýchlosťou zostávajú bez obmedzenia.</string>
-    <string name="f3">Všetko zostáva v telefóne</string>
-    <string name="f3_note">Váš hlas sa rozpoznáva priamo v zariadení. Nič sa nikam neodosiela.</string>
     <string name="again">Skúsiť znova</string>
     <string name="start_trial">Vyskúšať zadarmo</string>
     <string name="buy_for">Kúpiť za %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Sem napíšte alebo vložte svoj text.</string>
     <string name="starter_title">Prečítaj to nahlas</string>
     <string name="starter_body">Ahoj! Toto je môj prvý záber v YapScroll. Čítam nahlas a slová sledujú môj hlas. Keď spomalím, spomalia aj ony. Keď sa zastavím, počkajú na mňa. Teraz ťuknem na tlačidlo nahrávania, pozriem sa do objektívu a poviem to znova. Text zostáva na mojej obrazovke, nikdy nie vo videu.</string>
+    <string name="float_over">Text nad inými aplikáciami</string>
+    <string name="float_how">Čítajte text, kým natáčate v ktorejkoľvek inej aplikácii. Na ďalšej obrazovke vyberte %1$s a zapnite prepínač.</string>
+    <string name="float_tip">Otvorte aplikáciu, v ktorej natáčate, a stlačte prehrať</string>
+    <string name="see_through">Priehľadnosť</string>
+    <string name="float_used">Bezplatné plávajúce texty na tento týždeň sú vyčerpané, týždenne ich máte %1$d. Pro tento limit ruší.</string>
+    <string name="float_left">Bezplatné plávajúce texty na tento týždeň: zostáva %1$d z %2$d.</string>
+    <string name="float_note">Okno s textom nad fotoaparátom, sociálnou sieťou alebo hovorom. Bez týždenného limitu.</string>
+    <string name="slower">Pomalšie</string>
+    <string name="faster">Rýchlejšie</string>
+    <string name="resize">Zmeniť veľkosť</string>
 </resources>

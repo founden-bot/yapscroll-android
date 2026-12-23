@@ -170,6 +170,7 @@ fun Prompter(activity: MainActivity) {
     var failed by remember { mutableStateOf(false) }
     var settings by remember { mutableStateOf(false) }
     var askFetch by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var askFloat by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     fun ear(): Reader.Ear? = if (!options.voice) null else Reader.Ear(pack?.takeIf { speech.ready(it) }?.let { speech.folder(it) })
 
@@ -260,6 +261,17 @@ fun Prompter(activity: MainActivity) {
         heard(::begin)
     }
 
+    fun pressFloat() {
+        val now = script ?: return
+        reader.stop()
+        val from = if (reader.placedByHand) reader.place.toInt() else 0
+        when {
+            !library.mayFloat -> activity.page = MainActivity.Page.Pro(MainActivity.Why.FLOATS_USED)
+            !Floating.allowed(context) -> askFloat = { askFloat = null; Floating.ask(activity, now, from) }
+            Floating.show(context, now, from) -> activity.moveTaskToBack(true)
+        }
+    }
+
     fun stopRecording() { count?.cancel(); counting = 0; recording?.stop() }
 
     LaunchedEffect(reader.ended) { if (reader.ended && recording == null) { delay(900); finishRead() } }
@@ -300,6 +312,9 @@ fun Prompter(activity: MainActivity) {
                 Column(Modifier.weight(1f).fillMaxWidth().then(if (beside) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)) else Modifier).padding(horizontal = 16.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Said(reader, options.voice, pack, fetch, language, seconds.takeIf { recording != null })
                     if (!awake) After(activity, library, take, failed, refused && (!camera || !microphone), options.voice) { take = null }
+                    if (!awake && take == null && !script?.body.isNullOrBlank() && Floating.possible(context)) Chip(Modifier.padding(top = 8.dp).testTag("float"), onClick = ::pressFloat) {
+                        Icon(painterResource(R.drawable.ic_float), null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.float_over), fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
                 val sides = when { !beside -> WindowInsetsSides.Horizontal; lens == Lens.LEFT -> WindowInsetsSides.Right; else -> WindowInsetsSides.Left }
                 Controls(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(sides + WindowInsetsSides.Bottom)).fillMaxWidth(), wide, options.voice, awake = recording != null || counting > 0, reading = reader.running,
@@ -323,6 +338,10 @@ fun Prompter(activity: MainActivity) {
         AlertDialog({ askFetch = null }, containerColor = Card, text = { Text(stringResource(R.string.fetch_ask, Speech.nameOf(language ?: "en"), pack?.megabytes ?: 0), Modifier.testTag("fetch"), color = Color.White) },
             confirmButton = { TextButton({ pack?.let { speech.fetch(it) }; askFetch = null; then() }) { Text(stringResource(R.string.fetch_yes)) } },
             dismissButton = { TextButton({ askFetch = null; then() }) { Text(stringResource(R.string.not_now)) } })
+    }
+    askFloat?.let { go ->
+        AlertDialog({ askFloat = null }, containerColor = Card, title = { Text(stringResource(R.string.float_over)) }, text = { Text(stringResource(R.string.float_how, stringResource(R.string.app_name)), Modifier.testTag("float-how"), color = Color.White) },
+            confirmButton = { TextButton(go, Modifier.testTag("float-go")) { Text(stringResource(R.string.go_on)) } }, dismissButton = { TextButton({ askFloat = null }) { Text(stringResource(R.string.not_now)) } })
     }
     if (settings) SettingsSheet(activity, script, language) { settings = false }
 }
@@ -351,7 +370,7 @@ private fun lensSide(): Lens? {
 
 /** @param down how far down the panel the line being read stands, as a part of its height. */
 @Composable
-private fun PromptText(reader: Reader, options: Options, modifier: Modifier, down: Float) {
+internal fun PromptText(reader: Reader, options: Options, modifier: Modifier, down: Float) {
     val density = LocalDensity.current
     BoxWithConstraints(modifier.clipToBounds().testTag("script").graphicsLayer { scaleX = if (options.mirror) -1f else 1f }
         .pointerInput(reader) { detectVerticalDragGestures(onDragEnd = { reader.dropped() }, onDragCancel = { reader.dropped() }) { change, by -> change.consume(); reader.drag(by) } }) {

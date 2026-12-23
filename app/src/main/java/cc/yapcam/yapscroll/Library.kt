@@ -18,6 +18,8 @@ data class Script(val id: String = UUID.randomUUID().toString(), val title: Stri
 data class Options(
     val voice: Boolean = true, val wpm: Int = 140, val textSize: Int = 30, val mirror: Boolean = false, val camera: Boolean = true,
     val front: Boolean = true, val countdown: Boolean = true, val open: String? = null,
+    /** The window over other apps: its text size, how much shows through it in percent, and the size it was pulled to in dp (0: its own). */
+    val floatSize: Int = 21, val floatSee: Int = 15, val floatWide: Int = 0, val floatHigh: Int = 0,
 )
 
 /** Everything the app keeps, in one file on this phone. Nothing here leaves it. */
@@ -29,8 +31,9 @@ class Library private constructor(private val context: Context) {
         private set
     var pro by mutableStateOf(false)
         private set
-    /** Takes that followed the voice this week, and the Monday that week began. */
+    /** Takes that followed the voice this week, openings of the window over other apps, and the Monday that week began. */
     private var takes by mutableStateOf(0)
+    private var floats by mutableStateOf(0)
     private var week by mutableStateOf("")
     var finishedTakes = 0
         private set
@@ -44,9 +47,10 @@ class Library private constructor(private val context: Context) {
             saved.optJSONObject("options")?.let { o ->
                 val d = Options()
                 options = Options(o.optBoolean("voice", d.voice), o.optInt("wpm", d.wpm), o.optInt("textSize", d.textSize), o.optBoolean("mirror", d.mirror), o.optBoolean("camera", d.camera),
-                    o.optBoolean("front", d.front), o.optBoolean("countdown", d.countdown), o.optString("open").ifEmpty { null })
+                    o.optBoolean("front", d.front), o.optBoolean("countdown", d.countdown), o.optString("open").ifEmpty { null },
+                    o.optInt("floatSize", d.floatSize), o.optInt("floatSee", d.floatSee), o.optInt("floatWide"), o.optInt("floatHigh"))
             }
-            pro = saved.optBoolean("pro"); takes = saved.optInt("takes"); week = saved.optString("week")
+            pro = saved.optBoolean("pro"); takes = saved.optInt("takes"); floats = saved.optInt("floats"); week = saved.optString("week")
             finishedTakes = saved.optInt("finishedTakes"); offered = saved.optBoolean("offered")
         } else {
             // A first open shows a short script that explains itself as it is read.
@@ -75,14 +79,16 @@ class Library private constructor(private val context: Context) {
 
     val freeLeft: Int get() = if (week == monday()) (FREE_TAKES - takes).coerceAtLeast(0) else FREE_TAKES
     val mayFollow: Boolean get() = pro || freeLeft > 0
+    val floatsLeft: Int get() = if (week == monday()) (FREE_FLOATS - floats).coerceAtLeast(0) else FREE_FLOATS
+    val mayFloat: Boolean get() = pro || floatsLeft > 0
 
     /** A recorded take that followed the voice. */
-    fun countTake() {
-        val now = monday()
-        if (week != now) { week = now; takes = 0 }
-        takes++
-        save()
-    }
+    fun countTake() { thisWeek(); takes++; save() }
+
+    /** A reading in the window over other apps. */
+    fun countFloat() { thisWeek(); floats++; save() }
+
+    private fun thisWeek() { val now = monday(); if (week != now) { week = now; takes = 0; floats = 0 } }
 
     fun countFinished() { finishedTakes++; save() }
 
@@ -91,8 +97,8 @@ class Library private constructor(private val context: Context) {
     private fun save() {
         val out = JSONObject()
             .put("scripts", JSONArray(scripts.map { JSONObject().put("id", it.id).put("title", it.title).put("body", it.body).put("edited", it.edited).put("language", it.language ?: "") }))
-            .put("options", options.run { JSONObject().put("voice", voice).put("wpm", wpm).put("textSize", textSize).put("mirror", mirror).put("camera", camera).put("front", front).put("countdown", countdown).put("open", open ?: "") })
-            .put("pro", pro).put("takes", takes).put("week", week).put("finishedTakes", finishedTakes).put("offered", offered)
+            .put("options", options.run { JSONObject().put("voice", voice).put("wpm", wpm).put("textSize", textSize).put("mirror", mirror).put("camera", camera).put("front", front).put("countdown", countdown).put("open", open ?: "").put("floatSize", floatSize).put("floatSee", floatSee).put("floatWide", floatWide).put("floatHigh", floatHigh) })
+            .put("pro", pro).put("takes", takes).put("floats", floats).put("week", week).put("finishedTakes", finishedTakes).put("offered", offered)
         val next = File(context.filesDir, "library.next")
         next.writeText(out.toString())
         next.renameTo(file)
@@ -100,6 +106,7 @@ class Library private constructor(private val context: Context) {
 
     companion object {
         const val FREE_TAKES = 3
+        const val FREE_FLOATS = 3
         private fun JSONArray?.orEmpty(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
         @Volatile private var one: Library? = null
         fun of(context: Context): Library = one ?: synchronized(this) { one ?: Library(context.applicationContext).also { one = it } }

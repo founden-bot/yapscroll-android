@@ -31,8 +31,6 @@
     <string name="f1_note">Bez týdenního limitu. Drží s vámi krok, když mluvíte, děláte pauzy i přeskakujete.</string>
     <string name="f2">Zkoušení zůstává zdarma</string>
     <string name="f2_note">Zkoušení s „Podle hlasu“ a záběry s pevnou rychlostí zůstávají bez omezení.</string>
-    <string name="f3">Vše zůstává v telefonu</string>
-    <string name="f3_note">Váš hlas se rozpoznává přímo v zařízení. Nic se nikam neodesílá.</string>
     <string name="again">Zkusit znovu</string>
     <string name="start_trial">Vyzkoušet zdarma</string>
     <string name="buy_for">Koupit za %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Sem napište nebo vložte svůj text.</string>
     <string name="starter_title">Přečti to nahlas</string>
     <string name="starter_body">Ahoj! Tohle je můj první záběr v YapScroll. Čtu nahlas a slova sledují můj hlas. Když zpomalím, zpomalí i ona. Když se zastavím, počkají na mě. Teď klepnu na tlačítko nahrávání, podívám se do objektivu a řeknu to znovu. Text zůstává na mé obrazovce, nikdy ve videu.</string>
+    <string name="float_over">Text nad jinými aplikacemi</string>
+    <string name="float_how">Čtěte text, zatímco natáčíte v kterékoli jiné aplikaci. Na další obrazovce vyberte %1$s a zapněte přepínač.</string>
+    <string name="float_tip">Otevřete aplikaci, ve které natáčíte, a stiskněte přehrát</string>
+    <string name="see_through">Průhlednost</string>
+    <string name="float_used">Bezplatné plovoucí texty na tento týden jsou vyčerpané, týdně jich máte %1$d. Pro tento limit ruší.</string>
+    <string name="float_left">Bezplatné plovoucí texty na tento týden: zbývá %1$d z %2$d.</string>
+    <string name="float_note">Okno s textem nad fotoaparátem, sociální sítí nebo hovorem. Bez týdenního limitu.</string>
+    <string name="slower">Pomaleji</string>
+    <string name="faster">Rychleji</string>
+    <string name="resize">Změnit velikost</string>
 </resources>

@@ -159,7 +159,7 @@ private fun Field(value: String, change: (String) -> Unit, hint: String, modifie
 }
 
 @Composable
-private fun Choice(title: String, note: String? = null, onClick: (() -> Unit)? = null, tag: String = "", end: @Composable () -> Unit = {}) {
+internal fun Choice(title: String, note: String? = null, onClick: (() -> Unit)? = null, tag: String = "", end: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).testTag(tag).heightIn(min = 52.dp).padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title)
@@ -222,7 +222,7 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
 private const val STORE = "https://play.google.com/store/apps/details?id="
 
 @Composable
-private fun Label(name: String, value: String) = Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp)) { Text(name, Modifier.weight(1f)); Text(value, color = Quiet) }
+internal fun Label(name: String, value: String) = Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp)) { Text(name, Modifier.weight(1f)); Text(value, color = Quiet) }
 
 @Composable
 private fun newsText(news: Shop.News) = when (news) {
@@ -250,11 +250,13 @@ fun ProPage(activity: MainActivity, why: MainActivity.Why) {
         Text(when {
             library.pro -> stringResource(R.string.yours)
             why == MainActivity.Why.USED -> stringResource(R.string.used, Library.FREE_TAKES)
+            why == MainActivity.Why.FLOATS_USED -> stringResource(R.string.float_used, Library.FREE_FLOATS)
+            why == MainActivity.Why.FIRST_FLOAT -> stringResource(R.string.float_left, library.floatsLeft, Library.FREE_FLOATS)
             why == MainActivity.Why.FIRST_READ && trial > 0 -> stringResource(R.string.like_that_trial, pro, lengthOf(trial))
             why == MainActivity.Why.FIRST_READ -> stringResource(R.string.like_that, pro, Library.FREE_TAKES)
             else -> stringResource(R.string.every_take)
         }, color = Quiet)
-        for ((icon, title, note) in listOf(Triple(R.drawable.ic_mic, R.string.f1, R.string.f1_note), Triple(R.drawable.ic_check, R.string.f2, R.string.f2_note), Triple(R.drawable.ic_file, R.string.f3, R.string.f3_note)))
+        for ((icon, title, note) in listOf(Triple(R.drawable.ic_mic, R.string.f1, R.string.f1_note), Triple(R.drawable.ic_float, R.string.float_over, R.string.float_note), Triple(R.drawable.ic_check, R.string.f2, R.string.f2_note)))
             Row(verticalAlignment = Alignment.Top) {
                 Box(Modifier.padding(top = 2.dp, end = 12.dp).size(36.dp).clip(CircleShape).background(Card), Alignment.Center) { Icon(painterResource(icon), null, Modifier.size(18.dp), tint = Blue) }
                 Column { Text(stringResource(title), fontWeight = FontWeight.SemiBold); Text(stringResource(note), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp) }

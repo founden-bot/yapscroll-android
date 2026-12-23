@@ -31,8 +31,6 @@
     <string name="f1_note">Nessun limite settimanale. Ti segue mentre parli, fai una pausa o salti un passaggio.</string>
     <string name="f2">Le prove restano gratis</string>
     <string name="f2_note">Le prove con “Segui voce” e le riprese a velocità fissa restano illimitate.</string>
-    <string name="f3">Resta sul tuo telefono</string>
-    <string name="f3_note">La tua voce viene riconosciuta sul dispositivo. Non viene caricato nulla.</string>
     <string name="again">Riprova</string>
     <string name="start_trial">Inizia la prova gratuita</string>
     <string name="buy_for">Acquista per %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Scrivi o incolla qui il tuo testo.</string>
     <string name="starter_title">Leggi ad alta voce</string>
     <string name="starter_body">Ciao! Questa è la mia prima ripresa con YapScroll. Leggo ad alta voce e le parole seguono la mia voce. Quando rallento, rallentano anche loro. Quando faccio una pausa, mi aspettano. Ora tocco il pulsante di registrazione, guardo l\'obiettivo e lo ripeto. Il testo resta sul mio schermo, mai nel mio video.</string>
+    <string name="float_over">Fluttua sopra le altre app</string>
+    <string name="float_how">Leggi il copione mentre filmi in qualsiasi altra app. Nella schermata successiva scegli %1$s e attiva l’interruttore.</string>
+    <string name="float_tip">Apri l’app con cui filmi, poi premi play</string>
+    <string name="see_through">Trasparenza</string>
+    <string name="float_used">Hai usato i %1$d copioni fluttuanti gratuiti di questa settimana. Pro lo rende illimitato.</string>
+    <string name="float_left">Copioni fluttuanti gratuiti rimasti questa settimana: %1$d su %2$d.</string>
+    <string name="float_note">Una finestra col copione sopra l’app della fotocamera, dei social o delle chiamate. Senza limiti settimanali.</string>
+    <string name="slower">Più lento</string>
+    <string name="faster">Più veloce</string>
+    <string name="resize">Cambia dimensione</string>
 </resources>

@@ -31,8 +31,6 @@
     <string name="f1_note">בלי מגבלה שבועית. הוא עומד בקצב כשמדברים, עוצרים ומדלגים.</string>
     <string name="f2">התרגול נשאר בחינם</string>
     <string name="f2_note">חזרות עם “לפי הקול” וטייקים במהירות קבועה נשארים ללא הגבלה.</string>
-    <string name="f3">נשאר בטלפון שלכם</string>
-    <string name="f3_note">הקול מזוהה במכשיר עצמו. שום דבר לא מועלה.</string>
     <string name="again">ניסיון חוזר</string>
     <string name="start_trial">התחלת ניסיון חינם</string>
     <string name="buy_for">רכישה ב-%1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">כאן כותבים או מדביקים את הטקסט.</string>
     <string name="starter_title">לקרוא את זה בקול</string>
     <string name="starter_body">היי! זה הטייק הראשון שלי עם YapScroll. קראתי בקול, והמילים עקבו אחרי הקול שלי. כשהאטתי, גם הן האטו. כשעצרתי, הן חיכו לי. עכשיו אלחץ על כפתור ההקלטה, אסתכל לעדשה ואגיד את זה שוב. הטקסט נשאר על המסך שלי ואף פעם לא מופיע בסרטון.</string>
+    <string name="float_over">ריחוף מעל אפליקציות אחרות</string>
+    <string name="float_how">אפשר לקרוא את התסריט בזמן צילום בכל אפליקציה אחרת. במסך הבא יש לבחור %1$s ולהפעיל את המתג.</string>
+    <string name="float_tip">פותחים את האפליקציה שבה מצלמים, ואז לוחצים על הפעלה</string>
+    <string name="see_through">שקיפות</string>
+    <string name="float_used">נוצלו כל %1$d התסריטים הצפים החינמיים של השבוע. עם Pro אין הגבלה.</string>
+    <string name="float_left">תסריטים צפים חינמיים שנותרו השבוע: %1$d מתוך %2$d.</string>
+    <string name="float_note">חלון עם התסריט מעל אפליקציית המצלמה, הרשתות או השיחות. ללא הגבלה שבועית.</string>
+    <string name="slower">לאט יותר</string>
+    <string name="faster">מהר יותר</string>
+    <string name="resize">שינוי הגודל</string>
 </resources>

@@ -31,8 +31,6 @@
     <string name="f1_note">Fără limită săptămânală. Ține pasul când vorbești, faci pauze și sari peste rânduri.</string>
     <string name="f2">Exersarea rămâne gratuită</string>
     <string name="f2_note">Exersarea cu „După voce” și dublele la viteză fixă rămân nelimitate.</string>
-    <string name="f3">Rămâne pe telefonul tău</string>
-    <string name="f3_note">Vocea ta e recunoscută pe dispozitiv. Nu se încarcă nimic.</string>
     <string name="again">Încearcă din nou</string>
     <string name="start_trial">Încearcă gratuit</string>
     <string name="buy_for">Cumpără cu %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Scrie sau lipește textul tău aici.</string>
     <string name="starter_title">Citește asta cu voce tare</string>
     <string name="starter_body">Salut! Aceasta este prima mea filmare cu YapScroll. Citesc cu voce tare, iar cuvintele îmi urmăresc vocea. Când încetinesc, încetinesc și ele. Când fac o pauză, mă așteaptă. Acum ating butonul de înregistrare, mă uit în obiectiv și o spun din nou. Textul rămâne pe ecranul meu, niciodată în videoclip.</string>
+    <string name="float_over">Plutește peste alte aplicații</string>
+    <string name="float_how">Citește textul în timp ce filmezi în orice altă aplicație. Pe ecranul următor, alege %1$s și pornește comutatorul.</string>
+    <string name="float_tip">Deschide aplicația cu care filmezi, apoi apasă redare</string>
+    <string name="see_through">Transparență</string>
+    <string name="float_used">Ai folosit cele %1$d texte plutitoare gratuite din această săptămână. Pro îl face nelimitat.</string>
+    <string name="float_left">Texte plutitoare gratuite rămase săptămâna aceasta: %1$d din %2$d.</string>
+    <string name="float_note">O fereastră cu textul peste aplicația de cameră, social media sau apeluri. Fără limită săptămânală.</string>
+    <string name="slower">Mai încet</string>
+    <string name="faster">Mai repede</string>
+    <string name="resize">Schimbă dimensiunea</string>
 </resources>

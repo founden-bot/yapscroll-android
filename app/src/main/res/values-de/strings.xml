@@ -31,8 +31,6 @@
     <string name="f1_note">Kein Wochenlimit. Es hält mit, wenn du sprichst, pausierst oder etwas überspringst.</string>
     <string name="f2">Üben bleibt kostenlos</string>
     <string name="f2_note">Üben mit „Stimme folgen“ und Takes mit festem Tempo bleiben unbegrenzt.</string>
-    <string name="f3">Bleibt auf deinem Handy</string>
-    <string name="f3_note">Deine Stimme wird auf dem Gerät erkannt. Nichts wird hochgeladen.</string>
     <string name="again">Erneut versuchen</string>
     <string name="start_trial">Kostenlos testen</string>
     <string name="buy_for">Für %1$s kaufen</string>
@@ -103,4 +101,14 @@
     <string name="paste">Schreibe oder füge deinen Text hier ein.</string>
     <string name="starter_title">Lies das laut vor</string>
     <string name="starter_body">Hallo! Das ist meine erste Aufnahme mit YapScroll. Ich lese laut vor, und die Wörter folgen meiner Stimme. Wenn ich langsamer werde, werden sie langsamer. Wenn ich eine Pause mache, warten sie auf mich. Jetzt tippe ich auf den Aufnahmeknopf, schaue in die Linse und sage es noch einmal. Der Text bleibt auf meinem Bildschirm, nie in meinem Video.</string>
+    <string name="float_over">Über anderen Apps schweben</string>
+    <string name="float_how">Lies dein Skript, während du in einer anderen App filmst. Wähle auf der nächsten Seite %1$s und schalte den Schalter ein.</string>
+    <string name="float_tip">Öffne die App, mit der du filmst, und tippe dann auf Play</string>
+    <string name="see_through">Durchsichtig</string>
+    <string name="float_used">Du hast die %1$d kostenlosen schwebenden Skripte für diese Woche aufgebraucht. Mit Pro ist es unbegrenzt.</string>
+    <string name="float_left">Diese Woche noch %1$d von %2$d kostenlosen schwebenden Skripten.</string>
+    <string name="float_note">Ein Textfenster über deiner Kamera-, Social- oder Anruf-App. Ohne Wochenlimit.</string>
+    <string name="slower">Langsamer</string>
+    <string name="faster">Schneller</string>
+    <string name="resize">Größe ändern</string>
 </resources>

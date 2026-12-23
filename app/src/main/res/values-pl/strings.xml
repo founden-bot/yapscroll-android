@@ -31,8 +31,6 @@
     <string name="f1_note">Bez tygodniowego limitu. Nadąża, gdy mówisz, robisz pauzę i pomijasz fragmenty.</string>
     <string name="f2">Próby za darmo</string>
     <string name="f2_note">Próby z „Za głosem” i ujęcia ze stałą prędkością pozostają bez limitu.</string>
-    <string name="f3">Wszystko zostaje na telefonie</string>
-    <string name="f3_note">Twój głos jest rozpoznawany na urządzeniu. Nic nie jest wysyłane.</string>
     <string name="again">Spróbuj ponownie</string>
     <string name="start_trial">Wypróbuj za darmo</string>
     <string name="buy_for">Kup za %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Napisz lub wklej tu swój tekst.</string>
     <string name="starter_title">Przeczytaj to na głos</string>
     <string name="starter_body">Cześć! To moje pierwsze ujęcie w YapScroll. Czytam na głos, a słowa podążają za moim głosem. Kiedy zwalniam, one też zwalniają. Kiedy robię pauzę, czekają na mnie. Teraz dotykam przycisku nagrywania, patrzę w obiektyw i mówię to jeszcze raz. Tekst zostaje na moim ekranie, nigdy w moim filmie.</string>
+    <string name="float_over">Okno nad innymi aplikacjami</string>
+    <string name="float_how">Czytaj tekst, nagrywając w dowolnej innej aplikacji. Na następnym ekranie wybierz %1$s i włącz przełącznik.</string>
+    <string name="float_tip">Otwórz aplikację, w której nagrywasz, i naciśnij odtwarzanie</string>
+    <string name="see_through">Przezroczystość</string>
+    <string name="float_used">Tygodniowy limit %1$d darmowych tekstów w oknie już się wyczerpał. Z Pro nie ma limitu.</string>
+    <string name="float_left">Darmowe teksty w oknie w tym tygodniu: zostało %1$d z %2$d.</string>
+    <string name="float_note">Okno z tekstem nad aparatem, aplikacją społecznościową lub do rozmów. Bez limitu tygodniowego.</string>
+    <string name="slower">Wolniej</string>
+    <string name="faster">Szybciej</string>
+    <string name="resize">Zmień rozmiar</string>
 </resources>

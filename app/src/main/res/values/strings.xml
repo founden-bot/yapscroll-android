@@ -33,8 +33,6 @@
     <string name="f1_note">No weekly limit. It keeps up as you speak, pause and skip.</string>
     <string name="f2">Practice stays free</string>
     <string name="f2_note">Rehearsing with Follow voice and fixed-speed takes stay unlimited.</string>
-    <string name="f3">Stays on your phone</string>
-    <string name="f3_note">Your voice is recognized on device. Nothing is uploaded.</string>
     <string name="again">Try again</string>
     <string name="start_trial">Start free trial</string>
     <string name="buy_for">Buy for %1$s</string>
@@ -105,4 +103,14 @@
     <string name="paste">Write or paste your script here.</string>
     <string name="starter_title">Read this out loud</string>
     <string name="starter_body">Hi! This is my first take with YapScroll. I read out loud, and the words follow my voice. When I slow down, they slow down. When I pause, they wait for me. Now I tap the record button, look into the lens and say it again. The script stays on my screen, never in my video.</string>
+    <string name="float_over">Float over other apps</string>
+    <string name="float_how">Read your script while you film in any other app. On the next screen, choose %1$s and turn on the switch.</string>
+    <string name="float_tip">Open the app you film with, then press play</string>
+    <string name="see_through">See-through</string>
+    <string name="float_used">You have used this week\'s %1$d free floating scripts. Pro makes it unlimited.</string>
+    <string name="float_left">%1$d of %2$d free floating scripts left this week.</string>
+    <string name="float_note">A script window over your camera, social or call app. No weekly limit.</string>
+    <string name="slower">Slower</string>
+    <string name="faster">Faster</string>
+    <string name="resize">Change the size</string>
 </resources>

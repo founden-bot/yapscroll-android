@@ -31,8 +31,6 @@
     <string name="f1_note">Aucune limite par semaine. Il vous suit quand vous parlez, faites une pause ou sautez un passage.</string>
     <string name="f2">Les répétitions restent gratuites</string>
     <string name="f2_note">Les répétitions avec « Suivre la voix » et les prises à vitesse fixe restent illimitées.</string>
-    <string name="f3">Tout reste sur votre téléphone</string>
-    <string name="f3_note">Votre voix est reconnue sur l\'appareil. Rien n\'est envoyé.</string>
     <string name="again">Réessayer</string>
     <string name="start_trial">Commencer l\'essai gratuit</string>
     <string name="buy_for">Acheter pour %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Écrivez ou collez votre texte ici.</string>
     <string name="starter_title">Lis ceci à voix haute</string>
     <string name="starter_body">Salut ! C\'est ma première prise avec YapScroll. Je lis à voix haute et les mots suivent ma voix. Quand je ralentis, ils ralentissent. Quand je fais une pause, ils m\'attendent. Maintenant, je touche le bouton d\'enregistrement, je regarde l\'objectif et je le redis. Le texte reste sur mon écran, jamais dans ma vidéo.</string>
+    <string name="float_over">Flotter au-dessus des autres apps</string>
+    <string name="float_how">Lisez votre texte pendant que vous filmez dans une autre app. Sur l’écran suivant, choisissez %1$s et activez l’option.</string>
+    <string name="float_tip">Ouvrez l’app avec laquelle vous filmez, puis lancez la lecture</string>
+    <string name="see_through">Transparence</string>
+    <string name="float_used">Vous avez utilisé les %1$d textes flottants gratuits de la semaine. Pro le rend illimité.</string>
+    <string name="float_left">Textes flottants gratuits restants cette semaine : %1$d sur %2$d.</string>
+    <string name="float_note">Une fenêtre de texte au-dessus de votre app photo, sociale ou d’appel. Sans limite par semaine.</string>
+    <string name="slower">Moins vite</string>
+    <string name="faster">Plus vite</string>
+    <string name="resize">Changer la taille</string>
 </resources>

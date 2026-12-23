@@ -31,8 +31,6 @@
     <string name="f1_note">週の上限はありません。話しても、間を取っても、飛ばしても、しっかりついてきます。</string>
     <string name="f2">練習はずっと無料</string>
     <string name="f2_note">「声に合わせる」でのリハーサルと固定速度でのテイクは、これからも無制限です。</string>
-    <string name="f3">スマホの中だけで処理</string>
-    <string name="f3_note">音声はデバイス上で認識され、何もアップロードされません。</string>
     <string name="again">再試行</string>
     <string name="start_trial">無料トライアルを開始</string>
     <string name="buy_for">%1$sで購入</string>
@@ -103,4 +101,14 @@
     <string name="paste">ここに原稿を書くか貼り付けてください。</string>
     <string name="starter_title">声に出して読んでみよう</string>
     <string name="starter_body">こんにちは！これはYapScrollでの初めての撮影です。声に出して読むと、文字が私の声についてきます。ゆっくり話すと、文字もゆっくり進みます。間を置くと、待っていてくれます。では録画ボタンを押して、レンズを見ながらもう一度言ってみます。原稿は画面に表示されるだけで、動画には映りません。</string>
+    <string name="float_over">ほかのアプリの上に表示</string>
+    <string name="float_how">ほかのアプリで撮影しながら台本を読めます。次の画面で%1$sを選び、スイッチをオンにしてください。</string>
+    <string name="float_tip">撮影に使うアプリを開いて、再生を押してください</string>
+    <string name="see_through">透け具合</string>
+    <string name="float_used">今週の無料フローティング台本%1$d回を使い切りました。Proなら無制限に使えます。</string>
+    <string name="float_left">今週の無料フローティング台本：残り%1$d回（全%2$d回）</string>
+    <string name="float_note">カメラ、SNS、通話アプリの上に台本のウィンドウ。週の回数制限なし。</string>
+    <string name="slower">遅く</string>
+    <string name="faster">速く</string>
+    <string name="resize">大きさを変える</string>
 </resources>

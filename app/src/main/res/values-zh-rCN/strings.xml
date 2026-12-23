@@ -31,8 +31,6 @@
     <string name="f1_note">没有每周限制。你说话、停顿、跳过，它都能跟上。</string>
     <string name="f2">排练始终免费</string>
     <string name="f2_note">用 “跟随声音” 排练和以固定速度录制，依然不限次数。</string>
-    <string name="f3">只在手机上处理</string>
-    <string name="f3_note">语音在设备端识别，不会上传任何内容。</string>
     <string name="again">重试</string>
     <string name="start_trial">开始免费试用</string>
     <string name="buy_for">以 %1$s 购买</string>
@@ -103,4 +101,14 @@
     <string name="paste">在这里写下或粘贴台词。</string>
     <string name="starter_title">大声读出来</string>
     <string name="starter_body">你好！这是我用 YapScroll 拍的第一条视频。我大声朗读，文字会跟着我的声音走。我说慢一点，它也慢下来。我停顿时，它会等我。现在我点一下录制按钮，看着镜头，再说一遍。台词只显示在我的屏幕上，绝不会出现在视频里。</string>
+    <string name="float_over">悬浮在其他应用上方</string>
+    <string name="float_how">在任何其他应用中拍摄时，都能看着台词。在下一个页面选择 %1$s 并打开开关。</string>
+    <string name="float_tip">打开你用来拍摄的应用，然后按播放</string>
+    <string name="see_through">透明度</string>
+    <string name="float_used">本周的 %1$d 次免费悬浮提词已用完。升级 Pro 即可无限使用。</string>
+    <string name="float_left">本周还剩 %1$d 次免费悬浮提词（共 %2$d 次）</string>
+    <string name="float_note">台词窗口悬浮在相机、社交或通话应用上方，每周不限次数。</string>
+    <string name="slower">调慢</string>
+    <string name="faster">调快</string>
+    <string name="resize">调整大小</string>
 </resources>

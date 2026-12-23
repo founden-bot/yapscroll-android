@@ -31,8 +31,6 @@
     <string name="f1_note">Tanpa batas mingguan. Teks terus mengikuti saat kamu bicara, berhenti sejenak, atau melompat.</string>
     <string name="f2">Latihan tetap gratis</string>
     <string name="f2_note">Latihan dengan “Ikuti suara” dan take berkecepatan tetap selalu tanpa batas.</string>
-    <string name="f3">Tetap di ponselmu</string>
-    <string name="f3_note">Suaramu dikenali di perangkat. Tidak ada yang diunggah.</string>
     <string name="again">Coba lagi</string>
     <string name="start_trial">Mulai uji coba gratis</string>
     <string name="buy_for">Beli seharga %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Tulis atau tempel naskahmu di sini.</string>
     <string name="starter_title">Baca ini dengan lantang</string>
     <string name="starter_body">Hai! Ini rekaman pertamaku dengan YapScroll. Aku membaca dengan suara keras, dan kata-katanya mengikuti suaraku. Saat aku melambat, kata-katanya ikut melambat. Saat aku berhenti sejenak, kata-katanya menungguku. Sekarang aku mengetuk tombol rekam, menatap lensa, lalu mengucapkannya lagi. Naskahnya tetap di layarku, tidak pernah masuk ke videoku.</string>
+    <string name="float_over">Melayang di atas aplikasi lain</string>
+    <string name="float_how">Baca naskahmu sambil merekam di aplikasi lain mana pun. Di layar berikutnya, pilih %1$s dan nyalakan tombolnya.</string>
+    <string name="float_tip">Buka aplikasi yang kamu pakai merekam, lalu tekan putar</string>
+    <string name="see_through">Transparansi</string>
+    <string name="float_used">Kamu sudah memakai %1$d naskah melayang gratis minggu ini. Dengan Pro, tidak ada batasnya.</string>
+    <string name="float_left">Sisa %1$d dari %2$d naskah melayang gratis minggu ini.</string>
+    <string name="float_note">Jendela naskah di atas aplikasi kamera, media sosial, atau panggilan. Tanpa batas mingguan.</string>
+    <string name="slower">Lebih lambat</string>
+    <string name="faster">Lebih cepat</string>
+    <string name="resize">Ubah ukuran</string>
 </resources>

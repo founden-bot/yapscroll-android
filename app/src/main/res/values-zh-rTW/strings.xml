@@ -31,8 +31,6 @@
     <string name="f1_note">沒有每週上限。你說話、停頓、跳過，它都跟得上。</string>
     <string name="f2">彩排永遠免費</string>
     <string name="f2_note">用 「跟隨聲音」 彩排和以固定速度錄影，依然不限次數。</string>
-    <string name="f3">只在手機上處理</string>
-    <string name="f3_note">語音在裝置上辨識，不會上傳任何內容。</string>
     <string name="again">再試一次</string>
     <string name="start_trial">開始免費試用</string>
     <string name="buy_for">以 %1$s 購買</string>
@@ -103,4 +101,14 @@
     <string name="paste">在這裡撰寫或貼上講稿。</string>
     <string name="starter_title">大聲讀出來</string>
     <string name="starter_body">你好！這是我用 YapScroll 拍的第一支影片。我大聲朗讀，文字會跟著我的聲音走。我說慢一點，它也慢下來。我停頓時，它會等我。現在我點一下錄影按鈕，看著鏡頭，再說一遍。講稿只會顯示在我的螢幕上，絕不會出現在影片裡。</string>
+    <string name="float_over">懸浮在其他 App 上方</string>
+    <string name="float_how">在任何其他 App 中拍攝時，都能看著講稿。在下一個畫面選擇 %1$s 並開啟開關。</string>
+    <string name="float_tip">開啟你用來拍攝的 App，然後按播放</string>
+    <string name="see_through">透明度</string>
+    <string name="float_used">本週的 %1$d 次免費懸浮提詞已用完。升級 Pro 即可無限使用。</string>
+    <string name="float_left">本週還剩 %1$d 次免費懸浮提詞（共 %2$d 次）</string>
+    <string name="float_note">講稿視窗懸浮在相機、社群或通話 App 上方，每週不限次數。</string>
+    <string name="slower">調慢</string>
+    <string name="faster">調快</string>
+    <string name="resize">調整大小</string>
 </resources>

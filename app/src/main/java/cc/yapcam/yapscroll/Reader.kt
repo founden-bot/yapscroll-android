@@ -24,6 +24,8 @@ class Reader(val script: Script) : Listener.Events {
     private val follower = Follower(script.body)
     val words get() = follower.size
     var wpm = 140f
+    /** Dark edges around the letters, for a ground that shows what is behind it. */
+    var shadow = false
 
     var running by mutableStateOf(false)
         private set
@@ -60,7 +62,7 @@ class Reader(val script: Script) : Listener.Events {
 
     fun layoutFor(width: Int, sizePx: Float): StaticLayout {
         layout?.let { if (it.width == width && it.paint.textSize == sizePx) return it }
-        val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); textSize = sizePx; typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL) }
+        val paint = TextPaint(TextPaint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); textSize = sizePx; typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); if (shadow) setShadowLayer(sizePx / 6, 0f, 0f, 0xE6000000.toInt()) }
         val made = StaticLayout.Builder.obtain(text, 0, text.length, paint, max(1, width)).setLineSpacing(0f, 1.22f).setIncludePad(false)
             .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_LTR).setAlignment(Layout.Alignment.ALIGN_NORMAL).setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE).build()
         layout = made

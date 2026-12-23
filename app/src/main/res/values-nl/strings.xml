@@ -31,8 +31,6 @@
     <string name="f1_note">Geen weeklimiet. Het houdt je bij als je praat, pauzeert of iets overslaat.</string>
     <string name="f2">Oefenen blijft gratis</string>
     <string name="f2_note">Oefenen met “Stem volgen” en takes op vaste snelheid blijven onbeperkt.</string>
-    <string name="f3">Blijft op je telefoon</string>
-    <string name="f3_note">Je stem wordt op het apparaat herkend. Er wordt niets geüpload.</string>
     <string name="again">Probeer opnieuw</string>
     <string name="start_trial">Start gratis proefperiode</string>
     <string name="buy_for">Koop voor %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Schrijf of plak je tekst hier.</string>
     <string name="starter_title">Lees dit hardop voor</string>
     <string name="starter_body">Hoi! Dit is mijn eerste opname met YapScroll. Ik lees hardop voor en de woorden volgen mijn stem. Als ik langzamer ga, gaan zij ook langzamer. Als ik pauzeer, wachten ze op me. Nu tik ik op de opnameknop, kijk ik in de lens en zeg ik het nog een keer. De tekst blijft op mijn scherm, nooit in mijn video.</string>
+    <string name="float_over">Zweven boven andere apps</string>
+    <string name="float_how">Lees je script terwijl je in een andere app filmt. Kies op het volgende scherm %1$s en zet de schakelaar aan.</string>
+    <string name="float_tip">Open de app waarmee je filmt en druk dan op afspelen</string>
+    <string name="see_through">Doorzichtig</string>
+    <string name="float_used">Je hebt de %1$d gratis zwevende scripts van deze week gebruikt. Met Pro is het onbeperkt.</string>
+    <string name="float_left">Deze week nog %1$d van %2$d gratis zwevende scripts.</string>
+    <string name="float_note">Een tekstvenster boven je camera-, social- of bel-app. Zonder weeklimiet.</string>
+    <string name="slower">Langzamer</string>
+    <string name="faster">Sneller</string>
+    <string name="resize">Grootte aanpassen</string>
 </resources>

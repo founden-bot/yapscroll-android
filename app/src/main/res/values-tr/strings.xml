@@ -31,8 +31,6 @@
     <string name="f1_note">Haftalık sınır yok. Konuşurken, durakladığında ve atladığında sana yetişir.</string>
     <string name="f2">Prova ücretsiz kalır</string>
     <string name="f2_note">“Sesi takip et” ile prova ve sabit hızlı çekimler sınırsız kalır.</string>
-    <string name="f3">Telefonunda kalır</string>
-    <string name="f3_note">Sesin cihazda tanınır. Hiçbir şey yüklenmez.</string>
     <string name="again">Tekrar dene</string>
     <string name="start_trial">Ücretsiz denemeyi başlat</string>
     <string name="buy_for">Satın al: %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Metnini buraya yaz veya yapıştır.</string>
     <string name="starter_title">Bunu sesli oku</string>
     <string name="starter_body">Merhaba! Bu, YapScroll ile ilk çekimim. Sesli okuyorum ve kelimeler sesimi takip ediyor. Yavaşladığımda onlar da yavaşlıyor. Durduğumda beni bekliyorlar. Şimdi kayıt düğmesine dokunuyorum, objektife bakıyorum ve bunu yeniden söylüyorum. Metin ekranımda kalıyor, videoma asla girmiyor.</string>
+    <string name="float_over">Diğer uygulamaların üstünde göster</string>
+    <string name="float_how">Başka bir uygulamada çekim yaparken metnini oku. Sonraki ekranda %1$s uygulamasını seç ve anahtarı aç.</string>
+    <string name="float_tip">Çekim yaptığın uygulamayı aç, sonra oynat düğmesine bas</string>
+    <string name="see_through">Saydamlık</string>
+    <string name="float_used">Bu haftaki %1$d ücretsiz yüzen metni kullandın. Pro ile sınırsız olur.</string>
+    <string name="float_left">Bu hafta kalan ücretsiz yüzen metin: %1$d / %2$d.</string>
+    <string name="float_note">Kamera, sosyal medya veya görüşme uygulamanın üstünde bir metin penceresi. Haftalık sınır yok.</string>
+    <string name="slower">Daha yavaş</string>
+    <string name="faster">Daha hızlı</string>
+    <string name="resize">Boyutu değiştir</string>
 </resources>

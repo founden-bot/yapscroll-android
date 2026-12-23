@@ -31,8 +31,6 @@
     <string name="f1_note">ไม่จำกัดต่อสัปดาห์ สคริปต์ตามทันเมื่อคุณพูด หยุด หรือข้ามบรรทัด</string>
     <string name="f2">ซ้อมได้ฟรีเสมอ</string>
     <string name="f2_note">การซ้อมด้วย “ตามเสียงพูด” และเทคที่ใช้ความเร็วคงที่ยังคงไม่จำกัด</string>
-    <string name="f3">อยู่บนโทรศัพท์ของคุณเท่านั้น</string>
-    <string name="f3_note">ระบบรู้จำเสียงของคุณบนอุปกรณ์ ไม่มีการอัปโหลดใดๆ</string>
     <string name="again">ลองอีกครั้ง</string>
     <string name="start_trial">เริ่มทดลองใช้ฟรี</string>
     <string name="buy_for">ซื้อในราคา %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">เขียนหรือวางสคริปต์ของคุณที่นี่</string>
     <string name="starter_title">ลองอ่านออกเสียงดู</string>
     <string name="starter_body">สวัสดี! นี่คือเทคแรกของฉันกับ YapScroll ฉันอ่านออกเสียง แล้วตัวอักษรก็เลื่อนตามเสียงของฉัน เมื่อฉันพูดช้าลง ตัวอักษรก็ช้าลงด้วย เมื่อฉันหยุดพัก มันก็รอฉัน ตอนนี้ฉันแตะปุ่มบันทึก มองที่เลนส์ แล้วพูดอีกครั้ง สคริปต์อยู่บนหน้าจอของฉันเท่านั้น ไม่มีวันอยู่ในวิดีโอ</string>
+    <string name="float_over">ลอยเหนือแอปอื่น</string>
+    <string name="float_how">อ่านสคริปต์ขณะถ่ายวิดีโอในแอปอื่นใดก็ได้ ในหน้าจอถัดไป เลือก %1$s แล้วเปิดสวิตช์</string>
+    <string name="float_tip">เปิดแอปที่คุณใช้ถ่าย แล้วกดเล่น</string>
+    <string name="see_through">ความโปร่งใส</string>
+    <string name="float_used">คุณใช้สคริปต์ลอยฟรีของสัปดาห์นี้ครบ %1$d ครั้งแล้ว Pro ทำให้ใช้ได้ไม่จำกัด</string>
+    <string name="float_left">สัปดาห์นี้เหลือสคริปต์ลอยฟรีอีก %1$d จาก %2$d ครั้ง</string>
+    <string name="float_note">หน้าต่างสคริปต์เหนือแอปกล้อง โซเชียล หรือแอปโทร ไม่จำกัดต่อสัปดาห์</string>
+    <string name="slower">ช้าลง</string>
+    <string name="faster">เร็วขึ้น</string>
+    <string name="resize">เปลี่ยนขนาด</string>
 </resources>

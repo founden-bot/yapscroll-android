@@ -27,7 +27,7 @@ private val simplify: (String) -> String by lazy {
 /** One window: the prompter, and what opens over it. */
 class MainActivity : ComponentActivity() {
     sealed interface Page { object Prompter : Page; object Scripts : Page; class Edit(val script: Script?) : Page; class Pro(val why: Why) : Page }
-    enum class Why { SETTINGS, FIRST_TAKE, FIRST_READ, USED }
+    enum class Why { SETTINGS, FIRST_TAKE, FIRST_READ, USED, FIRST_FLOAT, FLOATS_USED }
 
     var page by mutableStateOf<Page>(Page.Prompter)
     /** What the prompter shows now, for the tests to read. */
@@ -57,6 +57,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() { super.onStop(); Listener.letGo() }
 
+    /** Back in the app, the script is here again and no longer over others. */
+    override fun onStart() {
+        super.onStart()
+        val floating = Floating.open ?: return
+        if (floating.passing) { floating.passed(); window.decorView.post { moveTaskToBack(true) }; return }
+        Floating.close()
+        val library = Library.of(this)
+        if (floating.counted && !library.pro && !library.offered) { library.markOffered(); page = Page.Pro(Why.FIRST_FLOAT) }
+        else if (floating.whole && library.finishedTakes == 2) Rating.ask(this)
+    }
+
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); take(intent) }
 
     /** A script another app shares: its words, or a file. */
@@ -67,6 +78,7 @@ class MainActivity : ComponentActivity() {
             @Suppress("DEPRECATION") val file = i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
             if (file != null) openFile(file) else if (!words.isNullOrBlank()) page = Page.Edit(Script(title = i.getStringExtra(Intent.EXTRA_SUBJECT) ?: "", body = words.take(ScriptFile.LONGEST)))
         } else if (i.action == Intent.ACTION_VIEW) i.data?.let { openFile(it) }
+        else if (i.action == SCRIPTS) { Floating.close(); page = Page.Scripts }
     }
 
     fun openFile(uri: Uri) {
@@ -74,6 +86,8 @@ class MainActivity : ComponentActivity() {
         if (read == null) Toast.makeText(this, R.string.unreadable, Toast.LENGTH_LONG).show()
         else page = Page.Edit(Script(title = read.title, body = read.text))
     }
+
+    companion object { const val SCRIPTS = "cc.yapcam.yapscroll.SCRIPTS" }
 
     fun web(address: String) { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) } }
 }

@@ -31,8 +31,6 @@
     <string name="f1_note">Sem limite semanal. Ele acompanha quando você fala, pausa ou pula um trecho.</string>
     <string name="f2">Ensaiar continua grátis</string>
     <string name="f2_note">Ensaios com o “Seguir voz” e tomadas em velocidade fixa continuam ilimitados.</string>
-    <string name="f3">Fica no seu celular</string>
-    <string name="f3_note">Sua voz é reconhecida no próprio aparelho. Nada é enviado.</string>
     <string name="again">Tentar novamente</string>
     <string name="start_trial">Começar teste grátis</string>
     <string name="buy_for">Comprar por %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Escreva ou cole seu roteiro aqui.</string>
     <string name="starter_title">Leia isto em voz alta</string>
     <string name="starter_body">Olá! Esta é a minha primeira gravação com o YapScroll. Eu leio em voz alta e as palavras seguem a minha voz. Quando eu desacelero, elas também desaceleram. Quando eu faço uma pausa, elas esperam por mim. Agora eu toco no botão de gravar, olho para a lente e digo tudo de novo. O texto fica na minha tela, nunca no meu vídeo.</string>
+    <string name="float_over">Flutuar sobre outros apps</string>
+    <string name="float_how">Leia seu roteiro enquanto grava em qualquer outro app. Na próxima tela, escolha %1$s e ative a opção.</string>
+    <string name="float_tip">Abra o app com que você grava e toque em reproduzir</string>
+    <string name="see_through">Transparência</string>
+    <string name="float_used">Você já usou os %1$d roteiros flutuantes grátis desta semana. O Pro deixa ilimitado.</string>
+    <string name="float_left">Roteiros flutuantes grátis restantes nesta semana: %1$d de %2$d.</string>
+    <string name="float_note">Uma janela com o roteiro sobre seu app de câmera, redes ou chamadas. Sem limite semanal.</string>
+    <string name="slower">Mais devagar</string>
+    <string name="faster">Mais rápido</string>
+    <string name="resize">Mudar o tamanho</string>
 </resources>

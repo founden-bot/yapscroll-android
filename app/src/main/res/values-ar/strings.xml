@@ -31,8 +31,6 @@
     <string name="f1_note">بلا حد أسبوعي. يواكبك أثناء الكلام والتوقف والتخطي.</string>
     <string name="f2">التمرين مجاني دائمًا</string>
     <string name="f2_note">يبقى التمرين مع “اتباع الصوت” وتسجيل اللقطات بالسرعة الثابتة بلا حدود.</string>
-    <string name="f3">يبقى على هاتفك</string>
-    <string name="f3_note">يتم التعرف على صوتك على الجهاز نفسه، ولا يُرفع أي شيء.</string>
     <string name="again">إعادة المحاولة</string>
     <string name="start_trial">بدء الفترة التجريبية المجانية</string>
     <string name="buy_for">الشراء مقابل %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">اكتب نصك أو الصقه هنا.</string>
     <string name="starter_title">نص للقراءة بصوت عالٍ</string>
     <string name="starter_body">مرحبًا! هذه أول لقطة لي مع YapScroll. أقرأ بصوت عالٍ، والكلمات تتبع صوتي. عندما أبطئ، تبطئ هي أيضًا. وعندما أتوقف، تنتظرني. الآن أضغط على زر التسجيل، وأنظر إلى العدسة، وأقولها مرة أخرى. يبقى النص على شاشتي فقط، ولا يظهر أبدًا في الفيديو.</string>
+    <string name="float_over">نص عائم فوق التطبيقات الأخرى</string>
+    <string name="float_how">اقرأ نصك وأنت تصوّر في أي تطبيق آخر. في الشاشة التالية اختر %1$s وشغّل المفتاح.</string>
+    <string name="float_tip">افتح التطبيق الذي تصوّر به، ثم اضغط تشغيل</string>
+    <string name="see_through">الشفافية</string>
+    <string name="float_used">انتهت النصوص العائمة المجانية لهذا الأسبوع، وعددها %1$d. ومع Pro تصبح الميزة بلا حدود.</string>
+    <string name="float_left">النصوص العائمة المجانية المتبقية هذا الأسبوع: %1$d من %2$d.</string>
+    <string name="float_note">نافذة لنصك فوق تطبيق الكاميرا أو التواصل أو المكالمات. بلا حد أسبوعي.</string>
+    <string name="slower">أبطأ</string>
+    <string name="faster">أسرع</string>
+    <string name="resize">تغيير الحجم</string>
 </resources>

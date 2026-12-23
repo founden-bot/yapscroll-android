@@ -31,8 +31,6 @@
     <string name="f1_note">Nincs heti korlát. Lépést tart veled, ha beszélsz, szünetet tartasz vagy átugrasz valamit.</string>
     <string name="f2">A gyakorlás ingyenes</string>
     <string name="f2_note">A gyakorlás „Hangkövetés” móddal és a fix sebességű felvételek korlátlanok maradnak.</string>
-    <string name="f3">A telefonodon marad</string>
-    <string name="f3_note">A hangfelismerés az eszközön történik. Semmit nem töltünk fel.</string>
     <string name="again">Próbáld újra</string>
     <string name="start_trial">Kipróbálom ingyen</string>
     <string name="buy_for">Megvásárlás: %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Írd vagy illeszd be ide a szöveged.</string>
     <string name="starter_title">Olvasd fel hangosan</string>
     <string name="starter_body">Szia! Ez az első felvételem a YapScroll-lal. Hangosan olvasok, és a szavak követik a hangomat. Ha lassítok, ők is lassítanak. Ha szünetet tartok, megvárnak. Most megérintem a felvétel gombot, a lencsébe nézek, és újra elmondom. A szöveg a képernyőmön marad, a videómba soha nem kerül bele.</string>
+    <string name="float_over">Lebegés más appok felett</string>
+    <string name="float_how">Olvasd a szöveged, miközben bármely más alkalmazásban filmezel. A következő képernyőn válaszd a(z) %1$s appot, és kapcsold be a kapcsolót.</string>
+    <string name="float_tip">Nyisd meg az appot, amivel filmezel, majd nyomd meg a lejátszást</string>
+    <string name="see_through">Átlátszóság</string>
+    <string name="float_used">Elhasználtad a heti %1$d ingyenes lebegő szöveget. A Pro korlátlanná teszi.</string>
+    <string name="float_left">Erre a hétre még %1$d ingyenes lebegő szöveged maradt (heti %2$d).</string>
+    <string name="float_note">Szövegablak a kamera, a közösségi vagy a hívóalkalmazás felett. Heti korlát nélkül.</string>
+    <string name="slower">Lassabban</string>
+    <string name="faster">Gyorsabban</string>
+    <string name="resize">Méret módosítása</string>
 </resources>

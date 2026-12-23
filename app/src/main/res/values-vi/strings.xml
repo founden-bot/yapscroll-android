@@ -31,8 +31,6 @@
     <string name="f1_note">Không giới hạn mỗi tuần. Chữ luôn theo kịp khi bạn nói, ngừng hay bỏ qua.</string>
     <string name="f2">Tập dượt vẫn miễn phí</string>
     <string name="f2_note">Tập dượt với “Theo giọng nói” và quay ở tốc độ cố định vẫn không giới hạn.</string>
-    <string name="f3">Chỉ trên điện thoại của bạn</string>
-    <string name="f3_note">Giọng nói được nhận dạng ngay trên thiết bị. Không có gì được tải lên.</string>
     <string name="again">Thử lại</string>
     <string name="start_trial">Bắt đầu dùng thử miễn phí</string>
     <string name="buy_for">Mua với giá %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Viết hoặc dán kịch bản của bạn vào đây.</string>
     <string name="starter_title">Đọc to đoạn này</string>
     <string name="starter_body">Xin chào! Đây là lần quay đầu tiên của tôi với YapScroll. Tôi đọc to, và chữ đi theo giọng nói của tôi. Khi tôi nói chậm lại, chữ cũng chậm lại. Khi tôi dừng lại, chữ chờ tôi. Giờ tôi chạm vào nút quay, nhìn vào ống kính và nói lại lần nữa. Kịch bản chỉ ở trên màn hình của tôi, không bao giờ có trong video.</string>
+    <string name="float_over">Nổi trên ứng dụng khác</string>
+    <string name="float_how">Đọc kịch bản trong khi quay bằng bất kỳ ứng dụng nào khác. Ở màn hình tiếp theo, chọn %1$s và bật công tắc.</string>
+    <string name="float_tip">Mở ứng dụng bạn dùng để quay, rồi nhấn phát</string>
+    <string name="see_through">Độ trong suốt</string>
+    <string name="float_used">Bạn đã dùng hết %1$d kịch bản nổi miễn phí tuần này. Với Pro, bạn dùng không giới hạn.</string>
+    <string name="float_left">Tuần này còn %1$d/%2$d kịch bản nổi miễn phí.</string>
+    <string name="float_note">Cửa sổ kịch bản nổi trên ứng dụng máy ảnh, mạng xã hội hoặc gọi điện. Không giới hạn theo tuần.</string>
+    <string name="slower">Chậm hơn</string>
+    <string name="faster">Nhanh hơn</string>
+    <string name="resize">Đổi kích thước</string>
 </resources>

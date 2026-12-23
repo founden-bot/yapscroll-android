@@ -31,8 +31,6 @@
     <string name="f1_note">Sin límite semanal. Te sigue cuando hablas, haces una pausa o te saltas algo.</string>
     <string name="f2">Ensayar sigue siendo gratis</string>
     <string name="f2_note">Los ensayos con “Seguir voz” y las tomas a velocidad fija siguen siendo ilimitados.</string>
-    <string name="f3">Se queda en tu teléfono</string>
-    <string name="f3_note">Tu voz se reconoce en el propio dispositivo. No se sube nada.</string>
     <string name="again">Reintentar</string>
     <string name="start_trial">Empezar prueba gratis</string>
     <string name="buy_for">Comprar por %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Escribe o pega tu guion aquí.</string>
     <string name="starter_title">Lee esto en voz alta</string>
     <string name="starter_body">¡Hola! Esta es mi primera toma con YapScroll. Leo en voz alta y las palabras siguen mi voz. Si voy más despacio, ellas también. Si hago una pausa, me esperan. Ahora toco el botón de grabar, miro al objetivo y lo digo otra vez. El guion se queda en mi pantalla, nunca en mi video.</string>
+    <string name="float_over">Flotar sobre otras apps</string>
+    <string name="float_how">Lee tu guion mientras grabas en cualquier otra app. En la pantalla siguiente, elige %1$s y activa el interruptor.</string>
+    <string name="float_tip">Abre la app con la que grabas y pulsa reproducir</string>
+    <string name="see_through">Transparencia</string>
+    <string name="float_used">Ya has usado los %1$d guiones flotantes gratis de esta semana. Pro lo hace ilimitado.</string>
+    <string name="float_left">Guiones flotantes gratis que te quedan esta semana: %1$d de %2$d.</string>
+    <string name="float_note">Una ventana con tu guion sobre tu app de cámara, redes o llamadas. Sin límite semanal.</string>
+    <string name="slower">Más lento</string>
+    <string name="faster">Más rápido</string>
+    <string name="resize">Cambiar el tamaño</string>
 </resources>

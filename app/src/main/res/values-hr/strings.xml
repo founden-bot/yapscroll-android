@@ -31,8 +31,6 @@
     <string name="f1_note">Bez tjednog ograničenja. Prati te dok govoriš, zastaješ i preskačeš.</string>
     <string name="f2">Vježbanje ostaje besplatno</string>
     <string name="f2_note">Vježbanje s „Prati glas” i snimke fiksnom brzinom ostaju neograničeni.</string>
-    <string name="f3">Ostaje na tvom telefonu</string>
-    <string name="f3_note">Glas se prepoznaje na uređaju. Ništa se ne prenosi.</string>
     <string name="again">Pokušaj ponovno</string>
     <string name="start_trial">Isprobaj besplatno</string>
     <string name="buy_for">Kupi za %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Napiši ili zalijepi svoj tekst ovdje.</string>
     <string name="starter_title">Pročitaj ovo naglas</string>
     <string name="starter_body">Bok! Ovo je moja prva snimka s YapScrollom. Čitam naglas, a riječi prate moj glas. Kad usporim, i one uspore. Kad zastanem, čekaju me. Sad dodirnem gumb za snimanje, pogledam u objektiv i kažem to ponovno. Tekst ostaje na mom zaslonu, nikad u videu.</string>
+    <string name="float_over">Lebdi iznad drugih aplikacija</string>
+    <string name="float_how">Čitaj tekst dok snimaš u bilo kojoj drugoj aplikaciji. Na sljedećem zaslonu odaberi %1$s i uključi prekidač.</string>
+    <string name="float_tip">Otvori aplikaciju kojom snimaš, zatim pritisni reprodukciju</string>
+    <string name="see_through">Prozirnost</string>
+    <string name="float_used">Besplatni lebdeći tekstovi za ovaj tjedan potrošeni su, imaš ih %1$d tjedno. Pro uklanja to ograničenje.</string>
+    <string name="float_left">Besplatni lebdeći tekstovi za ovaj tjedan: preostalo %1$d od %2$d.</string>
+    <string name="float_note">Prozor s tekstom iznad kamere, društvenih mreža ili poziva. Bez tjednog ograničenja.</string>
+    <string name="slower">Sporije</string>
+    <string name="faster">Brže</string>
+    <string name="resize">Promijeni veličinu</string>
 </resources>

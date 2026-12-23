@@ -31,8 +31,6 @@
     <string name="f1_note">Ingen ukentlig grense. Den henger med når du snakker, tar pauser og hopper over.</string>
     <string name="f2">Øving er fortsatt gratis</string>
     <string name="f2_note">Øving med “Følg stemmen” og opptak med fast hastighet er fortsatt ubegrenset.</string>
-    <string name="f3">Blir på telefonen din</string>
-    <string name="f3_note">Stemmen din gjenkjennes på enheten. Ingenting lastes opp.</string>
     <string name="again">Prøv igjen</string>
     <string name="start_trial">Start gratis prøveperiode</string>
     <string name="buy_for">Kjøp for %1$s</string>
@@ -103,4 +101,14 @@
     <string name="paste">Skriv eller lim inn teksten din her.</string>
     <string name="starter_title">Les dette høyt</string>
     <string name="starter_body">Hei! Dette er mitt første opptak med YapScroll. Jeg leser høyt, og ordene følger stemmen min. Når jeg senker farten, gjør de det også. Når jeg tar en pause, venter de på meg. Nå trykker jeg på opptaksknappen, ser inn i linsen og sier det igjen. Teksten blir på skjermen min, aldri i videoen.</string>
+    <string name="float_over">Svev over andre apper</string>
+    <string name="float_how">Les manuset mens du filmer i en annen app. Velg %1$s på neste skjerm og slå på bryteren.</string>
+    <string name="float_tip">Åpne appen du filmer med, og trykk så på spill av</string>
+    <string name="see_through">Gjennomsiktighet</string>
+    <string name="float_used">Du har brukt ukens %1$d gratis svevende manus. Med Pro er det ingen grense.</string>
+    <string name="float_left">%1$d av %2$d gratis svevende manus igjen denne uken.</string>
+    <string name="float_note">Et tekstvindu over kamera-, sosiale eller samtaleappen din. Ingen ukentlig grense.</string>
+    <string name="slower">Saktere</string>
+    <string name="faster">Raskere</string>
+    <string name="resize">Endre størrelse</string>
 </resources>
