@@ -344,7 +344,7 @@ fun Prompter(activity: MainActivity) {
     }
     askFloat?.let { go ->
         // A dialog is a window of its own, which does not take over that tags count as resource ids.
-        AlertDialog({ askFloat = null }, Modifier.semantics { testTagsAsResourceId = true }, containerColor = Card, title = { Text(stringResource(R.string.float_over)) }, text = { Text(stringResource(R.string.float_how, stringResource(R.string.app_name)), Modifier.testTag("float-how"), color = Color.White) },
+        AlertDialog({ askFloat = null }, modifier = Modifier.semantics { testTagsAsResourceId = true }, containerColor = Card, title = { Text(stringResource(R.string.float_over)) }, text = { Text(stringResource(R.string.float_how, stringResource(R.string.app_name)), Modifier.testTag("float-how"), color = Color.White) },
             confirmButton = { TextButton(go, Modifier.testTag("float-go")) { Text(stringResource(R.string.go_on)) } }, dismissButton = { TextButton({ askFloat = null }) { Text(stringResource(R.string.not_now)) } })
     }
     if (settings) SettingsSheet(activity, script, language) { settings = false }
