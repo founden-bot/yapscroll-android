@@ -368,13 +368,14 @@ class Walk {
         find("float-play").click(); SystemClock.sleep(4000)
         val shutter = device.findObject(By.res("$camera:id/shutter_button")) ?: run { shot("no-shutter"); error("$camera has no button this test knows") }
         val from = float().reader.place
-        shutter.click(); SystemClock.sleep(4000)
+        shutter.visibleBounds.let { device.click(it.centerX(), it.top + 8) }; SystemClock.sleep(4000)
         val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
         SystemClock.sleep(3000); shot("camera-app-films")
         val to = float().reader.place
         say("over $camera: word ${from.toInt()} to ${to.toInt()}; microphones $now")
         device.findObject(By.res("$camera:id/shutter_button"))?.click()
         assertTrue("the text ran from $from to $to", to - from > 8)
+        assertTrue("the camera app does not film", now.isNotEmpty())
         assertTrue("a microphone is silenced: $now", now.none { it.second })
     }
 
