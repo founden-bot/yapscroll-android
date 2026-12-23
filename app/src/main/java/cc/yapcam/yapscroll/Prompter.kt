@@ -185,16 +185,18 @@ fun Prompter(activity: MainActivity) {
         val into = MediaStoreOutputOptions.Builder(context.contentResolver, MediaStore.Video.Media.EXTERNAL_CONTENT_URI).setContentValues(values).build()
         take = null; failed = false; seconds = 0
         val voice = options.voice
-        begin()
         recording = runCatching {
             controller.startRecording(into, AudioConfig.create(microphone), ContextCompat.getMainExecutor(context)) { event ->
                 when (event) {
+                    // The script waits for the camera: whoever starts to speak now is in the video from the first word.
+                    is VideoRecordEvent.Start -> { counting = 0; begin() }
                     is VideoRecordEvent.Status -> seconds = event.recordingStats.recordedDurationNanos / 1_000_000_000
                     is VideoRecordEvent.Finalize -> {
                         val long = event.recordingStats.recordedDurationNanos
                         val followed = voice && reader.followed
                         val whole = reader.ended || reader.place >= reader.words * 0.8f
                         recording = null
+                        counting = 0
                         reader.stop()
                         val good = !event.hasError() || event.error == VideoRecordEvent.Finalize.ERROR_SOURCE_INACTIVE || event.error == VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE
                         if (good && event.outputResults.outputUri != Uri.EMPTY && long > 0) {
@@ -205,12 +207,12 @@ fun Prompter(activity: MainActivity) {
                                 if (!library.pro && !library.offered) { library.markOffered(); activity.page = MainActivity.Page.Pro(MainActivity.Why.FIRST_TAKE) }
                                 else if (whole && library.finishedTakes == 2) Rating.ask(activity)
                             }
-                        } else failed = true
+                        } else failed = event.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA // stopped before the first picture: nothing was lost
                     }
                     else -> Unit
                 }
             }
-        }.getOrElse { android.util.Log.e(Listener.TAG, "recording", it); failed = true; reader.stop(); null }
+        }.getOrElse { android.util.Log.e(Listener.TAG, "recording", it); failed = true; counting = 0; reader.stop(); null }
     }
 
     fun countThenRecord() {
@@ -219,7 +221,7 @@ fun Prompter(activity: MainActivity) {
         reader.stop()
         // Someone who dragged the script to a line records from there; everyone else from the start.
         if (!reader.placedByHand) reader.seek(0)
-        count = scope.launch { if (options.countdown) for (n in 3 downTo 1) { counting = n; delay(1000) }; counting = 0; record() }
+        count = scope.launch { if (options.countdown) for (n in 3 downTo 1) { counting = n; delay(1000) }; record() }
     }
 
     fun pressRecord() {

@@ -62,6 +62,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -174,7 +176,8 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
     val o = library.options
     var choosing by remember { mutableStateOf(false) }
     ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color(0xFF15181B), contentColor = Color.White) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
+        // A sheet is a window of its own, which does not take over that tags count as resource ids.
+        Column(Modifier.semantics { testTagsAsResourceId = true }.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
             if (choosing && script != null) {
                 Head(stringResource(R.string.voice_language), { choosing = false })
                 val all = remember { speech.languages.map { it to Speech.nameOf(it) }.sortedBy { it.second.lowercase() } }
@@ -240,7 +243,7 @@ fun ProPage(activity: MainActivity, why: MainActivity.Why) {
     fun leave() { activity.page = MainActivity.Page.Prompter }
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(8.dp)) { RoundIcon(R.drawable.ic_close, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = ::leave) }
-        Column(Modifier.weight(1f).widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp), Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f).widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp), Arrangement.spacedBy(10.dp)) {
             Text(when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro }, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
             val trial = plans.firstOrNull { it.period == Shop.Period.YEAR }?.trialDays ?: 0
             Text(when {
@@ -293,7 +296,7 @@ private fun per(p: Shop.Plan) = stringResource(if (p.period == Shop.Period.YEAR)
 private fun PlanCard(p: Shop.Plan, on: Boolean, choose: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     val monthly = if (p.period == Shop.Period.YEAR) NumberFormat.getCurrencyInstance(Locale.getDefault()).apply { currency = Currency.getInstance(p.currency); if ((currency?.defaultFractionDigits ?: 2) == 0) maximumFractionDigits = 0 }.format(p.micros / 12 / 1_000_000.0) else ""
-    Row(Modifier.fillMaxWidth().clip(shape).background(if (on) Color(0x33438CFF) else Card).border(if (on) 2.dp else 1.dp, if (on) Blue else Line, shape).clickable(role = Role.RadioButton, onClick = choose).testTag("plan-${p.period}").padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(shape).background(if (on) Color(0x33438CFF) else Card).border(if (on) 2.dp else 1.dp, if (on) Blue else Line, shape).clickable(role = Role.RadioButton, onClick = choose).testTag("plan-${p.period}").padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 10.dp)) {
             Text(stringResource(when (p.period) { Shop.Period.YEAR -> R.string.yearly; Shop.Period.MONTH -> R.string.monthly; else -> R.string.lifetime }), fontWeight = FontWeight.SemiBold)
             Text(when (p.period) {

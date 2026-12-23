@@ -41,6 +41,7 @@ class Walk {
     private fun gone(tag: String) = assertTrue("$tag stays", device.wait(Until.gone(By.res(tag)), 8000))
     private fun <T> main(what: () -> T): T { var out: Result<T>? = null; test.runOnMainSync { out = runCatching(what) }; return out!!.getOrThrow() }
     private fun activity(): MainActivity = shown()
+    private fun reader(): Reader = activity().reader!!
 
     /** A recording read out at the speed it was spoken, starting when the app opens its microphone. */
     private class Recording(bytes: ByteArray) : Listener.Sound {
@@ -100,13 +101,13 @@ class Walk {
         var half = -1f
         var words = 0
         while (SystemClock.elapsedRealtime() - began < (recording.seconds + 12) * 1000L) {
-            val r = main { activity().reader!! }
+            val r = reader()
             words = r.words
             if (half < 0 && SystemClock.elapsedRealtime() - began > recording.seconds * 500L) { half = r.place; shot("voice-$language"); say("$name half way: word ${r.place.toInt()} of $words, ${r.hearing}, slow ${r.slow}") }
             if (r.ended) break
             SystemClock.sleep(250)
         }
-        val r = main { activity().reader!! }
+        val r = reader()
         val end = if (r.ended) words else r.place.toInt()
         say("$name: the voice led to word $end of $words in ${(SystemClock.elapsedRealtime() - began) / 1000} s of ${recording.seconds}")
         assertTrue("half way it stands at $half of $words", half > words * 0.25f && half < words * 0.75f)
@@ -123,11 +124,11 @@ class Walk {
         main { library.change { it.copy(wpm = 200) } }
         find("read").click()
         SystemClock.sleep(3000)
-        val at = main { activity().reader!!.place }
+        val at = reader().place
         shot("fixed")
         assertTrue("after 3 seconds at $at", at in 4f..16f)
         SystemClock.sleep(8000)
-        assertTrue("it stops at the end", !main { activity().reader!!.running })
+        assertTrue("it stops at the end", !reader().running)
         find("voice").click()
     }
 
@@ -143,7 +144,7 @@ class Walk {
         find("timer", 20_000)
         SystemClock.sleep(9000)
         shot("recording")
-        val at = main { activity().reader!!.place }
+        val at = reader().place
         find("record").click()
         find("later", 15_000)
         shot("first-take")
@@ -156,6 +157,8 @@ class Walk {
         val m = MediaExtractor().apply { setDataSource(context, uri, null) }
         val kinds = (0 until m.trackCount).map { m.getTrackFormat(it).run { getString(MediaFormat.KEY_MIME) + " " + getLong(MediaFormat.KEY_DURATION) / 1000 + " ms" } }
         say("the take: $kinds")
+        val long = (0 until m.trackCount).map { m.getTrackFormat(it).getLong(MediaFormat.KEY_DURATION) / 1_000_000f }
+        assertTrue("sound and picture as long as each other: $long", long.max() - long.min() < 1.5f && long.max() > 5f)
         assertTrue("picture and sound: $kinds", kinds.any { it.startsWith("video/") } && kinds.any { it.startsWith("audio/") })
         assertEquals("one of three used", 2, main { library.freeLeft })
         find("record"); shot("after-take")
