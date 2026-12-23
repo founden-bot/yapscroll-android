@@ -138,8 +138,26 @@ class Listener(private val folder: File?, private val events: Events) {
 
         /** One recognizer at a time, kept between two readings so the second one starts at once. */
         private fun ready(dir: File, use: (OnlineRecognizer) -> Unit) = lock.withLock {
-            if (kept?.first != dir) { kept?.second?.release(); kept = null; val began = SystemClock.elapsedRealtime(); kept = dir to recognizerFor(dir); android.util.Log.i(TAG, "ready to hear words after ${SystemClock.elapsedRealtime() - began} ms") }
+            if (kept?.first != dir) {
+                kept?.second?.release(); kept = null
+                val began = SystemClock.elapsedRealtime()
+                kept = dir to guarded(dir) { recognizerFor(dir) }
+                android.util.Log.i(TAG, "ready to hear words after ${SystemClock.elapsedRealtime() - began} ms")
+            }
             use(kept!!.second)
+        }
+
+        /**
+         * The speech library is not ours, and a phone it falls over on takes the whole app down with it, at every start.
+         * A file marks that it is starting; two starts that never came to an end, and this version leaves it alone there:
+         * the text then moves by loudness. An update tries again.
+         */
+        internal fun <T> guarded(dir: File, start: () -> T): T {
+            val mark = File(dir, "starting-${BuildConfig.VERSION_CODE}")
+            val before = if (mark.exists()) mark.readText().toIntOrNull() ?: 1 else 0
+            if (before >= 2) error("the speech library stopped this app twice")
+            mark.writeText("${before + 1}")
+            return start().also { mark.delete() }
         }
 
         /** Reads the speech files before the first word is spoken. */
