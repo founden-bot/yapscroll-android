@@ -1,4 +1,4 @@
-"""The release build, as people get it, on a running phone: it opens, fetches its speech files, listens, and saves a video. python3 tools/smoke.py <signed apk>"""
+"""The release build, as people get it, on a running phone: it opens, fetches its speech files, listens, and saves a video. python3 tools/smoke.py <signed apk> [processor kind]"""
 import re, subprocess, sys, time
 A = "cc.yapcam.yapscroll"
 def adb(*a): return subprocess.run(["adb", *a], capture_output=True, text=True).stdout
@@ -18,7 +18,7 @@ def tap(tag):
     x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups()); sh(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
 def said():
     n = node("said"); return n and re.search(r'text="([^"]*)"', n).group(1)
-print(adb("install", "-r", sys.argv[1]).strip())
+print(adb("install", "-r", *(["--abi", sys.argv[2]] if len(sys.argv) > 2 else []), sys.argv[1]).strip())
 for p in ("CAMERA", "RECORD_AUDIO"): sh(f"pm grant {A} android.permission.{p}")
 sh(f"am start -W -n {A}/.MainActivity"); t = time.time()
 def fetching(): s = said(); return bool(s and "Fetching" in s)

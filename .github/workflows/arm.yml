@@ -1,0 +1,43 @@
+name: arm
+# The code real phones run: nearly every phone has an ARM processor, the test machines do not. Google's own phone images translate it.
+on:
+  workflow_dispatch:
+    inputs:
+      build: { description: 'Number of the build to try', type: string, required: true }
+permissions: { contents: write }
+jobs:
+  arm:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: '33', abi: arm64-v8a, what: release }
+          - { api: '33', abi: arm64-v8a, what: reading }
+          - { api: '30', abi: arm64-v8a, what: release }
+          - { api: '30', abi: arm64-v8a, what: reading }
+          - { api: '30', abi: armeabi-v7a, what: release }
+          - { api: '30', abi: armeabi-v7a, what: reading }
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          gh release download "build-${{ inputs.build }}" --dir out --pattern 'app-*.apk'
+          keytool -genkeypair -alias t -keyalg RSA -validity 2 -keystore t.p12 -storepass throwaway -dname CN=test 2>/dev/null
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/zipalign -f -P 16 4 out/app-release-unsigned.apk out/r.apk; $B/apksigner sign --ks t.p12 --ks-pass pass:throwaway out/r.apk
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: tools/emulator.sh ${{ matrix.api }} google_apis
+      - run: |
+          echo "ABIS $(adb shell getprop ro.product.cpu.abilist)"
+          adb shell wm size 540x1200; adb shell wm density 210
+          python3 tools/settle.py; adb logcat -G 8M; adb logcat -c
+          if [ "${{ matrix.what }}" = release ]; then
+            python3 tools/smoke.py out/r.apk ${{ matrix.abi }}; R=$?
+          else
+            adb install -r --abi ${{ matrix.abi }} out/app-debug.apk; adb install -r --abi ${{ matrix.abi }} out/app-debug-androidTest.apk
+            timeout 420 adb shell am instrument -w -e class cc.yapcam.yapscroll.Walk#followsAnEnglishReading cc.yapcam.yapscroll.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt || true
+            grep -q '^OK (' result.txt; R=$?
+          fi
+          echo "RUNS AS $(adb shell dumpsys package cc.yapcam.yapscroll | grep -m1 primaryCpuAbi)"
+          adb logcat -d -s WALK:I YapScroll:V AndroidRuntime:E DEBUG:F libc:F linker:E sherpa-onnx:V | cut -c1-240 | tail -60
+          exit $R
+        shell: bash {0}
