@@ -326,8 +326,10 @@ class Walk {
         device.drag(bar.centerX() + 20, bar.centerY(), bar.centerX() + 20, bar.centerY() + 300, 30); SystemClock.sleep(600)
         val moved = float().place.y - was
         assertTrue("the bar moved it by $moved", moved in 240..310)
-        val corner = find("float-corner").visibleBounds
-        device.drag(corner.centerX(), corner.centerY(), corner.centerX(), corner.centerY() + 160, 30); SystemClock.sleep(600)
+        // Android 10 goes on naming the place the window had before it moved, so the corner is worked out from the window itself.
+        val pull = (18 * context.resources.displayMetrics.density).toInt()
+        val cornerX = float().place.run { x + width } - pull; val cornerY = float().place.run { y + height } - pull
+        device.drag(cornerX, cornerY, cornerX, cornerY + 160, 30); SystemClock.sleep(600)
         assertTrue("the corner pulled it from $high to ${float().place.height}", float().place.height - high in 110..175)
         find("float-settings").click(); find("float-size"); shot("float-tuning"); find("float-settings").click()
 
