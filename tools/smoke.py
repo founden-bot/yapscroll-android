@@ -21,9 +21,11 @@ def said():
 print(adb("install", "-r", sys.argv[1]).strip())
 for p in ("CAMERA", "RECORD_AUDIO"): sh(f"pm grant {A} android.permission.{p}")
 sh(f"am start -W -n {A}/.MainActivity"); t = time.time()
-while (s := said()) and "Fetching" in s and time.time() - t < 150: time.sleep(2)
-print("files after", round(time.time() - t), "s;", s); tap("read"); t = time.time(); s = None
-while time.time() - t < 45 and not (s and "Listening" in s): s = said()
+def fetching(): s = said(); return bool(s and "Fetching" in s)
+while not fetching() and time.time() - t < 20: time.sleep(1)
+while fetching() and time.time() - t < 150: time.sleep(2)
+print("files after", round(time.time() - t), "s"); tap("read"); t = time.time(); s = None
+while time.time() - t < 90 and not (s and "Listening" in s): s = said()
 print("after play:", s, round(time.time() - t), "s"); ok = bool(s and "Listening" in s)
 tap("read"); time.sleep(1); tap("record"); time.sleep(14); tap("record"); time.sleep(4)
 files = sh("ls -l /sdcard/Movies/YapScroll"); print(files); ok &= ".mp4" in files

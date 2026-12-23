@@ -243,7 +243,12 @@ class Walk {
         val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0, null, null)
         val o = Shop.Plan(Shop.Period.ONCE, "$79.99", 79_990_000, "USD", 0, null, null)
         val a = activity()
-        main { Shop.of(context).plans = listOf(y, m, o); a.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }
+        main { a.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }
+        find("buy")
+        // This phone has no Google Play: its own answer, that there are no plans, comes first.
+        val began = SystemClock.elapsedRealtime()
+        while (!main { Shop.of(context).unreachable } && SystemClock.elapsedRealtime() - began < 10_000) SystemClock.sleep(200)
+        main { Shop.of(context).plans = listOf(y, m, o) }
         find("plan-YEAR"); shot("pro")
         find("plan-MONTH").click(); SystemClock.sleep(400); shot("pro-month")
         assertNotNull(find("buy"))
