@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.hardware.display.DisplayManager
@@ -117,6 +118,7 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
     @SuppressLint("ViewConstructor")
     private inner class Frame : FrameLayout(this@Floating.context) {
         override fun dispatchTouchEvent(event: MotionEvent): Boolean { finger.set(event.rawX.roundToInt(), event.rawY.roundToInt()); return super.dispatchTouchEvent(event) }
+        override fun onConfigurationChanged(now: Configuration) { super.onConfigurationChanged(now); turns() }
     }
     private val frame = Frame()
 
@@ -133,10 +135,15 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
     /** Whether this phone or tablet stands upright when it is not turned. */
     private val stands = sides().let { it.x < it.y } != onItsSide()
     private var last = display.rotation to sides().let { minOf(it.x, it.y) }
+    private val main = Handler(Looper.getMainLooper())
+    private val look = Runnable { val now = display.rotation to sides().let { minOf(it.x, it.y) }; if (now != last) { last = now; home(); move() } }
+
+    /** A phone can tell of a turn while it still gives the side from before it, and then say no more: it is asked again a moment later, or the window would stay beside the screen. */
+    private fun turns() { main.removeCallbacks(look); look.run(); for (wait in longArrayOf(150, 500, 1500)) main.postDelayed(look, wait) }
     private val turned = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(id: Int) = Unit
         override fun onDisplayRemoved(id: Int) = Unit
-        override fun onDisplayChanged(id: Int) { val now = display.rotation to sides().let { minOf(it.x, it.y) }; if (id == display.displayId && now != last) { last = now; home(); move() } }
+        override fun onDisplayChanged(id: Int) { if (id == display.displayId) turns() }
     }
 
     /** Just after a turn Android can still give the size from before it: which side is up comes from the turn itself. */
@@ -183,13 +190,14 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         home()
         return runCatching { windows.addView(frame, place) }.onSuccess {
             life.currentState = Lifecycle.State.RESUMED
-            context.getSystemService(DisplayManager::class.java).registerDisplayListener(turned, Handler(Looper.getMainLooper()))
+            context.getSystemService(DisplayManager::class.java).registerDisplayListener(turned, main)
         }.onFailure { Log.w(Listener.TAG, "no floating window", it) }.isSuccess
     }
 
     private fun shut() {
         reader.stop()
         context.getSystemService(DisplayManager::class.java).unregisterDisplayListener(turned)
+        main.removeCallbacks(look)
         life.currentState = Lifecycle.State.DESTROYED
         runCatching { windows.removeViewImmediate(frame) }
     }

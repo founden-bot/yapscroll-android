@@ -340,6 +340,13 @@ class Walk {
                 say("on its $side: ${p.x} + ${p.width} of $wide")
                 if (side == "left") assertTrue("${p.x} of $wide", p.x < wide * 0.15f && p.x + p.width < wide * 0.65f) else assertTrue("${p.x} of $wide", p.x + p.width > wide * 0.85f && p.x > wide * 0.35f)
             }
+            // Back upright, again and again: a window that keeps the place it had on the wide screen lies beside the upright one.
+            for ((n, turn) in listOf<() -> Unit>({ device.setOrientationRight() }, { device.setOrientationLeft() }, { device.setOrientationRight() }, { device.setOrientationLeft() }).withIndex()) {
+                turn(); SystemClock.sleep(if (n < 2) 1500 else 250); device.setOrientationNatural(); SystemClock.sleep(3000)
+                val p = float().place; val wide = minOf(device.displayWidth, device.displayHeight)
+                say("upright again, turn ${n + 1}: ${p.x} + ${p.width} of $wide"); assertTrue("${p.x} + ${p.width} of $wide", p.x >= 0 && p.x + p.width <= wide)
+            }
+            shot("float-upright-again")
         } finally { device.setOrientationNatural(); device.unfreezeRotation() }
         SystemClock.sleep(1500); find("float-play")
 
