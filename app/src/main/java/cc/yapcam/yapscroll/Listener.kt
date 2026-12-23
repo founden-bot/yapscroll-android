@@ -102,6 +102,7 @@ class Listener(private val folder: File?, private val events: Events) {
         val session = System.nanoTime().toString(36)
         var utterance = 0
         var text = ""
+        var late = 0
         var busy = 0.0
         var heard = 0.0
         try {
@@ -117,8 +118,9 @@ class Listener(private val folder: File?, private val events: Events) {
                 heard += part.size / RATE.toDouble()
                 if (heard >= 8) {
                     if (BuildConfig.DEBUG) android.util.Log.i(TAG, "hearing takes %.2f of real time, %.1f s behind".format(busy / heard, queue.size / 10f))
-                    // A phone that hears slower than people speak falls behind further with every sentence.
-                    if (busy > heard * 0.9) { say { withoutWords(Why.SLOW) }; return }
+                    // A phone that hears slower than people speak falls behind further with every sentence; once can be a phone that was busy.
+                    if (busy < heard * 0.9 || queue.size < 20) late = 0
+                    else if (++late == 2) { say { withoutWords(Why.SLOW) }; return }
                     busy = 0.0; heard = 0.0
                 }
             }

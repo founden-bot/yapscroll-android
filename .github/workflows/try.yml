@@ -25,7 +25,8 @@ jobs:
       - uses: actions/checkout@v7
       - run: gh release download "build-${{ inputs.build }}" --dir out --pattern 'app-debug*.apk'
         env: { GH_TOKEN: '${{ github.token }}' }
-      - run: tools/emulator.sh ${{ matrix.api }} google_apis
+      # The plain image where there is one that starts: Google's own services keep the processor busy for minutes after a start.
+      - run: tools/emulator.sh ${{ matrix.api }} ${{ matrix.api == '29' && 'google_apis' || 'default' }}
       - run: |
           adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
           # A screen of a quarter of the pixels: this machine draws them without a graphics card, on the processor the listening needs too.
