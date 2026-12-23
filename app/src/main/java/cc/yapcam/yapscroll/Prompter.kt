@@ -282,6 +282,7 @@ fun Prompter(activity: MainActivity) {
         val lens = lensSide()
         /** Held sideways, the lens is at the short side: the script is a column beside it, so the eyes stay on the lens. */
         val beside = lens != null && wide && maxHeight < 560.dp
+        val panel = if (!showCamera) maxHeight * (if (wide) 0.72f else 0.7f) else maxHeight * (if (wide) 0.52f else 0.42f)
         val words: @Composable (Modifier) -> Unit = { place ->
             val dark = listOf(Color(0xD9000000), Color(0xA6000000), if (showCamera) Color(0x00000000) else Color(0xA6000000))
             Box(place.background(when { !beside -> Brush.verticalGradient(0f to dark[0], 0.82f to dark[1], 1f to dark[2]); lens == Lens.LEFT -> Brush.horizontalGradient(0f to dark[0], 0.86f to dark[1], 1f to dark[2]); else -> Brush.horizontalGradient(0f to dark[2], 0.14f to dark[1], 1f to dark[0]) })) {
@@ -313,7 +314,7 @@ fun Prompter(activity: MainActivity) {
             if ((lens == Lens.LEFT) == (LocalLayoutDirection.current == LayoutDirection.Ltr)) { words(Modifier.weight(0.48f).fillMaxHeight()); rest(Modifier.weight(0.52f).fillMaxHeight()) }
             else { rest(Modifier.weight(0.52f).fillMaxHeight()); words(Modifier.weight(0.48f).fillMaxHeight()) }
         } else Column(Modifier.fillMaxSize()) {
-            words(Modifier.fillMaxWidth().height(if (!showCamera) maxHeight * (if (wide) 0.72f else 0.7f) else maxHeight * (if (wide) 0.52f else 0.42f)))
+            words(Modifier.fillMaxWidth().height(panel))
             rest(Modifier.weight(1f).fillMaxWidth())
         }
         if (counting > 0) Text("$counting", Modifier.align(Alignment.Center).testTag("countdown"), fontSize = 110.sp, lineHeight = 110.sp, fontWeight = FontWeight.Bold)
