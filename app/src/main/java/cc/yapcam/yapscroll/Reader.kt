@@ -141,7 +141,7 @@ class Reader(val script: Script) : Listener.Events {
     fun start(ear: Ear?) {
         stop()
         if (ended || place >= words) seek(0)
-        followed = false; slow = false; running = true
+        followed = false; slow = false; running = true; firstWords = 0
         if (ear != null) { hearing = if (ear.folder == null) Hearing.SPEAKING_ONLY else Hearing.OPENING; speaking = false; listener = Listener(ear.folder, this) }
     }
 
@@ -150,7 +150,7 @@ class Reader(val script: Script) : Listener.Events {
         if (!running || listener == null || ear.folder == null) return
         listener?.stop()
         follower.seek(place.toInt())
-        hearing = Hearing.OPENING
+        hearing = Hearing.OPENING; firstWords = 0
         listener = Listener(ear.folder, this)
     }
 
@@ -161,9 +161,11 @@ class Reader(val script: Script) : Listener.Events {
 
     class Ear(val folder: java.io.File?)
 
+    override fun listening() { if (hearing == Hearing.OPENING) hearing = Hearing.WORDS }
     override fun heard(words: String, utterance: String) {
         if (held) return
-        if (hearing != Hearing.WORDS) { hearing = Hearing.WORDS; firstWords = SystemClock.elapsedRealtime() }
+        hearing = Hearing.WORDS
+        if (firstWords == 0L) firstWords = SystemClock.elapsedRealtime()
         val before = follower.position
         val now = follower.follow(words, utterance)
         // While the speech files were read the clock led; the first words catch up with it instead of pulling the text back.

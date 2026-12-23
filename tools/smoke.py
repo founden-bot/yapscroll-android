@@ -1,0 +1,31 @@
+"""The release build, as people get it, on a running phone: it opens, fetches its speech files, listens, and saves a video. python3 tools/smoke.py <signed apk>"""
+import re, subprocess, sys, time
+A = "cc.yapcam.yapscroll"
+def adb(*a): return subprocess.run(["adb", *a], capture_output=True, text=True).stdout
+def sh(c): return adb("shell", c)
+def screen():
+    for _ in range(6):
+        sh("rm -f /sdcard/w.xml; uiautomator dump /sdcard/w.xml"); x = sh("cat /sdcard/w.xml")
+        if "<hierarchy" in x: return x
+        time.sleep(1)
+    raise SystemExit("the screen could not be read")
+def node(tag):
+    m = re.search(r'<node [^>]*resource-id="%s"[^>]*>' % tag, screen())
+    return m and m.group(0)
+def tap(tag):
+    n = node(tag)
+    if not n: adb("exec-out", "screencap", "-p"); raise SystemExit(f"no {tag} on screen")
+    x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups()); sh(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
+def said():
+    n = node("said"); return n and re.search(r'text="([^"]*)"', n).group(1)
+print(adb("install", "-r", sys.argv[1]).strip())
+for p in ("CAMERA", "RECORD_AUDIO"): sh(f"pm grant {A} android.permission.{p}")
+sh(f"am start -W -n {A}/.MainActivity"); t = time.time()
+while (s := said()) and "Fetching" in s and time.time() - t < 150: time.sleep(2)
+print("files after", round(time.time() - t), "s;", s); tap("read"); t = time.time(); s = None
+while time.time() - t < 45 and not (s and "Listening" in s): s = said()
+print("after play:", s, round(time.time() - t), "s"); ok = bool(s and "Listening" in s)
+tap("read"); time.sleep(1); tap("record"); time.sleep(14); tap("record"); time.sleep(4)
+files = sh("ls -l /sdcard/Movies/YapScroll"); print(files); ok &= ".mp4" in files
+crash = adb("logcat", "-d", "-s", "AndroidRuntime:E", "YapScroll:E"); print(crash[-1500:]); ok &= "FATAL" not in crash
+print("RELEASE BUILD WORKS" if ok else "RELEASE BUILD FAILS"); sys.exit(0 if ok else 1)

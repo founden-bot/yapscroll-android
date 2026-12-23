@@ -28,6 +28,8 @@ import kotlin.math.sqrt
  */
 class Listener(private val folder: File?, private val events: Events) {
     interface Events {
+        /** From here on the words lead. */
+        fun listening()
         /** [words]: everything heard in this utterance so far. */
         fun heard(words: String, utterance: String)
         fun speaking(now: Boolean)
@@ -84,6 +86,7 @@ class Listener(private val folder: File?, private val events: Events) {
     private fun hear(recognizer: OnlineRecognizer, queue: java.util.concurrent.LinkedBlockingQueue<FloatArray>) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY)
         val stream = recognizer.createStream("")
+        say { listening() }
         val session = System.nanoTime().toString(36)
         var utterance = 0
         var text = ""

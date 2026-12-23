@@ -41,3 +41,18 @@ jobs:
       - if: always()
         run: gh release upload "build-${{ inputs.build }}" shots-*.tar --clobber || true
         env: { GH_TOKEN: '${{ github.token }}' }
+  # The build people get: shrunk, without anything a test could replace. Signed here with a key that is thrown away.
+  release:
+    if: ${{ inputs.only == '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for i in $(seq 40); do gh release download "build-${{ inputs.build }}" --dir out --pattern 'app-release-unsigned.apk' && break; sleep 10; done
+          keytool -genkeypair -alias t -keyalg RSA -validity 2 -keystore t.p12 -storepass throwaway -dname CN=test 2>/dev/null
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/zipalign -f -P 16 4 out/app-release-unsigned.apk out/r.apk; $B/apksigner sign --ks t.p12 --ks-pass pass:throwaway out/r.apk
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: tools/emulator.sh 36 google_apis
+      - run: |
+          adb shell wm size 540x1200; adb shell wm density 210; sleep 2
+          python3 tools/smoke.py out/r.apk; R=$?; exit $R
