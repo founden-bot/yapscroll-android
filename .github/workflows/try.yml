@@ -4,17 +4,18 @@ on:
     inputs:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
-      only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      only: { description: 'Test class or class#test, release for the walk through the release build, empty for all', type: string, default: '' }
       screen: { description: 'Screen size and density', type: string, default: '540x1200 210' }
   workflow_call:
     inputs:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
-      only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      only: { description: 'Test class or class#test, release for the walk through the release build, empty for all', type: string, default: '' }
       screen: { description: 'Screen size and density', type: string, default: '540x1200 210' }
 permissions: { contents: write }
 jobs:
   phone:
+    if: ${{ inputs.only != 'release' }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -47,7 +48,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
   # The build people get: shrunk, without anything a test could replace. Signed here with a key that is thrown away.
   release:
-    if: ${{ inputs.only == '' }}
+    if: ${{ inputs.only == '' || inputs.only == 'release' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -58,5 +59,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
       - run: tools/emulator.sh 36 default
       - run: |
-          adb shell wm size 540x1200; adb shell wm density 210; sleep 2
+          adb shell wm size 540x1200; adb shell wm density 210; python3 tools/settle.py
           python3 tools/smoke.py out/r.apk; R=$?; exit $R

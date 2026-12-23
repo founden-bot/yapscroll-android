@@ -14,7 +14,10 @@ def node(tag):
     return m and m.group(0)
 def tap(tag):
     n = node(tag)
-    if not n: raise SystemExit(f"no {tag} on screen")
+    if not n:
+        # What lay there instead, so a failure says whether it was the app or the phone.
+        x = screen(); print("on screen:", sorted(set(re.findall(r'package="([^"]+)"', x))), [w for w in re.findall(r' text="([^"]+)"', x)][:20], sh("dumpsys activity activities | grep -m1 ResumedActivity").strip()); print(adb("logcat", "-d", "-s", "AndroidRuntime:E", "ActivityManager:E", "YapScroll:E")[-1500:])
+        raise SystemExit(f"no {tag} on screen")
     x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups()); sh(f"input tap {(x1+x2)//2} {(y1+y2)//2}")
 def said():
     n = node("said"); return n and re.search(r'text="([^"]*)"', n).group(1)
