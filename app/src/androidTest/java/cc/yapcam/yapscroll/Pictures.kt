@@ -62,8 +62,7 @@ class Pictures {
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         find("read"); SystemClock.sleep(1500)
         val activity = Walk.shown()
-        val reader = activity.reader!!
-        fun say(share: Float) { if (hears) { test.runOnMainSync { reader.heard(starter.body.take((starter.body.length * share).toInt()), "one") }; SystemClock.sleep(300) } else SystemClock.sleep(2300) }
+        fun say(share: Float) { if (hears) { test.runOnMainSync { activity.reader!!.heard(starter.body.take((starter.body.length * share).toInt()), "one") }; SystemClock.sleep(300) } else SystemClock.sleep(2300) }
 
         find("read").click(); SystemClock.sleep(900); say(0.12f); SystemClock.sleep(300); say(0.3f); SystemClock.sleep(1300)
         picture(1, 0)
@@ -84,7 +83,7 @@ class Pictures {
         // The script over another app that films.
         device.executeShellCommand("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
         context.startActivity(Intent().setClassName(test.context.packageName, OtherApp::class.java.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); SystemClock.sleep(2000)
-        test.runOnMainSync { library.change { it.copy(countdown = false) }; check(Floating.show(context, starter, 0)) }
+        test.runOnMainSync { library.change { it.copy(countdown = false) }; check(Floating.show(context, Script(title = words.getJSONArray("titles").getString(0), body = words.getString("film")), 0)) }
         find("float-play").click(); SystemClock.sleep(if (hears) 5200 else 4200)
         picture(2, 5)
         test.runOnMainSync { Floating.close(); Stage.picture = null }

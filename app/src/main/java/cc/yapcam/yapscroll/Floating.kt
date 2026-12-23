@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -228,8 +229,8 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
                     if (tuning) CompositionLocalProvider(LocalLayoutDirection provides direction) { Tuning() }
                     else {
                         PromptText(reader, o.copy(textSize = o.floatSize, mirror = false), Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, role = Role.Button, onClickLabel = stringResource(if (going) R.string.pause else R.string.practice)) { press() }.padding(horizontal = 14.dp), 0.08f)
-                        if (counting > 0) Text("$counting", Modifier.testTag("float-countdown"), fontSize = 72.sp, lineHeight = 72.sp, fontWeight = FontWeight.Bold)
-                        else if (!told) Text(stringResource(R.string.float_tip), Modifier.align(Alignment.BottomCenter).padding(8.dp).clip(RoundedCornerShape(12.dp)).background(Blue).padding(horizontal = 12.dp, vertical = 6.dp), color = Color(0xFF00102B), fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
+                        if (counting > 0) Box(Modifier.size(84.dp).clip(CircleShape).background(Color(0xCC000000)), Alignment.Center) { Text("$counting", Modifier.testTag("float-countdown"), fontSize = 52.sp, lineHeight = 56.sp, fontWeight = FontWeight.Bold) }
+                        else if (!told) Text(stringResource(R.string.float_tip), Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Blue).padding(horizontal = 12.dp, vertical = 8.dp), color = Color(0xFF00102B), fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
                     }
                 }
                 Bar(going, ::press)

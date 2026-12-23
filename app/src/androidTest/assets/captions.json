@@ -12,7 +12,8 @@
    "Welcome to my channel",
    "Product launch",
    "Course, lesson 1"
-  ]
+  ],
+  "film": "Welcome to my channel! Today I show you three small things that make every video better. One: put the light in front of you. Two: look into the lens, not at yourself. Three: say it in your own words. Ready? Let's begin."
  },
  "de": {
   "captions": [
@@ -27,7 +28,8 @@
    "Willkommen auf meinem Kanal",
    "Produktvorstellung",
    "Kurs, Lektion 1"
-  ]
+  ],
+  "film": "Willkommen auf meinem Kanal! Heute zeige ich dir drei kleine Dinge, die jedes Video besser machen. Erstens: Stell das Licht vor dich. Zweitens: Schau in die Linse, nicht auf dich selbst. Drittens: Sag es mit deinen eigenen Worten. Bereit? Dann los."
  },
  "fr": {
   "captions": [
@@ -42,7 +44,8 @@
    "Bienvenue sur ma chaîne",
    "Lancement du produit",
    "Cours, leçon 1"
-  ]
+  ],
+  "film": "Bienvenue sur ma chaîne ! Aujourd’hui, je vous montre trois petites choses qui améliorent chaque vidéo. Un : placez la lumière devant vous. Deux : regardez l’objectif, pas votre image. Trois : dites-le avec vos propres mots. Prêts ? C’est parti."
  },
  "es": {
   "captions": [
@@ -57,7 +60,8 @@
    "Bienvenida al canal",
    "Lanzamiento del producto",
    "Curso, lección 1"
-  ]
+  ],
+  "film": "¡Hola y gracias por estar en mi canal! Hoy te enseño tres cosas pequeñas que mejoran cualquier vídeo. Una: pon la luz delante de ti. Dos: mira al objetivo, no a tu imagen. Tres: dilo con tus propias palabras. ¿Listos? Empezamos."
  },
  "it": {
   "captions": [
@@ -72,7 +76,8 @@
    "Benvenuti sul mio canale",
    "Lancio del prodotto",
    "Corso, lezione 1"
-  ]
+  ],
+  "film": "Ciao e grazie di essere sul mio canale! Oggi ti mostro tre piccole cose che migliorano ogni video. Uno: metti la luce davanti a te. Due: guarda l’obiettivo, non te stesso. Tre: dillo con parole tue. Pronti? Cominciamo."
  },
  "pt": {
   "captions": [
@@ -87,7 +92,8 @@
    "Boas-vindas ao canal",
    "Lançamento do produto",
    "Curso, aula 1"
-  ]
+  ],
+  "film": "Oi, que bom ter você no meu canal! Hoje mostro três coisas simples que melhoram qualquer vídeo. Um: coloque a luz na sua frente. Dois: olhe para a lente, não para a sua imagem. Três: diga com as suas próprias palavras. Vamos começar."
  },
  "nl": {
   "captions": [
@@ -102,7 +108,8 @@
    "Welkom op mijn kanaal",
    "Productlancering",
    "Cursus, les 1"
-  ]
+  ],
+  "film": "Welkom op mijn kanaal! Vandaag laat ik je drie kleine dingen zien die elke video beter maken. Eén: zet het licht voor je. Twee: kijk in de lens, niet naar jezelf. Drie: zeg het in je eigen woorden. Klaar? Daar gaan we."
  },
  "sv": {
   "captions": [
@@ -117,7 +124,8 @@
    "Välkommen till min kanal",
    "Produktlansering",
    "Kurs, lektion 1"
-  ]
+  ],
+  "film": "Välkommen till min kanal! I dag visar jag tre små saker som gör varje video bättre. Ett: ställ ljuset framför dig. Två: titta in i linsen, inte på dig själv. Tre: säg det med dina egna ord. Redo? Då kör vi."
  },
  "da": {
   "captions": [
@@ -132,7 +140,8 @@
    "Velkommen til min kanal",
    "Produktlancering",
    "Kursus, lektion 1"
-  ]
+  ],
+  "film": "Velkommen til min kanal! I dag viser jeg dig tre små ting, der gør enhver video bedre. Et: sæt lyset foran dig. To: kig ind i linsen, ikke på dig selv. Tre: sig det med dine egne ord. Klar? Så går vi i gang."
  },
  "nb": {
   "captions": [
@@ -147,7 +156,8 @@
    "Velkommen til kanalen min",
    "Produktlansering",
    "Kurs, leksjon 1"
-  ]
+  ],
+  "film": "Velkommen til kanalen min! I dag viser jeg deg tre små ting som gjør hver video bedre. Én: sett lyset foran deg. To: se inn i linsen, ikke på deg selv. Tre: si det med dine egne ord. Klar? Da begynner vi."
  },
  "pl": {
   "captions": [
@@ -162,7 +172,8 @@
    "Witaj na moim kanale",
    "Premiera produktu",
    "Kurs, lekcja 1"
-  ]
+  ],
+  "film": "Witaj na moim kanale! Dziś pokażę trzy drobne rzeczy, dzięki którym każdy film jest lepszy. Po pierwsze: ustaw światło przed sobą. Po drugie: patrz w obiektyw, a nie na siebie. Po trzecie: powiedz to własnymi słowami. Zaczynamy."
  },
  "tr": {
   "captions": [
@@ -177,7 +188,8 @@
    "Kanalıma hoş geldin",
    "Ürün lansmanı",
    "Kurs, 1. ders"
-  ]
+  ],
+  "film": "Kanalıma hoş geldin! Bugün her videoyu daha iyi yapan üç küçük şey gösteriyorum. Bir: ışığı önüne koy. İki: kendine değil, lense bak. Üç: kendi sözlerinle anlat. Hazır mısın? Başlayalım."
  },
  "ja": {
   "captions": [
@@ -192,7 +204,8 @@
    "チャンネルへようこそ",
    "新製品の発表",
    "講座 第1回"
-  ]
+  ],
+  "film": "私のチャンネルへようこそ。今日は、どんな動画もよくなる三つの小さなコツを紹介します。一つ目、光は自分の正面に置くこと。二つ目、自分の顔ではなくレンズを見ること。三つ目、自分の言葉で話すこと。それでは始めましょう。"
  },
  "ko": {
   "captions": [
@@ -207,7 +220,8 @@
    "채널에 오신 것을 환영합니다",
    "제품 출시",
    "강의 1강"
-  ]
+  ],
+  "film": "제 채널에 오신 것을 환영합니다! 오늘은 모든 영상을 더 좋게 만드는 세 가지 작은 방법을 보여 드릴게요. 첫째, 조명은 앞에 두세요. 둘째, 자기 모습이 아니라 렌즈를 보세요. 셋째, 자신의 말로 이야기하세요. 그럼 시작할게요."
  },
  "zh-CN": {
   "captions": [
@@ -222,7 +236,8 @@
    "欢迎来到我的频道",
    "产品发布",
    "课程第 1 课"
-  ]
+  ],
+  "film": "欢迎来到我的频道！今天分享三个小方法，让每条视频都更好。第一，把灯放在你的正前方。第二，看镜头，不要看自己。第三，用你自己的话来说。准备好了吗？我们开始吧。"
  },
  "zh-TW": {
   "captions": [
@@ -237,7 +252,8 @@
    "歡迎來到我的頻道",
    "產品發表",
    "課程第 1 課"
-  ]
+  ],
+  "film": "歡迎來到我的頻道！今天分享三個小方法，讓每支影片都更好。第一，把燈放在你的正前方。第二，看鏡頭，不要看自己。第三，用你自己的話來說。準備好了嗎？我們開始吧。"
  },
  "uk": {
   "captions": [
@@ -252,7 +268,8 @@
    "Вітаю на моєму каналі",
    "Презентація продукту",
    "Курс, урок 1"
-  ]
+  ],
+  "film": "Вітаю на моєму каналі! Сьогодні покажу три дрібниці, які роблять кожне відео кращим. Перше: поставте світло перед собою. Друге: дивіться в об’єктив, а не на себе. Третє: кажіть своїми словами. Готові? Почнімо."
  },
  "ru": {
   "captions": [
@@ -267,7 +284,8 @@
    "Добро пожаловать на канал",
    "Запуск продукта",
    "Курс, урок 1"
-  ]
+  ],
+  "film": "Добро пожаловать на мой канал! Сегодня покажу три мелочи, которые делают любое видео лучше. Первое: поставьте свет перед собой. Второе: смотрите в объектив, а не на себя. Третье: говорите своими словами. Готовы? Начинаем."
  },
  "cs": {
   "captions": [
@@ -282,7 +300,8 @@
    "Vítejte na mém kanálu",
    "Uvedení produktu",
    "Kurz, lekce 1"
-  ]
+  ],
+  "film": "Vítejte na mém kanálu! Dnes vám ukážu tři maličkosti, díky kterým bude každé video lepší. Za prvé: dejte světlo před sebe. Za druhé: dívejte se do objektivu, ne na sebe. Za třetí: řekněte to vlastními slovy. Jdeme na to."
  },
  "sk": {
   "captions": [
@@ -297,7 +316,8 @@
    "Vitajte na mojom kanáli",
    "Uvedenie produktu",
    "Kurz, lekcia 1"
-  ]
+  ],
+  "film": "Vitajte na mojom kanáli! Dnes vám ukážem tri maličkosti, vďaka ktorým bude každé video lepšie. Po prvé: dajte svetlo pred seba. Po druhé: pozerajte sa do objektívu, nie na seba. Po tretie: povedzte to vlastnými slovami. Poďme na to."
  },
  "fi": {
   "captions": [
@@ -312,7 +332,8 @@
    "Tervetuloa kanavalleni",
    "Tuotejulkistus",
    "Kurssi, oppitunti 1"
-  ]
+  ],
+  "film": "Tervetuloa kanavalleni! Tänään näytän kolme pientä asiaa, jotka parantavat jokaista videota. Yksi: laita valo eteesi. Kaksi: katso linssiin, älä itseesi. Kolme: sano se omin sanoin. Valmiina? Aloitetaan."
  },
  "hu": {
   "captions": [
@@ -327,7 +348,8 @@
    "Üdv a csatornámon",
    "Termékbemutató",
    "Tanfolyam, 1. lecke"
-  ]
+  ],
+  "film": "Üdv a csatornámon! Ma három apróságot mutatok, amitől minden videó jobb lesz. Egy: tedd a fényt magad elé. Kettő: az objektívbe nézz, ne magadra. Három: mondd a saját szavaiddal. Kész? Kezdjük."
  },
  "ro": {
   "captions": [
@@ -342,7 +364,8 @@
    "Bun venit pe canalul meu",
    "Lansarea produsului",
    "Curs, lecția 1"
-  ]
+  ],
+  "film": "Bun venit pe canalul meu! Azi îți arăt trei lucruri mici care fac orice video mai bun. Unu: pune lumina în fața ta. Doi: uită-te în obiectiv, nu la tine. Trei: spune-o cu cuvintele tale. Gata? Să începem."
  },
  "el": {
   "captions": [
@@ -357,7 +380,8 @@
    "Καλώς ήρθατε στο κανάλι μου",
    "Παρουσίαση προϊόντος",
    "Μάθημα 1"
-  ]
+  ],
+  "film": "Καλώς ήρθες στο κανάλι μου! Σήμερα σου δείχνω τρία μικρά πράγματα που κάνουν κάθε βίντεο καλύτερο. Ένα: βάλε το φως μπροστά σου. Δύο: κοίτα τον φακό, όχι τον εαυτό σου. Τρία: πες το με δικά σου λόγια. Ξεκινάμε."
  },
  "hr": {
   "captions": [
@@ -372,7 +396,8 @@
    "Dobro došli na moj kanal",
    "Predstavljanje proizvoda",
    "Tečaj, lekcija 1"
-  ]
+  ],
+  "film": "Dobro nam stigli na moj kanal! Danas pokazujem tri male stvari zbog kojih je svaki video bolji. Prvo: stavi svjetlo ispred sebe. Drugo: gledaj u objektiv, ne u sebe. Treće: reci to svojim riječima. Krenimo."
  },
  "vi": {
   "captions": [
@@ -387,7 +412,8 @@
    "Chào mừng đến với kênh",
    "Ra mắt sản phẩm",
    "Khóa học, bài 1"
-  ]
+  ],
+  "film": "Chào mừng bạn đến với kênh của tôi! Hôm nay tôi chia sẻ ba điều nhỏ giúp mọi video hay hơn. Một: đặt đèn ở phía trước bạn. Hai: nhìn vào ống kính, đừng nhìn mình. Ba: nói bằng lời của chính bạn. Bắt đầu nhé."
  },
  "in": {
   "captions": [
@@ -402,7 +428,8 @@
    "Selamat datang di kanalku",
    "Peluncuran produk",
    "Kursus, pelajaran 1"
-  ]
+  ],
+  "film": "Selamat datang di kanalku! Hari ini aku tunjukkan tiga hal kecil yang membuat setiap video lebih bagus. Satu: taruh lampu di depanmu. Dua: lihat ke lensa, bukan ke dirimu sendiri. Tiga: sampaikan dengan kata-katamu sendiri. Ayo mulai."
  },
  "th": {
   "captions": [
@@ -417,7 +444,8 @@
    "ยินดีต้อนรับสู่ช่อง",
    "เปิดตัวสินค้า",
    "คอร์สเรียน บทที่ 1"
-  ]
+  ],
+  "film": "ยินดีต้อนรับสู่ช่องของฉัน วันนี้มีสามเรื่องเล็ก ๆ ที่ทำให้ทุกวิดีโอดีขึ้น หนึ่ง วางไฟไว้ด้านหน้าคุณ สอง มองที่เลนส์ อย่ามองตัวเอง สาม พูดด้วยคำของคุณเอง พร้อมแล้วเริ่มกันเลย"
  },
  "ar": {
   "captions": [
@@ -432,7 +460,8 @@
    "مرحبًا بكم في قناتي",
    "إطلاق المنتج",
    "الدورة، الدرس 1"
-  ]
+  ],
+  "film": "أهلًا بكم في قناتي! أعرض لكم اليوم ثلاثة أشياء صغيرة تجعل كل فيديو أفضل. أولًا: ضع الضوء أمامك. ثانيًا: انظر إلى العدسة لا إلى نفسك. ثالثًا: قلها بكلماتك أنت. هل أنتم مستعدون؟ لنبدأ."
  },
  "iw": {
   "captions": [
@@ -447,6 +476,7 @@
    "ברוכים הבאים לערוץ",
    "השקת המוצר",
    "קורס, שיעור 1"
-  ]
+  ],
+  "film": "ברוכים הבאים לערוץ שלי! היום אראה לכם שלושה דברים קטנים שמשפרים כל סרטון. אחד: שימו את האור מולכם. שניים: הסתכלו לעדשה, לא על עצמכם. שלושה: אמרו את זה במילים שלכם. מוכנים? מתחילים."
  }
 }
