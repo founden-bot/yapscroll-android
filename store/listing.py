@@ -13,7 +13,7 @@ Your voice is recognized on the phone itself. No sound and no words are sent any
 It follows you in English, Spanish, Portuguese, French, German, Italian, Dutch, Swedish, Turkish, Russian, Arabic, Hebrew, Japanese, Korean, Chinese, Thai, Vietnamese and Indonesian. In any other language the text moves at your speed while you speak and waits when you pause.
 
 RECORD WHILE YOU READ
-Film with the front or the back camera. The text is never in the video, and there is no watermark. Every take is saved on your phone.
+Film with the front or the back camera. The text is never in the video, and there is no watermark. Every take is saved on your phone. Film upright or sideways: the text always stays next to the lens.
 
 BRING YOUR SCRIPT
 Write it, paste it, or open a Word, PowerPoint, OpenDocument, RTF or text file. PowerPoint files bring their speaker notes. You can also share a text to YapScroll from another app.
@@ -35,7 +35,7 @@ Deine Stimme wird auf dem Handy selbst erkannt. Kein Ton und kein Wort werden ve
 Es folgt dir auf Deutsch, Englisch, Spanisch, Portugiesisch, Französisch, Italienisch, Niederländisch, Schwedisch, Türkisch, Russisch, Arabisch, Hebräisch, Japanisch, Koreanisch, Chinesisch, Thailändisch, Vietnamesisch und Indonesisch. In jeder anderen Sprache läuft der Text in deinem Tempo, während du sprichst, und wartet, wenn du pausierst.
 
 FILMEN, WÄHREND DU LIEST
-Mit der Front- oder der Rückkamera. Der Text ist nie im Video, und es gibt kein Wasserzeichen. Jede Aufnahme wird auf deinem Handy gespeichert.
+Mit der Front- oder der Rückkamera. Der Text ist nie im Video, und es gibt kein Wasserzeichen. Jede Aufnahme wird auf deinem Handy gespeichert. Im Hoch- oder Querformat: Der Text steht immer direkt neben der Linse.
 
 BRING DEIN SKRIPT MIT
 Schreiben, einfügen oder eine Word-, PowerPoint-, OpenDocument-, RTF- oder Textdatei öffnen. PowerPoint bringt die Notizen mit. Du kannst auch Text aus einer anderen App an YapScroll teilen.
@@ -57,7 +57,7 @@ Votre voix est reconnue sur le téléphone lui-même. Aucun son et aucun mot ne 
 Il vous suit en français, anglais, espagnol, portugais, allemand, italien, néerlandais, suédois, turc, russe, arabe, hébreu, japonais, coréen, chinois, thaï, vietnamien et indonésien. Dans toute autre langue, le texte avance à votre rythme quand vous parlez et attend quand vous vous taisez.
 
 FILMEZ EN LISANT
-Avec la caméra avant ou arrière. Le texte n’est jamais dans la vidéo, et il n’y a pas de filigrane. Chaque prise est enregistrée sur votre téléphone.
+Avec la caméra avant ou arrière. Le texte n’est jamais dans la vidéo, et il n’y a pas de filigrane. Chaque prise est enregistrée sur votre téléphone. À la verticale ou à l’horizontale, le texte reste toujours près de l’objectif.
 
 APPORTEZ VOTRE TEXTE
 Écrivez, collez, ou ouvrez un fichier Word, PowerPoint, OpenDocument, RTF ou texte. PowerPoint apporte ses commentaires. Vous pouvez aussi partager un texte vers YapScroll depuis une autre app.
@@ -79,7 +79,7 @@ Tu voz se reconoce en el propio teléfono. No se envía ningún sonido ni ningun
 Te sigue en español, inglés, portugués, francés, alemán, italiano, neerlandés, sueco, turco, ruso, árabe, hebreo, japonés, coreano, chino, tailandés, vietnamita e indonesio. En cualquier otro idioma el texto avanza a tu ritmo mientras hablas y espera cuando callas.
 
 GRABA MIENTRAS LEES
-Con la cámara frontal o la trasera. El texto nunca sale en el vídeo y no hay marca de agua. Cada toma se guarda en tu teléfono.
+Con la cámara frontal o la trasera. El texto nunca sale en el vídeo y no hay marca de agua. Cada toma se guarda en tu teléfono. En vertical o en horizontal, el texto siempre queda junto al objetivo.
 
 TRAE TU GUION
 Escríbelo, pégalo o abre un archivo de Word, PowerPoint, OpenDocument, RTF o texto. PowerPoint trae sus notas. También puedes compartir un texto con YapScroll desde otra aplicación.
@@ -101,7 +101,7 @@ La tua voce viene riconosciuta sul telefono stesso. Nessun suono e nessuna parol
 Ti segue in italiano, inglese, spagnolo, portoghese, francese, tedesco, olandese, svedese, turco, russo, arabo, ebraico, giapponese, coreano, cinese, thailandese, vietnamita e indonesiano. In ogni altra lingua il testo avanza al tuo ritmo mentre parli e aspetta quando fai una pausa.
 
 REGISTRA MENTRE LEGGI
-Con la fotocamera anteriore o posteriore. Il testo non compare mai nel video e non c’è nessuna filigrana. Ogni ripresa è salvata sul tuo telefono.
+Con la fotocamera anteriore o posteriore. Il testo non compare mai nel video e non c’è nessuna filigrana. Ogni ripresa è salvata sul tuo telefono. In verticale o in orizzontale, il testo resta sempre vicino all’obiettivo.
 
 PORTA IL TUO TESTO
 Scrivilo, incollalo o apri un file Word, PowerPoint, OpenDocument, RTF o di testo. PowerPoint porta con sé le note. Puoi anche condividere un testo con YapScroll da un’altra app.
@@ -123,7 +123,7 @@ A sua voz é reconhecida no próprio celular. Nenhum som e nenhuma palavra são 
 Acompanha você em português, inglês, espanhol, francês, alemão, italiano, holandês, sueco, turco, russo, árabe, hebraico, japonês, coreano, chinês, tailandês, vietnamita e indonésio. Em qualquer outro idioma, o texto anda no seu ritmo enquanto você fala e espera quando você para.
 
 GRAVE ENQUANTO LÊ
-Com a câmera frontal ou a traseira. O texto nunca aparece no vídeo e não há marca-d’água. Cada gravação fica salva no seu celular.
+Com a câmera frontal ou a traseira. O texto nunca aparece no vídeo e não há marca-d’água. Cada gravação fica salva no seu celular. Na vertical ou na horizontal, o texto fica sempre perto da lente.
 
 TRAGA O SEU ROTEIRO
 Escreva, cole ou abra um arquivo do Word, PowerPoint, OpenDocument, RTF ou de texto. O PowerPoint traz as anotações. Você também pode compartilhar um texto com o YapScroll a partir de outro app.
@@ -145,7 +145,7 @@ Je stem wordt op de telefoon zelf herkend. Er wordt geen geluid en geen woord ve
 Hij volgt je in het Nederlands, Engels, Duits, Frans, Spaans, Portugees, Italiaans, Zweeds, Turks, Russisch, Arabisch, Hebreeuws, Japans, Koreaans, Chinees, Thais, Vietnamees en Indonesisch. In elke andere taal loopt de tekst op jouw snelheid terwijl je praat en wacht hij als je stil bent.
 
 FILM TERWIJL JE LEEST
-Met de camera aan de voor- of achterkant. De tekst staat nooit in de video en er is geen watermerk. Elke opname wordt op je telefoon bewaard.
+Met de camera aan de voor- of achterkant. De tekst staat nooit in de video en er is geen watermerk. Elke opname wordt op je telefoon bewaard. Rechtop of liggend: de tekst staat altijd vlak bij de lens.
 
 NEEM JE TEKST MEE
 Schrijf, plak of open een Word-, PowerPoint-, OpenDocument-, RTF- of tekstbestand. PowerPoint neemt de notities mee. Je kunt ook tekst uit een andere app met YapScroll delen.
@@ -167,7 +167,7 @@ Din röst känns igen i själva telefonen. Inget ljud och inga ord skickas någo
 Den följer dig på svenska, engelska, tyska, franska, spanska, portugisiska, italienska, nederländska, turkiska, ryska, arabiska, hebreiska, japanska, koreanska, kinesiska, thailändska, vietnamesiska och indonesiska. På alla andra språk går texten i din takt medan du talar och väntar när du är tyst.
 
 FILMA MEDAN DU LÄSER
-Med främre eller bakre kameran. Texten syns aldrig i videon och det finns ingen vattenstämpel. Varje tagning sparas i telefonen.
+Med främre eller bakre kameran. Texten syns aldrig i videon och det finns ingen vattenstämpel. Varje tagning sparas i telefonen. Stående eller liggande: texten är alltid nära linsen.
 
 TA MED DITT MANUS
 Skriv, klistra in eller öppna en Word-, PowerPoint-, OpenDocument-, RTF- eller textfil. PowerPoint tar med sina anteckningar. Du kan också dela text till YapScroll från en annan app.
@@ -188,7 +188,7 @@ PÅ DIN TELEFON, IKKE I EN SKY
 Din stemme genkendes på selve telefonen. Ingen lyd og ingen ord sendes nogen steder hen. På dansk går teksten i dit tempo, mens du taler, og venter, når du er stille. På 18 sprog, blandt dem engelsk, tysk, svensk, fransk og spansk, følger den hvert ord og finder dig igen, når du springer en linje over. Sprogfilerne hentes én gang.
 
 FILM, MENS DU LÆSER
-Med kameraet foran eller bagpå. Teksten er aldrig med i videoen, og der er intet vandmærke. Hver optagelse gemmes på din telefon.
+Med kameraet foran eller bagpå. Teksten er aldrig med i videoen, og der er intet vandmærke. Hver optagelse gemmes på din telefon. Lodret eller vandret: teksten er altid tæt på linsen.
 
 TAG DIT MANUSKRIPT MED
 Skriv, indsæt eller åbn en Word-, PowerPoint-, OpenDocument-, RTF- eller tekstfil. PowerPoint tager sine noter med. Du kan også dele tekst til YapScroll fra en anden app.
@@ -209,7 +209,7 @@ PÅ TELEFONEN, IKKE I EN SKY
 Stemmen din gjenkjennes på selve telefonen. Ingen lyd og ingen ord sendes noe sted. På norsk går teksten i ditt tempo mens du snakker, og venter når du er stille. På 18 språk, blant dem engelsk, tysk, svensk, fransk og spansk, følger den hvert ord og finner deg igjen når du hopper over en linje. Språkfilene hentes én gang.
 
 FILM MENS DU LESER
-Med kameraet foran eller bak. Teksten er aldri med i videoen, og det er ikke noe vannmerke. Hvert opptak lagres på telefonen.
+Med kameraet foran eller bak. Teksten er aldri med i videoen, og det er ikke noe vannmerke. Hvert opptak lagres på telefonen. Stående eller liggende: teksten er alltid nær linsen.
 
 TA MED MANUSET
 Skriv, lim inn eller åpne en Word-, PowerPoint-, OpenDocument-, RTF- eller tekstfil. PowerPoint tar med notatene. Du kan også dele tekst til YapScroll fra en annen app.
@@ -230,7 +230,7 @@ W TWOIM TELEFONIE, NIE W CHMURZE
 Głos jest rozpoznawany w samym telefonie. Żaden dźwięk i żadne słowo nie są nigdzie wysyłane. Po polsku tekst przesuwa się w twoim tempie, gdy mówisz, i czeka, gdy milczysz. W 18 językach, między innymi angielskim, niemieckim, hiszpańskim, francuskim i rosyjskim, śledzi każde słowo i odnajduje cię, gdy pominiesz linijkę. Pliki językowe pobierają się raz.
 
 NAGRYWAJ, CZYTAJĄC
-Przednią lub tylną kamerą. Tekstu nigdy nie ma w filmie i nie ma znaku wodnego. Każde ujęcie zapisuje się w telefonie.
+Przednią lub tylną kamerą. Tekstu nigdy nie ma w filmie i nie ma znaku wodnego. Każde ujęcie zapisuje się w telefonie. W pionie i w poziomie tekst jest zawsze tuż przy obiektywie.
 
 WEŹ SWÓJ TEKST
 Napisz, wklej albo otwórz plik Word, PowerPoint, OpenDocument, RTF lub tekstowy. PowerPoint przenosi notatki prelegenta. Możesz też udostępnić tekst do YapScroll z innej aplikacji.
@@ -252,7 +252,7 @@ Sesin telefonun kendisinde tanınır. Hiçbir ses ve hiçbir kelime bir yere gö
 Seni Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, İtalyanca, Felemenkçe, İsveççe, Rusça, Arapça, İbranice, Japonca, Korece, Çince, Tayca, Vietnamca ve Endonezce takip eder. Diğer dillerde metin sen konuşurken senin hızında ilerler, sustuğunda bekler.
 
 OKURKEN ÇEK
-Ön ya da arka kamerayla. Metin videoda hiç görünmez ve filigran yoktur. Her çekim telefonuna kaydedilir.
+Ön ya da arka kamerayla. Metin videoda hiç görünmez ve filigran yoktur. Her çekim telefonuna kaydedilir. Dikey ya da yatay: metin hep merceğin yanında durur.
 
 METNİNİ GETİR
 Yaz, yapıştır ya da Word, PowerPoint, OpenDocument, RTF veya metin dosyası aç. PowerPoint konuşmacı notlarını getirir. Başka bir uygulamadan YapScroll'a metin de paylaşabilirsin.
@@ -274,7 +274,7 @@ Hesap yok, reklam yok."""),
 日本語、英語、中国語、韓国語、スペイン語、ポルトガル語、フランス語、ドイツ語、イタリア語、オランダ語、スウェーデン語、トルコ語、ロシア語、アラビア語、ヘブライ語、タイ語、ベトナム語、インドネシア語に対応。その他の言語では、話している間あなたの速さで進み、止まると待ちます。
 
 読みながら撮影
-前面カメラでも背面カメラでも。台本は動画に映らず、透かしも入りません。撮影した動画はスマホに保存されます。
+前面カメラでも背面カメラでも。台本は動画に映らず、透かしも入りません。撮影した動画はスマホに保存されます。縦向きでも横向きでも、台本はいつもレンズのすぐそばに表示されます。
 
 台本を持ち込む
 書く、貼り付ける、またはWord、PowerPoint、OpenDocument、RTF、テキストのファイルを開くだけ。PowerPointは発表者ノートも読み込みます。ほかのアプリからテキストを共有することもできます。
@@ -296,7 +296,7 @@ Hesap yok, reklam yok."""),
 한국어, 영어, 일본어, 중국어, 스페인어, 포르투갈어, 프랑스어, 독일어, 이탈리아어, 네덜란드어, 스웨덴어, 튀르키예어, 러시아어, 아랍어, 히브리어, 태국어, 베트남어, 인도네시아어를 따라갑니다. 다른 언어에서는 말하는 동안 내 속도로 움직이고, 멈추면 기다립니다.
 
 읽으면서 촬영
-전면 카메라로도 후면 카메라로도 됩니다. 대본은 영상에 나오지 않고 워터마크도 없습니다. 촬영한 영상은 휴대폰에 저장됩니다.
+전면 카메라로도 후면 카메라로도 됩니다. 대본은 영상에 나오지 않고 워터마크도 없습니다. 촬영한 영상은 휴대폰에 저장됩니다. 세로로 찍든 가로로 찍든 대본은 항상 렌즈 가까이에 있습니다.
 
 대본 가져오기
 직접 쓰거나 붙여넣거나 Word, PowerPoint, OpenDocument, RTF, 텍스트 파일을 여세요. PowerPoint는 발표자 노트까지 가져옵니다. 다른 앱에서 YapScroll로 텍스트를 공유할 수도 있습니다.
@@ -318,7 +318,7 @@ Hesap yok, reklam yok."""),
 支持中文、英语、日语、韩语、西班牙语、葡萄牙语、法语、德语、意大利语、荷兰语、瑞典语、土耳其语、俄语、阿拉伯语、希伯来语、泰语、越南语和印度尼西亚语。其他语言则在你说话时按你的速度移动，停下时等待。
 
 边读边录
-前后摄像头都可以。台词不会出现在视频里，也没有水印。每段视频都保存在手机上。
+前后摄像头都可以。台词不会出现在视频里，也没有水印。每段视频都保存在手机上。竖拍横拍都行，台词始终紧挨着镜头。
 
 带上你的稿子
 直接写、粘贴，或打开 Word、PowerPoint、OpenDocument、RTF 或文本文件。PowerPoint 会带上演讲者备注。也可以从其他应用把文字分享到 YapScroll。
@@ -340,7 +340,7 @@ Hesap yok, reklam yok."""),
 支援中文、英文、日文、韓文、西班牙文、葡萄牙文、法文、德文、義大利文、荷蘭文、瑞典文、土耳其文、俄文、阿拉伯文、希伯來文、泰文、越南文和印尼文。其他語言則在你說話時依你的速度移動，停下時等待。
 
 邊唸邊錄
-前後鏡頭都可以。講稿不會出現在影片裡，也沒有浮水印。每段影片都存在手機上。
+前後鏡頭都可以。講稿不會出現在影片裡，也沒有浮水印。每段影片都存在手機上。直拍橫拍都行，講稿始終緊靠鏡頭。
 
 帶上你的講稿
 直接寫、貼上，或開啟 Word、PowerPoint、OpenDocument、RTF 或文字檔。PowerPoint 會帶上演講者備忘稿。也可以從其他 App 把文字分享到 YapScroll。
@@ -361,7 +361,7 @@ Hesap yok, reklam yok."""),
 Голос розпізнається в самому телефоні. Жоден звук і жодне слово нікуди не надсилаються. Українською текст рухається у вашому темпі, поки ви говорите, і чекає, коли ви мовчите. 18 мовами, зокрема англійською, німецькою, іспанською та французькою, він стежить за кожним словом і знаходить вас, якщо ви пропустите рядок. Мовні файли завантажуються один раз.
 
 ЗНІМАЙТЕ, ЧИТАЮЧИ
-Передньою чи задньою камерою. Тексту ніколи немає у відео, водяного знака теж. Кожен дубль зберігається в телефоні.
+Передньою чи задньою камерою. Тексту ніколи немає у відео, водяного знака теж. Кожен дубль зберігається в телефоні. Вертикально чи горизонтально: текст завжди біля об’єктива.
 
 ВІЗЬМІТЬ СВІЙ ТЕКСТ
 Напишіть, вставте або відкрийте файл Word, PowerPoint, OpenDocument, RTF чи текстовий. PowerPoint приносить нотатки доповідача. Можна також поділитися текстом із YapScroll з іншого застосунку.
@@ -383,7 +383,7 @@ Hesap yok, reklam yok."""),
 Приложение следит за речью на русском, английском, испанском, португальском, французском, немецком, итальянском, нидерландском, шведском, турецком, арабском, иврите, японском, корейском, китайском, тайском, вьетнамском и индонезийском. На любом другом языке текст движется в вашем темпе, пока вы говорите, и ждёт, когда вы молчите.
 
 СНИМАЙТЕ, ЧИТАЯ
-Передней или задней камерой. Текста никогда нет в видео, водяного знака тоже. Каждый дубль сохраняется в телефоне.
+Передней или задней камерой. Текста никогда нет в видео, водяного знака тоже. Каждый дубль сохраняется в телефоне. Вертикально или горизонтально: текст всегда рядом с объективом.
 
 ВОЗЬМИТЕ СВОЙ ТЕКСТ
 Напишите, вставьте или откройте файл Word, PowerPoint, OpenDocument, RTF или текстовый. PowerPoint приносит заметки докладчика. Можно и поделиться текстом с YapScroll из другого приложения.
@@ -404,7 +404,7 @@ VE VAŠEM TELEFONU, NE V CLOUDU
 Hlas se rozpoznává přímo v telefonu. Žádný zvuk ani slovo se nikam neposílá. V češtině se text posouvá vaším tempem, když mluvíte, a čeká, když mlčíte. V 18 jazycích, například v angličtině, němčině, španělštině a francouzštině, sleduje každé slovo a najde vás, i když přeskočíte řádek. Jazykové soubory se stáhnou jednou.
 
 NATÁČEJTE PŘI ČTENÍ
-Přední i zadní kamerou. Text ve videu nikdy není a vodoznak také ne. Každý záběr se uloží do telefonu.
+Přední i zadní kamerou. Text ve videu nikdy není a vodoznak také ne. Každý záběr se uloží do telefonu. Na výšku i na šířku je text vždy hned u objektivu.
 
 VEZMĚTE SI SVŮJ TEXT
 Napište, vložte nebo otevřete soubor Word, PowerPoint, OpenDocument, RTF nebo textový soubor. PowerPoint přinese poznámky řečníka. Text můžete do YapScrollu sdílet i z jiné aplikace.
@@ -425,7 +425,7 @@ VO VAŠOM TELEFÓNE, NIE V CLOUDE
 Hlas sa rozpoznáva priamo v telefóne. Žiadny zvuk ani slovo sa nikam neposiela. V slovenčine sa text posúva vaším tempom, keď hovoríte, a čaká, keď mlčíte. V 18 jazykoch, napríklad v angličtine, nemčine, španielčine a francúzštine, sleduje každé slovo a nájde vás, aj keď preskočíte riadok. Jazykové súbory sa stiahnu raz.
 
 NAKRÚCAJTE PRI ČÍTANÍ
-Prednou aj zadnou kamerou. Text vo videu nikdy nie je a vodoznak tiež nie. Každý záber sa uloží do telefónu.
+Prednou aj zadnou kamerou. Text vo videu nikdy nie je a vodoznak tiež nie. Každý záber sa uloží do telefónu. Na výšku aj na šírku je text vždy hneď pri objektíve.
 
 VEZMITE SI SVOJ TEXT
 Napíšte, vložte alebo otvorte súbor Word, PowerPoint, OpenDocument, RTF alebo textový súbor. PowerPoint prinesie poznámky rečníka. Text môžete do YapScrollu zdieľať aj z inej aplikácie.
@@ -446,7 +446,7 @@ PUHELIMESSASI, EI PILVESSÄ
 Äänesi tunnistetaan puhelimessa itsessään. Ääntä tai sanoja ei lähetetä minnekään. Suomeksi teksti liikkuu omaa tahtiasi, kun puhut, ja odottaa, kun olet hiljaa. 18 kielellä, muun muassa englanniksi, ruotsiksi, saksaksi ja espanjaksi, se seuraa jokaista sanaa ja löytää sinut, vaikka hyppäät rivin yli. Kielitiedostot haetaan kerran.
 
 KUVAA LUKIESSASI
-Etu- tai takakameralla. Teksti ei koskaan näy videossa, eikä vesileimaa ole. Jokainen otos tallentuu puhelimeen.
+Etu- tai takakameralla. Teksti ei koskaan näy videossa, eikä vesileimaa ole. Jokainen otos tallentuu puhelimeen. Pysty- ja vaakakuvassa teksti on aina linssin vieressä.
 
 TUO TEKSTISI
 Kirjoita, liitä tai avaa Word-, PowerPoint-, OpenDocument-, RTF- tai tekstitiedosto. PowerPoint tuo puhujan muistiinpanot. Voit myös jakaa tekstin YapScrolliin toisesta sovelluksesta.
@@ -467,7 +467,7 @@ A TELEFONODON, NEM A FELHŐBEN
 A hangodat maga a telefon ismeri fel. Se hang, se szó nem megy el sehová. Magyarul a szöveg a te tempódban halad, amíg beszélsz, és vár, amikor elhallgatsz. 18 nyelven, köztük angolul, németül, spanyolul és franciául, minden szót követ, és akkor is megtalál, ha kihagysz egy sort. A nyelvi fájlokat csak egyszer kell letölteni.
 
 VEDD FEL OLVASÁS KÖZBEN
-Az elülső vagy a hátsó kamerával. A szöveg soha nem látszik a videón, és vízjel sincs. Minden felvétel a telefonodra kerül.
+Az elülső vagy a hátsó kamerával. A szöveg soha nem látszik a videón, és vízjel sincs. Minden felvétel a telefonodra kerül. Állítva vagy fektetve a szöveg mindig az objektív mellett van.
 
 HOZD A SZÖVEGEDET
 Írd meg, illeszd be, vagy nyiss meg egy Word-, PowerPoint-, OpenDocument-, RTF- vagy szövegfájlt. A PowerPoint az előadói jegyzeteket is hozza. Más alkalmazásból is megoszthatsz szöveget a YapScroll-lal.
@@ -488,7 +488,7 @@ PE TELEFONUL TĂU, NU ÎN CLOUD
 Vocea ta este recunoscută chiar pe telefon. Niciun sunet și niciun cuvânt nu sunt trimise nicăieri. În română, textul merge în ritmul tău cât vorbești și așteaptă când taci. În 18 limbi, printre care engleza, germana, spaniola, franceza și italiana, urmărește fiecare cuvânt și te regăsește când sari un rând. Fișierele de limbă se descarcă o singură dată.
 
 FILMEAZĂ ÎN TIMP CE CITEȘTI
-Cu camera din față sau din spate. Textul nu apare niciodată în video și nu există filigran. Fiecare filmare se salvează pe telefon.
+Cu camera din față sau din spate. Textul nu apare niciodată în video și nu există filigran. Fiecare filmare se salvează pe telefon. Pe verticală sau pe orizontală, textul stă mereu lângă obiectiv.
 
 ADU-ȚI TEXTUL
 Scrie-l, lipește-l sau deschide un fișier Word, PowerPoint, OpenDocument, RTF sau text. PowerPoint aduce și notele vorbitorului. Poți trimite text către YapScroll și din altă aplicație.
@@ -509,7 +509,7 @@ Fără cont și fără reclame."""),
 Η φωνή σου αναγνωρίζεται στο ίδιο το κινητό. Κανένας ήχος και καμία λέξη δεν στέλνονται πουθενά. Στα ελληνικά το κείμενο κινείται στον ρυθμό σου όσο μιλάς και περιμένει όταν σωπαίνεις. Σε 18 γλώσσες, ανάμεσά τους αγγλικά, γερμανικά, ισπανικά, γαλλικά και ιταλικά, ακολουθεί κάθε λέξη και σε ξαναβρίσκει αν πηδήξεις μια γραμμή. Τα αρχεία γλώσσας κατεβαίνουν μία φορά.
 
 ΤΡΑΒΑ ΒΙΝΤΕΟ ΚΑΘΩΣ ΔΙΑΒΑΖΕΙΣ
-Με την μπροστινή ή την πίσω κάμερα. Το κείμενο δεν φαίνεται ποτέ στο βίντεο και δεν υπάρχει υδατογράφημα. Κάθε λήψη αποθηκεύεται στο κινητό σου.
+Με την μπροστινή ή την πίσω κάμερα. Το κείμενο δεν φαίνεται ποτέ στο βίντεο και δεν υπάρχει υδατογράφημα. Κάθε λήψη αποθηκεύεται στο κινητό σου. Όρθια ή πλάγια, το κείμενο είναι πάντα δίπλα στον φακό.
 
 ΦΕΡΕ ΤΟ ΚΕΙΜΕΝΟ ΣΟΥ
 Γράψε, επικόλλησε ή άνοιξε αρχείο Word, PowerPoint, OpenDocument, RTF ή κειμένου. Το PowerPoint φέρνει τις σημειώσεις ομιλητή. Μπορείς επίσης να στείλεις κείμενο στο YapScroll από άλλη εφαρμογή.
@@ -530,7 +530,7 @@ NA TVOM MOBITELU, NE U OBLAKU
 Glas se prepoznaje na samom mobitelu. Nijedan zvuk i nijedna riječ ne šalju se nikamo. Na hrvatskom se tekst pomiče tvojim tempom dok govoriš i čeka kad šutiš. Na 18 jezika, među njima engleskom, njemačkom, španjolskom, francuskom i talijanskom, prati svaku riječ i pronađe te kad preskočiš redak. Jezične datoteke preuzimaju se jednom.
 
 SNIMAJ DOK ČITAŠ
-Prednjom ili stražnjom kamerom. Teksta nikad nema u videu, a nema ni vodenog žiga. Svaka snimka sprema se na mobitel.
+Prednjom ili stražnjom kamerom. Teksta nikad nema u videu, a nema ni vodenog žiga. Svaka snimka sprema se na mobitel. Uspravno ili vodoravno, tekst je uvijek uz objektiv.
 
 DONESI SVOJ TEKST
 Napiši ga, zalijepi ili otvori datoteku Word, PowerPoint, OpenDocument, RTF ili tekstualnu datoteku. PowerPoint donosi bilješke govornika. Tekst možeš podijeliti u YapScroll i iz druge aplikacije.
@@ -552,7 +552,7 @@ Giọng nói được nhận dạng ngay trên điện thoại. Không âm thanh
 Hỗ trợ tiếng Việt, Anh, Trung, Nhật, Hàn, Thái, Indonesia, Tây Ban Nha, Bồ Đào Nha, Pháp, Đức, Ý, Hà Lan, Thụy Điển, Thổ Nhĩ Kỳ, Nga, Ả Rập và Do Thái. Với ngôn ngữ khác, chữ chạy theo tốc độ của bạn khi bạn nói và đợi khi bạn ngừng.
 
 VỪA ĐỌC VỪA QUAY
-Bằng camera trước hoặc sau. Chữ không bao giờ có trong video và không có hình mờ. Mỗi lần quay đều được lưu trên điện thoại.
+Bằng camera trước hoặc sau. Chữ không bao giờ có trong video và không có hình mờ. Mỗi lần quay đều được lưu trên điện thoại. Quay dọc hay quay ngang, chữ luôn nằm sát ống kính.
 
 MANG THEO KỊCH BẢN
 Viết, dán hoặc mở tệp Word, PowerPoint, OpenDocument, RTF hay văn bản. PowerPoint mang theo ghi chú của người nói. Bạn cũng có thể chia sẻ văn bản từ ứng dụng khác sang YapScroll.
@@ -574,7 +574,7 @@ Suaramu dikenali di ponsel itu sendiri. Tidak ada suara atau kata yang dikirim k
 Mengikuti bahasa Indonesia, Inggris, Arab, Mandarin, Jepang, Korea, Thai, Vietnam, Spanyol, Portugis, Prancis, Jerman, Italia, Belanda, Swedia, Turki, Rusia, dan Ibrani. Dalam bahasa lain, teks bergerak sesuai kecepatanmu saat kamu bicara dan menunggu saat kamu berhenti.
 
 MEREKAM SAMBIL MEMBACA
-Dengan kamera depan atau belakang. Teks tidak pernah muncul di video dan tidak ada watermark. Setiap rekaman disimpan di ponselmu.
+Dengan kamera depan atau belakang. Teks tidak pernah muncul di video dan tidak ada watermark. Setiap rekaman disimpan di ponselmu. Tegak atau mendatar, teks selalu ada di dekat lensa.
 
 BAWA NASKAHMU
 Tulis, tempel, atau buka file Word, PowerPoint, OpenDocument, RTF, atau teks. PowerPoint membawa catatan pembicaranya. Kamu juga bisa membagikan teks ke YapScroll dari aplikasi lain.
@@ -596,7 +596,7 @@ Tanpa akun dan tanpa iklan."""),
 รองรับภาษาไทย อังกฤษ จีน ญี่ปุ่น เกาหลี เวียดนาม อินโดนีเซีย สเปน โปรตุเกส ฝรั่งเศส เยอรมัน อิตาลี ดัตช์ สวีเดน ตุรกี รัสเซีย อาหรับ และฮีบรู ส่วนภาษาอื่น ข้อความจะเลื่อนตามความเร็วของคุณขณะพูด และรอเมื่อคุณหยุด
 
 ถ่ายไปพร้อมอ่าน
-ใช้ได้ทั้งกล้องหน้าและกล้องหลัง ข้อความไม่ปรากฏในวิดีโอ และไม่มีลายน้ำ ทุกเทกบันทึกไว้ในมือถือของคุณ
+ใช้ได้ทั้งกล้องหน้าและกล้องหลัง ข้อความไม่ปรากฏในวิดีโอ และไม่มีลายน้ำ ทุกเทกบันทึกไว้ในมือถือของคุณ ถ่ายแนวตั้งหรือแนวนอน ข้อความก็อยู่ใกล้เลนส์เสมอ
 
 นำสคริปต์ของคุณมา
 เขียน วาง หรือเปิดไฟล์ Word, PowerPoint, OpenDocument, RTF หรือไฟล์ข้อความ PowerPoint นำบันทึกย่อของผู้บรรยายมาด้วย และแชร์ข้อความจากแอปอื่นมาที่ YapScroll ได้
@@ -618,7 +618,7 @@ Tanpa akun dan tanpa iklan."""),
 يتبعك بالعربية والإنجليزية والإسبانية والبرتغالية والفرنسية والألمانية والإيطالية والهولندية والسويدية والتركية والروسية والعبرية واليابانية والكورية والصينية والتايلاندية والفيتنامية والإندونيسية. وفي أي لغة أخرى يتحرك النص بسرعتك وأنت تتحدث وينتظر حين تتوقف.
 
 صوّر وأنت تقرأ
-بالكاميرا الأمامية أو الخلفية. لا يظهر النص في الفيديو أبدًا ولا توجد علامة مائية. تُحفظ كل لقطة على هاتفك.
+بالكاميرا الأمامية أو الخلفية. لا يظهر النص في الفيديو أبدًا ولا توجد علامة مائية. تُحفظ كل لقطة على هاتفك. عموديًا أو أفقيًا، يبقى النص دائمًا بجانب العدسة.
 
 أحضر نصك
 اكتبه أو الصقه أو افتح ملف Word أو PowerPoint أو OpenDocument أو RTF أو ملفًا نصيًا. يجلب PowerPoint ملاحظات المتحدث. ويمكنك أيضًا مشاركة نص مع YapScroll من تطبيق آخر.
@@ -640,7 +640,7 @@ Tanpa akun dan tanpa iklan."""),
 הוא עוקב בעברית, אנגלית, ספרדית, פורטוגזית, צרפתית, גרמנית, איטלקית, הולנדית, שוודית, טורקית, רוסית, ערבית, יפנית, קוריאנית, סינית, תאית, וייטנאמית ואינדונזית. בכל שפה אחרת הטקסט זז בקצב שלך בזמן הדיבור ומחכה כשעוצרים.
 
 מצלמים תוך כדי קריאה
-במצלמה הקדמית או האחורית. הטקסט אף פעם לא מופיע בסרטון ואין סימן מים. כל צילום נשמר בטלפון.
+במצלמה הקדמית או האחורית. הטקסט אף פעם לא מופיע בסרטון ואין סימן מים. כל צילום נשמר בטלפון. לאורך או לרוחב, הטקסט תמיד ליד העדשה.
 
 מביאים את הטקסט
 כותבים, מדביקים או פותחים קובץ Word‏, PowerPoint‏, OpenDocument‏, RTF או טקסט. PowerPoint מביא את הערות הדובר. אפשר גם לשתף טקסט אל YapScroll מאפליקציה אחרת.
