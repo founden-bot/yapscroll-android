@@ -297,7 +297,9 @@ class Walk {
         SystemClock.sleep(4000); shot("float-settings-page")
         assertTrue("it floats without the permission", main { Floating.open } == null)
         shell("appops set $mine SYSTEM_ALERT_WINDOW allow")
-        find("float-play"); shot("float-given")
+        val given = SystemClock.elapsedRealtime()
+        while (main { Floating.open } == null) { assertTrue("it does not float once it may", SystemClock.elapsedRealtime() - given < 8000); SystemClock.sleep(200) }
+        shot("float-given")
         // Whoever steps back from the settings page comes through the app, which leaves the window where it is.
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         SystemClock.sleep(2500)
@@ -315,7 +317,7 @@ class Walk {
         shot("float-runs")
         say("over another app: word ${early.toInt()}, 9 s later ${late.toInt()}")
         assertTrue("from $early to $late in 9 seconds", late - early in 12f..36f)
-        assertTrue("it counts as used", main { float().counted && library.floatsLeft == 2 })
+        assertTrue("it counts as used", float().counted && main { library.floatsLeft } == 2)
         // A tap on the text holds it.
         find("script").click(); SystemClock.sleep(1200)
         assertTrue("a tap does not hold it", !float().reader.running)
@@ -361,7 +363,8 @@ class Walk {
         script("Over the camera", (1..200).joinToString(" ") { "word$it" })
         find("float").click(); find("float-play")
         say(shell("am start -a android.media.action.VIDEO_CAMERA").trim()); SystemClock.sleep(6000); shot("camera-app")
-        repeat(3) { device.findObject(By.res("$camera:id/confirm_button") )?.click(); SystemClock.sleep(500) }
+        // Its welcome page has a button that can lie half under the phone's own bar.
+        repeat(3) { device.findObject(By.res("$camera:id/confirm_button"))?.visibleBounds?.let { device.click(it.centerX(), it.top + 4) }; SystemClock.sleep(700) }
         find("float-play").click(); SystemClock.sleep(4000)
         val shutter = device.findObject(By.res("$camera:id/shutter_button")) ?: run { shot("no-shutter"); error("$camera has no button this test knows") }
         val from = float().reader.place

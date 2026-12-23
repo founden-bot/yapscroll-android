@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
     /** Back in the app, the script is here again and no longer over others. */
     override fun onStart() {
         super.onStart()
+        Floating.returned()
         val floating = Floating.open ?: return
         if (floating.passing) { floating.passed(); window.decorView.post { moveTaskToBack(true) }; return }
         Floating.close()

@@ -107,7 +107,7 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         private set
     /** It opened over the settings page where the permission was given: whoever then steps back through the app is on the way out of it. */
     private var passes = 0L
-    val passing get() = !played && passes > 0 && SystemClock.elapsedRealtime() - passes < 60_000
+    val passing get() = !played && passes > 0 && SystemClock.elapsedRealtime() - passes < 180_000
 
     fun passed() { passes = 0 }
 
@@ -303,17 +303,24 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
 
         fun close(): Floating? { stopWaiting(); val was = open; open = null; was?.shut(); return was }
 
-        private var waiting: (() -> Unit)? = null
-        private fun stopWaiting() { waiting?.invoke(); waiting = null }
+        /** What to do once the permission is given, and how to stop listening for it. */
+        private class Waiting(val go: () -> Unit, val stop: () -> Unit)
+        private var waiting: Waiting? = null
+        private fun stopWaiting() { waiting?.stop?.invoke(); waiting = null }
+
+        /** Back from the settings page: a phone that did not tell of the change is asked. */
+        fun returned() { waiting?.go?.invoke() }
 
         /** Opens the phone's own page for the permission. The script floats the moment it is given there. */
         fun ask(activity: MainActivity, script: Script, from: Int) {
             val app = activity.applicationContext
             stopWaiting()
             val main = Handler(Looper.getMainLooper())
-            val listener = AppOpsManager.OnOpChangedListener { _, _ -> main.post { if (waiting != null && allowed(app)) { stopWaiting(); if (show(app, script, from)) open?.passes = SystemClock.elapsedRealtime() } } }
+            // From Android 12 on the settings page hides such windows while it is open: this one shows as soon as it is left.
+            val go = { if (waiting != null && allowed(app)) { stopWaiting(); if (show(app, script, from)) open?.passes = SystemClock.elapsedRealtime() } }
+            val listener = AppOpsManager.OnOpChangedListener { _, _ -> main.post(go) }
             val permissions = app.getSystemService(AppOpsManager::class.java)
-            waiting = { permissions.stopWatchingMode(listener) }
+            waiting = Waiting(go) { permissions.stopWatchingMode(listener) }
             permissions.startWatchingMode(AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW, app.packageName, listener)
             val page = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", app.packageName, null))
             runCatching { activity.startActivity(page) }.onFailure { runCatching { activity.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", app.packageName, null))) } }
