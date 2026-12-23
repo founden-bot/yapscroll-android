@@ -15,6 +15,10 @@ jobs:
       matrix:
         android: [ '15.0.0_64only', '13.0.0_64only', '11.0.0' ]
         what: [ reading, release ]
+        abi: [ arm64-v8a ]
+        include:
+          - { android: '11.0.0', what: reading, abi: armeabi-v7a }
+          - { android: '11.0.0', what: release, abi: armeabi-v7a }
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -30,20 +34,21 @@ jobs:
             androidboot.redroid_width=540 androidboot.redroid_height=1200 androidboot.redroid_dpi=210 androidboot.redroid_gpu_mode=guest \
             androidboot.redroid_net_ndns=2 androidboot.redroid_net_dns1=8.8.8.8 androidboot.redroid_net_dns2=1.1.1.1
           for i in $(seq 60); do adb connect localhost:5555 >/dev/null; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+          docker exec phone sh -c 'grep -m3 -E "CPU part|Features|CPU arch" /proc/cpuinfo; ps -A | grep zygote'
           echo "PHONE $(adb shell getprop ro.build.version.release) $(adb shell getprop ro.product.cpu.abilist) after $((i*2)) s"
           adb shell 'settings put global hide_error_dialogs 1; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; wm dismiss-keyguard'
       - run: |
           adb logcat -G 8M; adb logcat -c
           if [ "${{ matrix.what }}" = release ]; then
-            timeout 300 python3 tools/smoke.py out/r.apk; R=$?
+            timeout 300 python3 tools/smoke.py out/r.apk ${{ matrix.abi }} no-camera; R=$?
           else
-            adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
+            adb install -r --abi ${{ matrix.abi }} out/app-debug.apk; adb install -r --abi ${{ matrix.abi }} out/app-debug-androidTest.apk
             timeout 300 adb shell am instrument -w -e class cc.yapcam.yapscroll.Walk#followsAnEnglishReading cc.yapcam.yapscroll.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt
             grep -q '^OK (' result.txt; R=$?
           fi
           echo "RUNS AS $(adb shell dumpsys package cc.yapcam.yapscroll | grep -m1 primaryCpuAbi)"
           adb logcat -d -s WALK:I YapScroll:V AndroidRuntime:E DEBUG:F libc:F linker:E sherpa-onnx:V | cut -c1-240 | tail -60
-          adb exec-out screencap -p > shot.png; adb pull /sdcard/Download pics >/dev/null 2>&1; N=arm-${{ matrix.android }}-${{ matrix.what }}; tar cf $N.tar shot.png $(ls -d pics 2>/dev/null)
+          adb exec-out screencap -p > shot.png; adb pull /sdcard/Download pics >/dev/null 2>&1; N=${{ matrix.abi }}-${{ matrix.android }}-${{ matrix.what }}; tar cf $N.tar shot.png $(ls -d pics 2>/dev/null)
           gh release upload "build-${{ inputs.build }}" $N.tar --clobber
           exit $R
         shell: bash {0}

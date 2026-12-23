@@ -1,4 +1,4 @@
-"""The release build, as people get it, on a running phone: it opens, fetches its speech files, listens, and saves a video. python3 tools/smoke.py <signed apk> [processor kind]"""
+"""The release build, as people get it, on a running phone: it opens, fetches its speech files, listens, and saves a video. python3 tools/smoke.py <signed apk> [processor kind] [no-camera]"""
 import re, subprocess, sys, time
 A = "cc.yapcam.yapscroll"
 def adb(*a): return subprocess.run(["adb", *a], capture_output=True, text=True).stdout
@@ -27,7 +27,8 @@ while fetching() and time.time() - t < 150: time.sleep(2)
 print("files after", round(time.time() - t), "s"); tap("read"); t = time.time(); s = None
 while time.time() - t < 90 and not (s and "Listening" in s): s = said()
 print("after play:", s, round(time.time() - t), "s"); ok = bool(s and "Listening" in s)
-tap("read"); time.sleep(1); tap("record"); time.sleep(14); tap("record"); time.sleep(4)
-files = sh("ls -l /sdcard/Movies/YapScroll"); print(files); ok &= ".mp4" in files
+if "no-camera" not in sys.argv:
+    tap("read"); time.sleep(1); tap("record"); time.sleep(14); tap("record"); time.sleep(4)
+    files = sh("ls -l /sdcard/Movies/YapScroll"); print(files); ok &= ".mp4" in files
 crash = adb("logcat", "-d", "-s", "AndroidRuntime:E", "YapScroll:E"); print(crash[-1500:]); ok &= "FATAL" not in crash
 print("RELEASE BUILD WORKS" if ok else "RELEASE BUILD FAILS"); sys.exit(0 if ok else 1)
