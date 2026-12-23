@@ -1,0 +1,20 @@
+name: models
+on:
+  workflow_dispatch:
+    inputs:
+      languages: { description: 'Which, as JSON', type: string, default: '["en","de","fr","es","it","nl","pt","sv","tr","iw","ko","zh","ru","asia"]' }
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: { language: '${{ fromJSON(inputs.languages) }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m venv v && v/bin/pip -q install onnx onnxruntime sherpa-onnx numpy
+      - run: v/bin/python tools/models.py ${{ matrix.language }}
+      - run: |
+          gh release view models-1 >/dev/null 2>&1 || gh release create models-1 --prerelease --title "Speech files" --notes "What the app fetches to follow a voice on the phone itself. See NOTICE.md for whose work they are and under which licences." || true
+          gh release upload models-1 out/* --clobber
+        env: { GH_TOKEN: '${{ github.token }}' }
