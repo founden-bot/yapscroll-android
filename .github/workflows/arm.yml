@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq adb apksigner zipalign "linux-modules-extra-$(uname -r)" 2>&1 | tail -3
+          sudo apt-get update -qq; sudo apt-get install -y -qq adb apksigner zipalign 2>&1 | tail -3; which adb zipalign apksigner keytool
           sudo modprobe binder_linux devices=binder,hwbinder,vndbinder; lsmod | grep binder; uname -m
       - run: |
           gh release download "build-${{ inputs.build }}" --dir out --pattern 'app-*.apk'
