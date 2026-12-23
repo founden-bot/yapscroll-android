@@ -124,7 +124,7 @@ class Listener(private val folder: File?, private val events: Events) {
 
         /** One recognizer at a time, kept between two readings so the second one starts at once. */
         private fun ready(dir: File, use: (OnlineRecognizer) -> Unit) = lock.withLock {
-            if (kept?.first != dir) { kept?.second?.release(); kept = null; kept = dir to recognizerFor(dir) }
+            if (kept?.first != dir) { kept?.second?.release(); kept = null; val began = SystemClock.elapsedRealtime(); kept = dir to recognizerFor(dir); android.util.Log.i(TAG, "ready to hear words after ${SystemClock.elapsedRealtime() - began} ms") }
             use(kept!!.second)
         }
 

@@ -43,18 +43,21 @@ class Walk {
     private fun activity(): MainActivity = shown()
     private fun reader(): Reader = activity().reader!!
 
-    /** A recording read out at the speed it was spoken, starting when the app opens its microphone. */
+    /** A recording read out at the speed it was spoken: silence until [go], as a person waits until the app listens. */
     private class Recording(bytes: ByteArray) : Listener.Sound {
         private val from = (0 until bytes.size - 8).first { bytes[it] == 'd'.code.toByte() && bytes[it + 1] == 'a'.code.toByte() && bytes[it + 2] == 't'.code.toByte() && bytes[it + 3] == 'a'.code.toByte() } + 8
         private val samples = ShortArray((bytes.size - from) / 2) { ((bytes[from + 2 * it].toInt() and 255) or (bytes[from + 2 * it + 1].toInt() shl 8)).toShort() }
         private var at = 0
         private var began = 0L
+        private var silent = 0
+        @Volatile var go = false
         val seconds = samples.size / 16000
-        override fun open(): Boolean { at = 0; began = SystemClock.elapsedRealtime(); return true }
+        override fun open(): Boolean { at = 0; silent = 0; began = SystemClock.elapsedRealtime(); return true }
         override fun read(into: ShortArray): Int {
-            val due = began + (at + into.size) / 16L
+            val due = began + (silent + at + into.size) / 16L
             val wait = due - SystemClock.elapsedRealtime()
             if (wait > 0) Thread.sleep(wait)
+            if (!go) { into.fill(0); silent += into.size; return into.size }
             for (i in into.indices) into[i] = if (at + i < samples.size) samples[at + i] else 0
             at += into.size
             return into.size
@@ -91,12 +94,22 @@ class Walk {
         return pack
     }
 
+    /** Until the app says it listens; the test machine reads the speech files far slower than a phone does. */
+    private fun untilItListens(): Reader {
+        val began = SystemClock.elapsedRealtime()
+        while (reader().hearing != Reader.Hearing.WORDS) { assertTrue("it does not listen: ${reader().hearing}", SystemClock.elapsedRealtime() - began < 90_000); SystemClock.sleep(100) }
+        say("listening after ${SystemClock.elapsedRealtime() - began} ms")
+        return reader()
+    }
+
     private fun follows(name: String, body: String, sound: String, language: String) {
         files(language)
         script(name, body, language)
         val recording = Recording(asset(sound))
         Listener.source = { recording }
         find("read").click()
+        untilItListens()
+        recording.go = true
         val began = SystemClock.elapsedRealtime()
         var half = -1f
         var words = 0
@@ -142,7 +155,9 @@ class Walk {
         find("countdown")
         shot("countdown")
         find("timer", 20_000)
-        SystemClock.sleep(9000)
+        untilItListens()
+        recording.go = true
+        SystemClock.sleep(12_000)
         shot("recording")
         val at = reader().place
         find("record").click()
