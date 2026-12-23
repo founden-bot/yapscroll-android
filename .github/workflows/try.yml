@@ -5,11 +5,13 @@ on:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
       only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      screen: { description: 'Screen size and density', type: string, default: '540x1200 210' }
   workflow_call:
     inputs:
       build: { description: 'Number of the build to try', type: string, required: true }
       phones: { description: 'Android versions, as JSON', type: string, default: '["36","33","29"]' }
       only: { description: 'Test class or class#test, empty for all', type: string, default: '' }
+      screen: { description: 'Screen size and density', type: string, default: '540x1200 210' }
 permissions: { contents: write }
 jobs:
   phone:
@@ -30,14 +32,14 @@ jobs:
       - run: |
           adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
           # A screen of a quarter of the pixels: this machine draws them without a graphics card, on the processor the listening needs too.
-          adb shell wm size 540x1200; adb shell wm density 210
+          set -- ${{ inputs.screen }}; adb shell wm size $1; adb shell wm density $2
           adb logcat -G 8M; adb logcat -c
           # "Walk#a,b" is what the runner calls "cc...Walk#a,cc...Walk#b".
           P="${{ matrix.part }}"; K="${P%%#*}"; C="cc.yapcam.yapscroll.$K"; case "$P" in *#*) C=$(echo "${P#*#}" | tr ',' '\n' | sed "s/^/cc.yapcam.yapscroll.$K#/" | paste -sd, -);; esac
           timeout 300 adb shell am instrument -w -e class "$C" cc.yapcam.yapscroll.test/androidx.test.runner.AndroidJUnitRunner | tee result.txt || true
           adb logcat -d -s WALK:I YapScroll:I AndroidRuntime:E Recorder:W AudioSource:V AudioRecord:W AudioStreamImpl:V AudioFlinger:W APM_AudioPolicyManager:W AudioPolicyService:W | cut -c1-260 | tail -70
           grep -vE '^\s+at (org|java|android|kotlin|androidx)' result.txt | cut -c1-300 | tail -60
-          N=shots-${{ matrix.api }}-$(echo "$P" | tr -dc 'A-Za-z' | cut -c1-14); adb pull /sdcard/Download $N; tar cf $N.tar $N
+          N=shots-${{ matrix.api }}-$([ "${{ inputs.screen }}" = '540x1200 210' ] || echo "$1-")$(echo "$P" | tr -dc 'A-Za-z' | cut -c1-14); adb pull /sdcard/Download $N; tar cf $N.tar $N
           grep -q '^OK (' result.txt
       - if: always()
         run: gh release upload "build-${{ inputs.build }}" shots-*.tar --clobber || true
