@@ -238,6 +238,23 @@ class Walk {
         assertEquals("Shared words to read.", main { library.current!!.body })
     }
 
+    /** A phone held sideways has its lens at the short side: the script stands beside it, whichever way the phone is turned. */
+    @Test fun keepsTheTextBesideTheLens() {
+        try {
+            for ((side, turn) in listOf<Pair<String, () -> Unit>>("left" to { device.setOrientationLeft() }, "right" to { device.setOrientationRight() })) {
+                turn(); SystemClock.sleep(2500)
+                val wide = device.displayWidth
+                assertTrue("the phone is on its side", wide > device.displayHeight)
+                val text = find("script").visibleBounds; val button = find("record").visibleBounds
+                shot("side-$side")
+                say("held sideways, lens $side: the text from ${text.left} to ${text.right}, the button at ${button.centerX()} of $wide")
+                if (side == "left") assertTrue("$text of $wide", text.left < wide * 0.15f && text.right < wide * 0.55f && button.left > text.right)
+                else assertTrue("$text of $wide", text.right > wide * 0.85f && text.left > wide * 0.45f && button.right < text.left)
+            }
+            find("settings").click(); find("size"); shot("side-settings"); device.pressBack()
+        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+    }
+
     @Test fun showsThePlansGooglePlayHas() {
         val y = Shop.Plan(Shop.Period.YEAR, "$29.99", 29_990_000, "USD", 7, null, null)
         val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0, null, null)

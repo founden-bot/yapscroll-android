@@ -1,5 +1,12 @@
 package cc.yapcam.yapscroll
 
+import android.hardware.display.DisplayManager
+import android.view.Surface
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.union
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.LayoutDirection
 import android.Manifest
 import android.content.ContentValues
 import android.content.Intent
@@ -272,24 +279,42 @@ fun Prompter(activity: MainActivity) {
             DisposableEffect(Unit) { runCatching { controller.bindToLifecycle(owner) }; onDispose { controller.unbind() } }
             Stage.picture?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         }
-        val panel = if (!showCamera) maxHeight * (if (wide) 0.72f else 0.7f) else maxHeight * (if (wide) 0.52f else 0.42f)
-        Column(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxWidth().height(panel).background(Brush.verticalGradient(0f to Color(0xD9000000), 0.82f to Color(0xA6000000), 1f to Color(if (showCamera) 0x00000000 else 0xA6000000.toInt())))) {
+        val lens = lensSide()
+        /** Held sideways, the lens is at the short side: the script is a column beside it, so the eyes stay on the lens. */
+        val beside = lens != null && wide && maxHeight < 560.dp
+        val words: @Composable (Modifier) -> Unit = { place ->
+            val dark = listOf(Color(0xD9000000), Color(0xA6000000), if (showCamera) Color(0x00000000) else Color(0xA6000000))
+            Box(place.background(when { !beside -> Brush.verticalGradient(0f to dark[0], 0.82f to dark[1], 1f to dark[2]); lens == Lens.LEFT -> Brush.horizontalGradient(0f to dark[0], 0.86f to dark[1], 1f to dark[2]); else -> Brush.horizontalGradient(0f to dark[2], 0.14f to dark[1], 1f to dark[0]) })) {
                 if (script == null || script.body.isBlank()) Empty(activity)
                 else {
-                    PromptText(reader, options, Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 18.dp))
+                    // On a wide screen the lines stay as short as on a phone: long ones make the eyes travel.
+                    val longest = with(LocalDensity.current) { (options.textSize * 24).sp.toDp() }
+                    PromptText(reader, options, Modifier.align(Alignment.TopCenter).widthIn(max = longest).fillMaxSize().windowInsetsPadding(if (beside) WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical).union(WindowInsets.safeDrawing.only(if (lens == Lens.LEFT) WindowInsetsSides.Left else WindowInsetsSides.Right)) else WindowInsets.safeDrawing).padding(horizontal = 18.dp), if (beside) 0.22f else 0f)
                     if (!awake) RoundIcon(R.drawable.ic_edit, stringResource(R.string.edit), Modifier.align(Alignment.BottomEnd).padding(14.dp).testTag("edit"), 44.dp) { activity.page = MainActivity.Page.Edit(script) }
                 }
             }
-            Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Said(reader, options.voice, pack, fetch, language, seconds.takeIf { recording != null })
-                if (!awake) After(activity, library, take, failed, refused && (!camera || !microphone), options.voice) { take = null }
+        }
+        val rest: @Composable (Modifier) -> Unit = { place ->
+            Column(place) {
+                Column(Modifier.weight(1f).fillMaxWidth().then(if (beside) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)) else Modifier).padding(horizontal = 16.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Said(reader, options.voice, pack, fetch, language, seconds.takeIf { recording != null })
+                    if (!awake) After(activity, library, take, failed, refused && (!camera || !microphone), options.voice) { take = null }
+                }
+                val sides = when { !beside -> WindowInsetsSides.Horizontal; lens == Lens.LEFT -> WindowInsetsSides.Right; else -> WindowInsetsSides.Left }
+                Controls(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(sides + WindowInsetsSides.Bottom)).fillMaxWidth(), wide, options.voice, awake = recording != null || counting > 0, reading = reader.running,
+                    empty = script?.body.isNullOrBlank(), front = options.front && showCamera,
+                    onMode = { voice -> if (options.voice != voice) { reader.stop(); library.change { it.copy(voice = voice) } } },
+                    onScripts = { reader.stop(); activity.page = MainActivity.Page.Scripts }, onRead = ::pressRead, onRecord = { if (recording != null || counting > 0) stopRecording() else pressRecord() },
+                    onFlip = { library.change { it.copy(front = !it.front, camera = true) } }, onSettings = { reader.stop(); settings = true })
             }
-            Controls(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)).fillMaxWidth(), wide, options.voice, awake = recording != null || counting > 0, reading = reader.running,
-                empty = script?.body.isNullOrBlank(), front = options.front && showCamera,
-                onMode = { voice -> if (options.voice != voice) { reader.stop(); library.change { it.copy(voice = voice) } } },
-                onScripts = { reader.stop(); activity.page = MainActivity.Page.Scripts }, onRead = ::pressRead, onRecord = { if (recording != null || counting > 0) stopRecording() else pressRecord() },
-                onFlip = { library.change { it.copy(front = !it.front, camera = true) } }, onSettings = { reader.stop(); settings = true })
+        }
+        if (beside) Row(Modifier.fillMaxSize()) {
+            // A row begins at the right in Arabic and Hebrew; the lens does not.
+            if ((lens == Lens.LEFT) == (LocalLayoutDirection.current == LayoutDirection.Ltr)) { words(Modifier.weight(0.48f).fillMaxHeight()); rest(Modifier.weight(0.52f).fillMaxHeight()) }
+            else { rest(Modifier.weight(0.52f).fillMaxHeight()); words(Modifier.weight(0.48f).fillMaxHeight()) }
+        } else Column(Modifier.fillMaxSize()) {
+            words(Modifier.fillMaxWidth().height(if (!showCamera) maxHeight * (if (wide) 0.72f else 0.7f) else maxHeight * (if (wide) 0.52f else 0.42f)))
+            rest(Modifier.weight(1f).fillMaxWidth())
         }
         if (counting > 0) Text("$counting", Modifier.align(Alignment.Center).testTag("countdown"), fontSize = 110.sp, lineHeight = 110.sp, fontWeight = FontWeight.Bold)
     }
@@ -301,8 +326,31 @@ fun Prompter(activity: MainActivity) {
     if (settings) SettingsSheet(activity, script, language) { settings = false }
 }
 
+private enum class Lens { LEFT, RIGHT }
+
+/** Which side of a phone held sideways its lens is on; null when the lens is above the screen, as on an upright phone and most tablets. */
 @Composable
-private fun PromptText(reader: Reader, options: Options, modifier: Modifier) {
+private fun lensSide(): Lens? {
+    val view = LocalView.current
+    val context = LocalContext.current
+    var turn by remember { mutableStateOf(view.display?.rotation ?: Surface.ROTATION_0) }
+    DisposableEffect(view) {
+        val displays = context.getSystemService(DisplayManager::class.java)
+        val listener = object : DisplayManager.DisplayListener {
+            override fun onDisplayAdded(id: Int) = Unit
+            override fun onDisplayRemoved(id: Int) = Unit
+            override fun onDisplayChanged(id: Int) { view.display?.let { if (it.displayId == id) turn = it.rotation } }
+        }
+        displays.registerDisplayListener(listener, null)
+        turn = view.display?.rotation ?: turn
+        onDispose { displays.unregisterDisplayListener(listener) }
+    }
+    return when (turn) { Surface.ROTATION_90 -> Lens.LEFT; Surface.ROTATION_270 -> Lens.RIGHT; else -> null }
+}
+
+/** @param down how far down the panel the line being read stands, as a part of its height. */
+@Composable
+private fun PromptText(reader: Reader, options: Options, modifier: Modifier, down: Float) {
     val density = LocalDensity.current
     BoxWithConstraints(modifier.clipToBounds().testTag("script").graphicsLayer { scaleX = if (options.mirror) -1f else 1f }
         .pointerInput(reader) { detectVerticalDragGestures(onDragEnd = { reader.dropped() }, onDragCancel = { reader.dropped() }) { change, by -> change.consume(); reader.drag(by) } }) {
@@ -310,7 +358,7 @@ private fun PromptText(reader: Reader, options: Options, modifier: Modifier) {
         val px = with(density) { options.textSize.sp.toPx() }
         val layout = remember(reader, width, px) { reader.layoutFor(width, px) }
         LaunchedEffect(reader, layout) { while (true) withFrameNanos { reader.step(it) } }
-        val top = with(density) { 14.dp.toPx() }
+        val top = with(density) { 14.dp.toPx() } + constraints.maxHeight * down
         Canvas(Modifier.fillMaxSize()) {
             reader.frame
             drawIntoCanvas { canvas ->
