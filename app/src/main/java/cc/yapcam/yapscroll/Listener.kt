@@ -16,6 +16,7 @@ import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
 import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig
 import java.io.File
 import kotlin.concurrent.thread
+import kotlin.concurrent.withLock
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
@@ -51,10 +52,9 @@ class Listener(private val folder: File?, private val events: Events) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
         val sound = source()
         if (!sound.open()) { say { closed() }; return }
-        var recognizer: OnlineRecognizer? = null
         val queue = java.util.concurrent.LinkedBlockingQueue<FloatArray>(200)
-        // Getting ready to hear words takes a second or two; the microphone is already open, so nothing said is lost: it is caught up right after.
-        val ear = folder?.let { dir -> thread(name = "ear") { hear(dir, queue) { recognizer = it } } }
+        // Getting ready to hear words can take a few seconds; the microphone is already open, so nothing said is lost: it is caught up right after.
+        val ear = folder?.let { dir -> thread(name = "ear") { runCatching { ready(dir) { hear(it, queue) } }.onFailure { android.util.Log.e(TAG, "speech files", it); say { withoutWords(Why.FAILED) } } } }
         val samples = ShortArray(RATE / 10)
         var floor = 0.004
         var last = 0L
@@ -78,15 +78,11 @@ class Listener(private val folder: File?, private val events: Events) {
         } finally {
             running = false
             sound.close()
-            ear?.join(3000)
-            recognizer?.release()
         }
     }
 
-    private fun hear(dir: File, queue: java.util.concurrent.LinkedBlockingQueue<FloatArray>, made: (OnlineRecognizer) -> Unit) {
+    private fun hear(recognizer: OnlineRecognizer, queue: java.util.concurrent.LinkedBlockingQueue<FloatArray>) {
         Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY)
-        val recognizer = runCatching { recognizerFor(dir) }.getOrElse { android.util.Log.e(TAG, "speech files", it); say { withoutWords(Why.FAILED) }; return }
-        made(recognizer)
         val stream = recognizer.createStream("")
         val session = System.nanoTime().toString(36)
         var utterance = 0
@@ -120,7 +116,22 @@ class Listener(private val folder: File?, private val events: Events) {
         /** Tests replace the microphone. */
         var source: () -> Sound = { Microphone() }
 
-        fun recognizerFor(dir: File): OnlineRecognizer {
+        private val lock = java.util.concurrent.locks.ReentrantLock()
+        private var kept: Pair<File, OnlineRecognizer>? = null
+
+        /** One recognizer at a time, kept between two readings so the second one starts at once. */
+        private fun ready(dir: File, use: (OnlineRecognizer) -> Unit) = lock.withLock {
+            if (kept?.first != dir) { kept?.second?.release(); kept = null; kept = dir to recognizerFor(dir) }
+            use(kept!!.second)
+        }
+
+        /** Reads the speech files before the first word is spoken. */
+        fun prepare(dir: File) { thread(name = "prepare") { runCatching { ready(dir) { } }.onFailure { android.util.Log.e(TAG, "speech files", it) } } }
+
+        /** Gives the memory back when the app leaves the screen. */
+        fun letGo() { thread(name = "let go") { lock.withLock { kept?.second?.release(); kept = null } } }
+
+        private fun recognizerFor(dir: File): OnlineRecognizer {
             fun part(name: String) = File(dir, name).path
             val config = OnlineRecognizerConfig()
             config.modelConfig = OnlineModelConfig().apply {

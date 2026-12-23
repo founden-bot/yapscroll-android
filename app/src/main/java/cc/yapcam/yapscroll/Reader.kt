@@ -1,6 +1,7 @@
 package cc.yapcam.yapscroll
 
 import android.graphics.Typeface
+import android.os.SystemClock
 import android.text.Layout
 import android.text.SpannableString
 import android.text.Spanned
@@ -44,6 +45,7 @@ class Reader(val script: Script) : Listener.Events {
 
     private var listener: Listener? = null
     private var speaking = false
+    private var firstWords = 0L
     private var layout: StaticLayout? = null
     private val scroll = Scroll()
     private var lastFrame = 0L
@@ -85,7 +87,7 @@ class Reader(val script: Script) : Listener.Events {
     fun step(nanos: Long) {
         val dt = if (lastFrame == 0L) 0.0 else ((nanos - lastFrame) / 1e9).coerceIn(0.0, 0.1)
         lastFrame = nanos
-        val byClock = running && !held && !ended && (listener == null || (hearing == Hearing.SPEAKING_ONLY && speaking))
+        val byClock = running && !held && !ended && (listener == null || (speaking && (hearing == Hearing.SPEAKING_ONLY || hearing == Hearing.OPENING)))
         if (byClock && words > 0) {
             // A long word takes longer to say than a short one.
             val i = place.toInt().coerceAtMost(words - 1)
@@ -161,9 +163,11 @@ class Reader(val script: Script) : Listener.Events {
 
     override fun heard(words: String, utterance: String) {
         if (held) return
-        hearing = Hearing.WORDS
+        if (hearing != Hearing.WORDS) { hearing = Hearing.WORDS; firstWords = SystemClock.elapsedRealtime() }
         val before = follower.position
         val now = follower.follow(words, utterance)
+        // While the speech files were read the clock led; the first words catch up with it instead of pulling the text back.
+        if (now < place && SystemClock.elapsedRealtime() - firstWords < 3000) { if (now > before) followed = true; return }
         if (now > before) {
             place = now.toFloat(); followed = true
             if (now >= this.words) end()

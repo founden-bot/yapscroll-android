@@ -55,6 +55,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() { super.onResume(); Shop.of(this).open() }
 
+    override fun onStop() { super.onStop(); Listener.letGo() }
+
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); take(intent) }
 
     /** A script another app shares: its words, or a file. */

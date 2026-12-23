@@ -87,6 +87,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -135,6 +136,10 @@ fun Prompter(activity: MainActivity) {
     }
     val pack = language?.let { speech.pack(it) }.takeIf { Stage.picture == null }
     val fetch = pack?.let { speech.fetches[it.id] }
+    LifecycleStartEffect(pack, fetch, options.voice) {
+        if (options.voice && pack != null && fetch == null && speech.ready(pack)) Listener.prepare(speech.folder(pack))
+        onStopOrDispose { }
+    }
 
     val controller = remember {
         LifecycleCameraController(context).apply {
