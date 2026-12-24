@@ -231,6 +231,46 @@ class Walk {
         SystemClock.sleep(500)
     }
 
+    /** The longest script the app takes, hours of speech: changed in the editor, read to its last word. What is being written is kept when the app is left in the middle. */
+    @Test fun writesAndReadsAVeryLongScript() {
+        fun until(what: String, seconds: Int, there: () -> Boolean) {
+            val began = SystemClock.elapsedRealtime()
+            while (!main(there)) { if (SystemClock.elapsedRealtime() - began > seconds * 1000L) { shot("long-missed"); error("$what: not after $seconds s") }; SystemClock.sleep(50) }
+            say("$what after ${SystemClock.elapsedRealtime() - began} ms")
+        }
+        fun away() { device.pressHome(); SystemClock.sleep(1500) }
+        fun back() { context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); find("done") }
+        val body = generateSequence(1) { it + 1 }.map { "Sentence $it says one thing and ends." }.take(ScriptFile.LONGEST / 40).joinToString(" ").take(ScriptFile.LONGEST - 100)
+        script("Long", body)
+        val words = main { reader().words }
+        say("$words words, ${body.length} characters")
+        find("edit").click()
+        find("body", 30_000).click(); SystemClock.sleep(2000)
+        shell("input text quokka"); SystemClock.sleep(3000); shot("long-edit")
+        away()
+        until("what was typed is kept", 10) { library.current!!.body.let { "quokka" in it && it.length == body.length + 6 } }
+        back(); shot("long-back")
+        find("done").click(); find("record")
+        main { library.change { it.copy(voice = false, wpm = 300) } }
+        try {
+            find("read").click()
+            until("the text runs", 20) { reader().place > 8 }
+            shot("long-start")
+            main { reader().seek(words - 12) }
+            until("the last word", 20) { reader().ended }
+            shot("long-end")
+        } finally { main { library.change { it.copy(voice = true, wpm = 140) } } }
+
+        val before = main { library.scripts.size }
+        find("scripts").click(); find("new").click(); find("body").text = "A thought to keep"
+        away()
+        until("a new script is kept", 5) { library.current!!.body == "A thought to keep" }
+        back(); find("body").text = "A thought to keep, and more"
+        find("done").click(); find("record")
+        assertEquals("one script, not two", before + 1, main { library.scripts.size })
+        assertEquals("A thought to keep, and more", main { library.current!!.body })
+    }
+
     @Test fun readsAFileAnotherAppShares() {
         context.startActivity(Intent(context, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Shared words to read.").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         assertTrue(find("body").text.contains("Shared words"))

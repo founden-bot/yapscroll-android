@@ -52,8 +52,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,10 +74,15 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 @Composable
 private fun Head(title: String, back: () -> Unit, backIcon: Int = R.drawable.ic_back, end: @Composable () -> Unit = {}) {
@@ -90,7 +95,8 @@ private fun Head(title: String, back: () -> Unit, backIcon: Int = R.drawable.ic_
 
 @Composable
 private fun countOf(body: String, wpm: Int): String {
-    val n = remember(body) { Follower.wordRanges(body).size }
+    // Counted beside the screen's own work, so typing in a long script stays quick.
+    val n = produceState<Int?>(null, body) { if (value != null) delay(250); value = withContext(Dispatchers.Default) { Follower.wordRanges(body).size } }.value ?: return ""
     if (n == 0) return stringResource(R.string.empty)
     val s = (n * 60f / wpm).roundToInt()
     val time = if (s < 60) stringResource(R.string.sec, s) else stringResource(R.string.min, s / 60, s % 60)
@@ -131,15 +137,24 @@ fun ScriptsPage(activity: MainActivity) {
 @Composable
 fun EditPage(activity: MainActivity, script: Script?) {
     val library = Library.of(activity)
-    var title by rememberSaveable { mutableStateOf(script?.title ?: "") }
-    var body by rememberSaveable { mutableStateOf(script?.body ?: "") }
+    var title by remember { mutableStateOf(script?.title ?: "") }
+    var body by remember { mutableStateOf(script?.body ?: "") }
+    /** This script as the library has it: one that was only just begun, or shared to the app, is not there yet. */
+    var kept by remember { mutableStateOf(script?.takeIf { s -> library.scripts.any { it.id == s.id } }) }
+    fun keep() {
+        val text = body.trim()
+        if (text.isEmpty()) return
+        val name = title.trim().ifEmpty { text.lineSequence().first().take(48) }
+        if (kept?.let { it.title == name && it.body == text } == true) return
+        kept = (kept ?: script ?: Script(title = "", body = "")).copy(title = name, body = text, edited = System.currentTimeMillis()).also(library::put)
+    }
     fun leave() {
-        val t = title.trim().ifEmpty { body.trim().lineSequence().first().take(48) }
-        val changed = script == null || t != script.title || body != script.body || library.scripts.none { it.id == script.id }
-        if (body.isNotBlank() && changed) library.put((script ?: Script(title = "", body = "")).copy(title = t, body = body.trim(), edited = System.currentTimeMillis()))
-        else if (script != null && library.scripts.any { it.id == script.id }) library.change { it.copy(open = script.id) }
+        keep()
+        kept?.let { k -> if (library.current?.id != k.id) library.change { it.copy(open = k.id) } }
         activity.page = MainActivity.Page.Prompter
     }
+    // Whoever goes to another app in the middle of a script finds it here again, also when the phone closed this app meanwhile.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { keep() }
     BackHandler { leave() }
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding().padding(horizontal = 12.dp)) {
         Head(stringResource(if (script == null) R.string.new_script else R.string.edit), ::leave) {
