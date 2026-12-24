@@ -6,7 +6,7 @@
     products                                  the names and descriptions of what is sold, in every language
     reviews                                   what people wrote in the last week (all Google gives here)
 
-The folder holds the pictures as <app language>-<1 to 6>.png, those of a tablet in its folder tablet; places are Play's languages, comma between.
+The folder holds the pictures as <app language>-<1 to 6>.jpg or .png, those of a tablet in its folder tablet; places are Play's languages, comma between.
 release and page only try the change and throw it away; with --send it goes to Google's review and out to everyone after it.
 The key is a file nobody but this Mac's user can read, .secrets/play-publisher.json, never a line of the website's .env (that ships)."""
 import base64, http.client, io, json, pathlib, queue, sys, threading, time, urllib.parse
@@ -72,8 +72,16 @@ def side_by_side(pass_: str, work, items):
     if bad: raise bad[0]
 
 
-def change(pass_: str, aab: pathlib.Path | None, pictures: pathlib.Path | None, shown: list[str], send: bool):
+def picture(folder: pathlib.Path, place: str, n: int) -> bytes:
+    """The JPEG as it is; a PNG made into one (Google Play takes no transparency)."""
+    ready = folder / f"{app(place)}-{n}.jpg"
+    if ready.exists(): return ready.read_bytes()
     from PIL import Image
+    made = io.BytesIO(); Image.open(ready.with_suffix(".png")).convert("RGB").save(made, "JPEG", quality=92, subsampling=0)
+    return made.getvalue()
+
+
+def change(pass_: str, aab: pathlib.Path | None, pictures: pathlib.Path | None, shown: list[str], send: bool):
     listing = json.loads((HERE / "listing.json").read_text())
     ask = Line(pass_); edit = ask("POST", "/edits", {})["id"]; at = f"/edits/{edit}"
     try:
@@ -88,8 +96,7 @@ def change(pass_: str, aab: pathlib.Path | None, pictures: pathlib.Path | None, 
             p, kind, folder = one
             line("DELETE", f"{at}/listings/{p}/{kind}")
             for n in range(1, 7):  # one after the other: their order on the page is the order they arrive in
-                made = io.BytesIO(); Image.open(folder / f"{app(p)}-{n}.png").convert("RGB").save(made, "JPEG", quality=92, subsampling=0)
-                line("POST", f"{at}/listings/{p}/{kind}?uploadType=media", made.getvalue(), "image/jpeg", upload=True)
+                line("POST", f"{at}/listings/{p}/{kind}?uploadType=media", picture(folder, p, n), "image/jpeg", upload=True)
         kinds = [("phoneScreenshots", pictures)] if pictures else []
         if pictures and (pictures / "tablet").is_dir(): kinds += [("sevenInchScreenshots", pictures / "tablet"), ("tenInchScreenshots", pictures / "tablet")]
         side_by_side(pass_, show, [(p, *k) for k in kinds for p in shown])
