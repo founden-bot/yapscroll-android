@@ -4,6 +4,7 @@ on:
     inputs:
       build: { description: 'Number of the build to show', type: string, required: true }
       groups: { description: 'Languages per phone, as JSON', type: string, default: '["en de fr es it pt","nl sv da nb pl tr","ja ko zh-CN zh-TW uk ru","cs sk fi hu ro el","hr vi in th ar iw"]' }
+      tablet: { description: 'On a tablet of 10 inches', type: boolean, default: false }
 permissions: { contents: write }
 jobs:
   phone:
@@ -18,7 +19,7 @@ jobs:
       - run: tools/emulator.sh 36 google_apis
       - run: |
           adb install -r out/app-debug.apk; adb install -r out/app-debug-androidTest.apk
-          adb shell wm size 1080x2100
+          if [ "${{ inputs.tablet }}" = true ]; then adb shell wm size 1600x2560; adb shell wm density 320; else adb shell wm size 1080x2100; fi
           adb shell 'settings put global sysui_demo_allowed 1; am broadcast -a com.android.systemui.demo -e command enter; am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941; am broadcast -a com.android.systemui.demo -e command notifications -e visible false; am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false; am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4 -e fully true -e mobile hide' >/dev/null
           mkdir pics; A=cc.yapcam.yapscroll; bad=0
           for l in ${{ matrix.languages }}; do
@@ -29,7 +30,7 @@ jobs:
             grep -q '^OK (' r.txt || { bad=1; echo "NOT MADE $l"; grep -vE '^\s+at (org|java|android|kotlin|androidx)' r.txt | cut -c1-250 | head -12; }
             adb pull /sdcard/Android/data/$A/files/. pics/ >/dev/null || true
           done
-          ls pics | wc -l; N=$(echo "${{ matrix.languages }}" | cut -c1-2); tar cf pics-$N.tar pics
+          ls pics | wc -l; N=$(echo "${{ matrix.languages }}" | cut -c1-2); [ "${{ inputs.tablet }}" = true ] && N=tablet-$N; tar cf pics-$N.tar pics
           gh release upload "build-${{ inputs.build }}" pics-$N.tar --clobber
           exit $bad
         env: { GH_TOKEN: '${{ github.token }}' }
