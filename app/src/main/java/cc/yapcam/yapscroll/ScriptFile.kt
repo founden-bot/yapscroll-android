@@ -63,22 +63,38 @@ object ScriptFile {
     private fun xml(source: String, paragraph: String, text: String, breaks: List<String>, tab: String?): String {
         val out = StringBuilder()
         val stops = Regex("(?s)</$paragraph>|<$text(?: [^>]*)?>(.*?)</$text>" + breaks.joinToString("") { "|<$it(?: [^>]*)?/>" } + (tab?.let { "|<$it(?: [^>]*)?/>" } ?: ""))
-        for (m in stops.findAll(source)) when {
-            m.value.startsWith("</") -> out.append(if (paragraph == "w:p") "\n\n" else "\n")
-            m.groups[1] != null -> out.append(entities(m.groupValues[1]))
-            tab != null && m.value.startsWith("<$tab") -> out.append(' ')
-            else -> out.append('\n')
+        stops.toPattern().each(source) { m ->
+            val words = m.group(1); val all = m.group()
+            when {
+                all.startsWith("</") -> out.append(if (paragraph == "w:p") "\n\n" else "\n")
+                words != null -> out.append(entities(words))
+                tab != null && all.startsWith("<$tab") -> out.append(' ')
+                else -> out.append('\n')
+            }
         }
         return out.toString()
     }
 
-    private fun entities(s: String) = Regex("&(#x?[0-9a-fA-F]+|\\w+);").replace(s) {
-        val v = it.groupValues[1]
-        when (v) {
-            "amp" -> "&"; "lt" -> "<"; "gt" -> ">"; "quot" -> "\""; "apos" -> "'"
-            else -> (if (v.startsWith("#x")) v.drop(2).toIntOrNull(16) else if (v.startsWith("#")) v.drop(1).toIntOrNull() else null)?.let { c -> String(Character.toChars(c)) } ?: it.value
+    private val ENTITY = Regex("&(#x?[0-9a-fA-F]+|\\w+);").toPattern()
+    private fun entities(s: String): String {
+        if ('&' !in s) return s
+        val out = StringBuilder(); var from = 0
+        ENTITY.each(s) { m ->
+            val v = m.group(1)!!
+            out.append(s, from, m.start()); from = m.end()
+            when (v) {
+                "amp" -> out.append('&'); "lt" -> out.append('<'); "gt" -> out.append('>'); "quot" -> out.append('"'); "apos" -> out.append('\'')
+                else -> {
+                    val c = if (v.startsWith("#x")) v.drop(2).toIntOrNull(16) else if (v.startsWith("#")) v.drop(1).toIntOrNull() else null
+                    if (c != null && Character.isValidCodePoint(c)) out.appendCodePoint(c) else out.append(m.group())
+                }
+            }
         }
+        return out.append(s, from, s.length).toString()
     }
+
+    /** The parts of a rich text file that are not its text. */
+    private val HIDDEN = listOf("fonttbl", "colortbl", "stylesheet", "info", "pict", "header", "footer", "generator").map { "\\$it" }
 
     private fun rtf(s: String): String {
         val out = StringBuilder()
@@ -88,21 +104,33 @@ object ScriptFile {
         while (i < s.length) {
             val c = s[i]
             when {
-                c == '{' -> { skip.addLast(skip.last()); i++; if (s.startsWith("\\*", i) || Regex("\\\\(fonttbl|colortbl|stylesheet|info|pict|header|footer|generator)").matchesAt(s, i)) skip[skip.size - 1] = true }
+                c == '{' -> { skip.addLast(skip.last()); i++; if (s.startsWith("\\*", i) || HIDDEN.any { s.startsWith(it, i) }) skip[skip.size - 1] = true }
                 c == '}' -> { if (skip.size > 1) skip.removeLast(); i++ }
                 c == '\\' -> {
-                    val m = Regex("\\\\(?:'([0-9a-fA-F]{2})|([a-zA-Z]+)(-?\\d+)? ?|(.))", RegexOption.DOT_MATCHES_ALL).matchAt(s, i)
-                    if (m == null) { i++; continue }
-                    i = m.range.last + 1
+                    // \'e9 is a letter by its number, \word12 a word with or without one and the space that ends it, anything else one sign.
+                    var at = i + 1
+                    var hex = ""; var word = ""; var n: Int? = null; var sign = ""
+                    if (at >= s.length) break
+                    if (s[at] == '\'' && at + 2 < s.length && s[at + 1].digitToIntOrNull(16) != null && s[at + 2].digitToIntOrNull(16) != null) { hex = s.substring(at + 1, at + 3); at += 3 }
+                    else if (s[at] in 'a'..'z' || s[at] in 'A'..'Z') {
+                        val from = at
+                        while (at < s.length && (s[at] in 'a'..'z' || s[at] in 'A'..'Z')) at++
+                        word = s.substring(from, at)
+                        val number = at
+                        if (at + 1 < s.length && s[at] == '-' && s[at + 1] in '0'..'9') at++
+                        while (at < s.length && s[at] in '0'..'9') at++
+                        n = s.substring(number, at).toIntOrNull()
+                        if (at < s.length && s[at] == ' ') at++
+                    } else { sign = s.substring(at, at + 1); at++ }
+                    i = at
                     if (skip.last()) continue
-                    val hex = m.groupValues[1]; val word = m.groupValues[2]; val n = m.groupValues[3].toIntOrNull()
                     when {
                         hex.isNotEmpty() -> if (after > 0) after-- else out.append(String(byteArrayOf(hex.toInt(16).toByte()), charset("windows-1252")))
                         word == "u" && n != null -> { out.append((if (n < 0) n + 65536 else n).toChar()); after = 1 }
                         word == "par" -> out.append("\n"); word == "line" -> out.append("\n"); word == "tab" -> out.append(' ')
                         word == "emdash" -> out.append(", "); word == "endash" -> out.append('-'); word == "rquote" || word == "lquote" -> out.append('\''); word == "rdblquote" || word == "ldblquote" -> out.append('"')
-                        m.groupValues[4].let { it == "\\" || it == "{" || it == "}" } -> out.append(m.groupValues[4])
-                        m.groupValues[4] == "~" -> out.append(' ')
+                        sign == "\\" || sign == "{" || sign == "}" -> out.append(sign)
+                        sign == "~" -> out.append(' ')
                     }
                 }
                 c == '\r' || c == '\n' -> i++

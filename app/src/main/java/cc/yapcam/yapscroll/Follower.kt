@@ -160,21 +160,22 @@ class Follower(script: String) {
     companion object {
         private const val LOOKAHEAD = 220
         private const val LISTENING = 14
-        private val WORD = Regex("[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*(?:[’'][\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*)*")
+        private val WORD = Regex("[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*(?:[’'][\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*)*").toPattern()
         /** Writing that puts no spaces between words. */
         private val UNSPACED = Regex("[\\p{IsHan}\\p{IsHiragana}\\p{IsKatakana}\\p{IsThai}\\p{IsLao}\\p{IsKhmer}\\p{IsMyanmar}]")
         private val MARKS = Regex("[\\u0300-\\u036f]")
 
         fun wordRanges(text: String): List<IntRange> {
-            if (!UNSPACED.containsMatchIn(text)) return WORD.findAll(text).map { it.range }.toList()
             val out = ArrayList<IntRange>()
+            fun add(part: String, from: Int) = WORD.each(part) { out += (from + it.start()) until (from + it.end()) }
+            if (!UNSPACED.containsMatchIn(text)) return out.also { add(text, 0) }
             val words = BreakIterator.getWordInstance(Locale.ROOT).apply { setText(text) }
             var from = words.first()
             var to = words.next()
             while (to != BreakIterator.DONE) {
                 val part = text.substring(from, to)
                 if (UNSPACED.containsMatchIn(part)) out += from until to
-                else WORD.findAll(part).forEach { out += (from + it.range.first)..(from + it.range.last) }
+                else add(part, from)
                 from = to
                 to = words.next()
             }

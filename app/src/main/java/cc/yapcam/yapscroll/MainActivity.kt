@@ -15,12 +15,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
 
 private val simplify: (String) -> String by lazy {
     runCatching { android.icu.text.Transliterator.getInstance("Traditional-Simplified") }.getOrNull()?.let { t -> { word: String -> t.transliterate(word) } } ?: { word: String -> word }
@@ -47,9 +53,11 @@ class MainActivity : ComponentActivity() {
                     when (val p = page) {
                         is Page.Prompter -> Prompter(this@MainActivity)
                         is Page.Scripts -> { BackHandler { page = Page.Prompter }; ScriptsPage(this@MainActivity) }
-                        is Page.Edit -> EditPage(this@MainActivity, p.script)
+                        // A script shared while another is open in the editor gets an editor of its own; the other was kept when this app was left.
+                        is Page.Edit -> key(p) { EditPage(this@MainActivity, p.script) }
                         is Page.Pro -> { BackHandler { page = Page.Prompter }; ProPage(this@MainActivity, p.why) }
                     }
+                    if (opening != null) Opening { opening?.cancel(); opening = null }
                 }
             }
         }
@@ -101,10 +109,17 @@ class MainActivity : ComponentActivity() {
         else if (i.action == SCRIPTS) { Floating.close(); page = Page.Scripts }
     }
 
+    /** The file being read now. One in the cloud is fetched first, and that takes as long as it takes. */
+    private var opening by mutableStateOf<Job?>(null)
+
     fun openFile(uri: Uri) {
-        val read = ScriptFile.read(contentResolver, uri)
-        if (read == null) Toast.makeText(this, R.string.unreadable, Toast.LENGTH_LONG).show()
-        else page = Page.Edit(Script(title = read.title, body = read.text))
+        opening?.cancel()
+        opening = lifecycleScope.launch {
+            val read = runInterruptible(Dispatchers.IO) { ScriptFile.read(contentResolver, uri) }
+            opening = null
+            if (read == null) Toast.makeText(this@MainActivity, R.string.unreadable, Toast.LENGTH_LONG).show()
+            else page = Page.Edit(Script(title = read.title, body = read.text))
+        }
     }
 
     companion object { const val SCRIPTS = "cc.yapcam.yapscroll.SCRIPTS" }

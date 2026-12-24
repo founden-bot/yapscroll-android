@@ -40,6 +40,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -95,8 +96,9 @@ private fun Head(title: String, back: () -> Unit, backIcon: Int = R.drawable.ic_
 
 @Composable
 private fun countOf(body: String, wpm: Int): String {
-    // Counted beside the screen's own work, so typing in a long script stays quick.
-    val n = produceState<Int?>(null, body) { if (value != null) delay(250); value = withContext(Dispatchers.Default) { Follower.wordRanges(body).size } }.value ?: return ""
+    // A long script is counted beside the screen's own work, so typing in it stays quick.
+    val n = if (body.length < 20_000) remember(body) { Follower.wordRanges(body).size }
+    else produceState<Int?>(null, body) { if (value != null) delay(250); value = withContext(Dispatchers.Default) { Follower.wordRanges(body).size } }.value ?: return ""
     if (n == 0) return stringResource(R.string.empty)
     val s = (n * 60f / wpm).roundToInt()
     val time = if (s < 60) stringResource(R.string.sec, s) else stringResource(R.string.min, s / 60, s % 60)
@@ -132,6 +134,15 @@ fun ScriptsPage(activity: MainActivity) {
             confirmButton = { TextButton({ library.delete(script.id); sure = null }) { Text(stringResource(R.string.yes_delete), color = Red) } },
             dismissButton = { TextButton({ sure = null }) { Text(stringResource(R.string.keep)) } })
     }
+}
+
+/** While a file is read: nothing to see when it is quick, a turning circle when it takes a moment. Back gives up on it. */
+@Composable
+fun Opening(giveUp: () -> Unit) {
+    BackHandler(onBack = giveUp)
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(400); slow = true }
+    Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) {}.background(if (slow) Color(0xB3000000) else Color.Transparent).testTag("opening"), Alignment.Center) { if (slow) CircularProgressIndicator(color = Blue) }
 }
 
 @Composable

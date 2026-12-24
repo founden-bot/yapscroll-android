@@ -6,6 +6,7 @@
     products                                  the names and descriptions of what is sold, in every language
     reviews                                   what people wrote in the last week (all Google gives here)
 
+The folder holds the pictures as <app language>-<1 to 6>.png, those of a tablet in its folder tablet; places are Play's languages, comma between.
 release and page only try the change and throw it away; with --send it goes to Google's review and out to everyone after it.
 The key is a file nobody but this Mac's user can read, .secrets/play-publisher.json, never a line of the website's .env (that ships)."""
 import base64, http.client, io, json, pathlib, queue, sys, threading, time, urllib.parse
@@ -83,13 +84,16 @@ def change(pass_: str, aab: pathlib.Path | None, pictures: pathlib.Path | None, 
             ask("PUT", at + "/tracks/production", {"track": "production", "releases": [{"name": f"{name} ({code})", "status": "completed", "versionCodes": [str(code)], "releaseNotes": [{"language": p, "text": one["updateNotes"]} for p, one in listing.items()]}]})
         side_by_side(pass_, lambda line, p: line("PUT", f"{at}/listings/{p}", {"language": p, **{k: listing[p][k] for k in ("title", "shortDescription", "fullDescription")}}), listing)
         print("texts in", len(listing), "languages")
-        def show(line, p):
-            line("DELETE", f"{at}/listings/{p}/phoneScreenshots")
+        def show(line, one):
+            p, kind, folder = one
+            line("DELETE", f"{at}/listings/{p}/{kind}")
             for n in range(1, 7):  # one after the other: their order on the page is the order they arrive in
-                made = io.BytesIO(); Image.open(pictures / f"{app(p)}-{n}.png").convert("RGB").save(made, "JPEG", quality=92, subsampling=0)
-                line("POST", f"{at}/listings/{p}/phoneScreenshots?uploadType=media", made.getvalue(), "image/jpeg", upload=True)
-        side_by_side(pass_, show, shown)
-        if shown: print("pictures for", *shown)
+                made = io.BytesIO(); Image.open(folder / f"{app(p)}-{n}.png").convert("RGB").save(made, "JPEG", quality=92, subsampling=0)
+                line("POST", f"{at}/listings/{p}/{kind}?uploadType=media", made.getvalue(), "image/jpeg", upload=True)
+        kinds = [("phoneScreenshots", pictures)] if pictures else []
+        if pictures and (pictures / "tablet").is_dir(): kinds += [("sevenInchScreenshots", pictures / "tablet"), ("tenInchScreenshots", pictures / "tablet")]
+        side_by_side(pass_, show, [(p, *k) for k in kinds for p in shown])
+        if shown: print(*(k for k, _ in kinds), "for", *shown)
         ask("POST", at + ":validate")
         print("Google finds nothing wrong with it")
         # A change that waits in review is never pushed aside unseen.

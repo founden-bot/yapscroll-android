@@ -241,12 +241,15 @@ class Walk {
         fun away() { device.pressHome(); SystemClock.sleep(1500) }
         fun back() { context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); find("done") }
         val body = generateSequence(1) { it + 1 }.map { "Sentence $it says one thing and ends." }.take(ScriptFile.LONGEST / 40).joinToString(" ").take(ScriptFile.LONGEST - 100)
+        val opened = SystemClock.elapsedRealtime(); Reader(Script(title = "Long", body = body)); val took = SystemClock.elapsedRealtime() - opened
+        say("its words are found in $took ms"); assertTrue("$took ms to open it", took < 6000)
         script("Long", body)
         val words = reader().words
         say("$words words, ${body.length} characters")
         find("edit").click()
         find("body", 30_000).click(); SystemClock.sleep(2000)
         shell("input text quokka"); SystemClock.sleep(3000); shot("long-edit")
+        assertNotNull("the count of words", device.findObject(By.textContains(java.text.NumberFormat.getInstance().format(words))))
         away()
         until("what was typed is kept", 10) { library.current!!.body.let { "quokka" in it && it.length == body.length + 6 } }
         back(); shot("long-back")
