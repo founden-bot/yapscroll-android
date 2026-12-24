@@ -48,7 +48,9 @@ class Pictures {
         val film = test.context.assets.open("presenter.jpg").use(BitmapFactory::decodeStream)
         val stage = Bitmap.createBitmap(film.width, film.height, Bitmap.Config.ARGB_8888).also { b ->
             val down = film.height * 0.2f; val c = Canvas(b); val smooth = Paint(Paint.FILTER_BITMAP_FLAG)
-            c.drawBitmap(film, android.graphics.Rect(0, 0, film.width, 40), RectF(0f, 0f, film.width.toFloat(), down + 1), smooth)
+            // Upside down, so its lowest row is the photo's own first row and no edge shows between the two.
+            c.save(); c.scale(1f, -1f, 0f, (down + 1) / 2)
+            c.drawBitmap(film, android.graphics.Rect(0, 0, film.width, 40), RectF(0f, 0f, film.width.toFloat(), down + 1), smooth); c.restore()
             c.drawBitmap(film, 0f, down, smooth)
         }
         val library = Library.of(context)
