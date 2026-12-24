@@ -58,7 +58,7 @@ class Library private constructor(private val context: Context) {
             // A first open shows a short script that explains itself as it is read.
             val first = Script(title = context.getString(R.string.starter_title), body = context.getString(R.string.starter_body))
             scripts = listOf(first)
-            options = Options(open = first.id)
+            options = Options(open = first.id, textSize = if (tablet(context)) 44 else Options().textSize)
             save()
         }
     }
@@ -109,6 +109,9 @@ class Library private constructor(private val context: Context) {
     companion object {
         const val FREE_TAKES = 3
         const val FREE_FLOATS = 3
+        fun tablet(context: Context) = context.resources.configuration.smallestScreenWidthDp >= 600
+        /** The text sizes to choose from. A tablet stands behind the glass of a teleprompter, and is read from meters away. */
+        fun sizes(context: Context) = 18..(if (tablet(context)) 144 else 72)
         private fun JSONArray?.orEmpty(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
         @Volatile private var one: Library? = null
         fun of(context: Context): Library = one ?: synchronized(this) { one ?: Library(context.applicationContext).also { one = it } }

@@ -206,7 +206,7 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
                 return@Column
             }
             Label(stringResource(R.string.size), "${o.textSize}")
-            Slider(o.textSize.toFloat(), { v -> library.change { it.copy(textSize = v.roundToInt()) } }, Modifier.testTag("size"), valueRange = 18f..72f)
+            Slider(o.textSize.toFloat(), { v -> library.change { it.copy(textSize = v.roundToInt()) } }, Modifier.testTag("size"), valueRange = Library.sizes(activity).let { it.first.toFloat()..it.last.toFloat() })
             Label(stringResource(R.string.fixed), stringResource(R.string.wpm, o.wpm))
             Slider(o.wpm.toFloat(), { v -> library.change { it.copy(wpm = (v / 5).roundToInt() * 5) } }, Modifier.testTag("speed"), valueRange = 60f..260f)
             if (script != null && language != null) Choice(stringResource(R.string.voice_language), Speech.nameOf(language), { choosing = true }, "language")

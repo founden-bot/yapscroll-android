@@ -235,14 +235,14 @@ class Walk {
     @Test fun writesAndReadsAVeryLongScript() {
         fun until(what: String, seconds: Int, there: () -> Boolean) {
             val began = SystemClock.elapsedRealtime()
-            while (!main(there)) { if (SystemClock.elapsedRealtime() - began > seconds * 1000L) { shot("long-missed"); error("$what: not after $seconds s") }; SystemClock.sleep(50) }
+            while (!there()) { if (SystemClock.elapsedRealtime() - began > seconds * 1000L) { shot("long-missed"); error("$what: not after $seconds s") }; SystemClock.sleep(50) }
             say("$what after ${SystemClock.elapsedRealtime() - began} ms")
         }
         fun away() { device.pressHome(); SystemClock.sleep(1500) }
         fun back() { context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); find("done") }
         val body = generateSequence(1) { it + 1 }.map { "Sentence $it says one thing and ends." }.take(ScriptFile.LONGEST / 40).joinToString(" ").take(ScriptFile.LONGEST - 100)
         script("Long", body)
-        val words = main { reader().words }
+        val words = reader().words
         say("$words words, ${body.length} characters")
         find("edit").click()
         find("body", 30_000).click(); SystemClock.sleep(2000)
@@ -254,10 +254,11 @@ class Walk {
         main { library.change { it.copy(voice = false, wpm = 300) } }
         try {
             find("read").click()
-            until("the text runs", 20) { reader().place > 8 }
+            val reading = reader()
+            until("the text runs", 20) { reading.place > 8 }
             shot("long-start")
-            main { reader().seek(words - 12) }
-            until("the last word", 20) { reader().ended }
+            main { reading.seek(words - 12) }
+            until("the last word", 20) { reading.ended }
             shot("long-end")
         } finally { main { library.change { it.copy(voice = true, wpm = 140) } } }
 

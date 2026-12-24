@@ -290,7 +290,7 @@ fun Prompter(activity: MainActivity) {
             Key.BACK -> reader.back(BACK_LINES)
             Key.TOP -> reader.top()
             Key.FASTER, Key.SLOWER -> library.change { it.copy(wpm = (it.wpm + if (key == Key.FASTER) 10 else -10).coerceIn(60, 260)) }
-            Key.LARGER, Key.SMALLER -> library.change { it.copy(textSize = (it.textSize + if (key == Key.LARGER) 2 else -2).coerceIn(18, 72)) }
+            Key.LARGER, Key.SMALLER -> library.change { it.copy(textSize = (it.textSize + if (key == Key.LARGER) 2 else -2).coerceIn(Library.sizes(activity))) }
             Key.MIRROR -> library.change { it.copy(mirror = !it.mirror) }
         }
     }

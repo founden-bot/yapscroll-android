@@ -52,12 +52,13 @@ class Pictures {
             c.drawBitmap(film, 0f, down, smooth)
         }
         val library = Library.of(context)
+        val tablet = Library.tablet(context)
         val starter = library.current!!
         test.runOnMainSync {
             Stage.picture = stage
             for ((i, share) in listOf(1f, 0.55f, 0.8f).withIndex()) library.put(Script(title = words.getJSONArray("titles").getString(2 - i), body = starter.body.take((starter.body.length * share).toInt())))
             library.put(starter)
-            library.markOffered(); library.change { it.copy(countdown = false, textSize = 28) }
+            library.markOffered(); library.change { it.copy(countdown = false, textSize = if (tablet) 42 else 28) }
         }
         context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         find("read"); SystemClock.sleep(1500)
@@ -75,7 +76,7 @@ class Pictures {
         find("back").click(); find("settings").click(); find("size"); SystemClock.sleep(1000)
         picture(6, 4)
         device.pressBack(); SystemClock.sleep(700)
-        test.runOnMainSync { library.change { it.copy(camera = false, textSize = 40) } }; SystemClock.sleep(600)
+        test.runOnMainSync { library.change { it.copy(camera = false, textSize = if (tablet) 74 else 40) } }; SystemClock.sleep(600)
         find("read").click(); SystemClock.sleep(900); say(0.1f); SystemClock.sleep(300); say(0.24f); SystemClock.sleep(1300)
         picture(4, 1)
         find("read").click(); SystemClock.sleep(500)
@@ -83,7 +84,7 @@ class Pictures {
         // The script over another app that films.
         device.executeShellCommand("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
         context.startActivity(Intent().setClassName(test.context.packageName, OtherApp::class.java.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); SystemClock.sleep(2000)
-        test.runOnMainSync { library.change { it.copy(countdown = false) }; check(Floating.show(context, Script(title = words.getJSONArray("titles").getString(0), body = words.getString("film")), 0)) }
+        test.runOnMainSync { library.change { it.copy(countdown = false, floatSize = if (tablet) 28 else it.floatSize) }; check(Floating.show(context, Script(title = words.getJSONArray("titles").getString(0), body = words.getString("film")), 0)) }
         find("float-play").click(); SystemClock.sleep(if (hears) 5200 else 4200)
         picture(2, 5)
         test.runOnMainSync { Floating.close(); Stage.picture = null }
