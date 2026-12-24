@@ -111,4 +111,9 @@
     <string name="slower">Daha yavaş</string>
     <string name="faster">Daha hızlı</string>
     <string name="resize">Boyutu değiştir</string>
+    <string name="float_tip_with">Çekim yaptığın uygulamayı aç. Orada kayda başlayınca metin de başlar.</string>
+    <string name="float_with">Kayıtla birlikte başlat</string>
+    <string name="float_with_note">Diğer uygulama kayda başlayınca metin akar, kayıt durunca o da durur.</string>
+    <string name="remote">Bluetooth kumanda, ayak pedalı veya klavye</string>
+    <string name="remote_note">Ses düğmesi veya Enter çekimi başlatır ve bitirir. Page Down veya boşluk tuşu metni başlatır ve duraklatır, Page Up geri gider.</string>
 </resources>

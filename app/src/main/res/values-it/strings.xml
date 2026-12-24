@@ -111,4 +111,9 @@
     <string name="slower">Più lento</string>
     <string name="faster">Più veloce</string>
     <string name="resize">Cambia dimensione</string>
+    <string name="float_tip_with">Apri l’app con cui filmi. Il copione parte quando registri lì.</string>
+    <string name="float_with">Parti con la registrazione</string>
+    <string name="float_with_note">Il copione scorre quando l’altra app inizia a registrare e si ferma quando smette.</string>
+    <string name="remote">Telecomando Bluetooth, pedale o tastiera</string>
+    <string name="remote_note">Volume o Invio avvia e termina una ripresa. Pag giù o Spazio avvia e mette in pausa il testo, Pag su torna indietro.</string>
 </resources>

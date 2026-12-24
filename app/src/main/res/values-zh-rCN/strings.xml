@@ -111,4 +111,9 @@
     <string name="slower">调慢</string>
     <string name="faster">调快</string>
     <string name="resize">调整大小</string>
+    <string name="float_tip_with">打开你用来拍摄的应用。在那里开始录制，台词就会滚动。</string>
+    <string name="float_with">随录制一起开始</string>
+    <string name="float_with_note">其他应用开始录制时，台词随之滚动；录制停止，台词也停下。</string>
+    <string name="remote">蓝牙遥控器、脚踏板或键盘</string>
+    <string name="remote_note">音量键或回车键开始和结束录制。Page Down 或空格键让台词滚动或暂停，Page Up 往回退。</string>
 </resources>

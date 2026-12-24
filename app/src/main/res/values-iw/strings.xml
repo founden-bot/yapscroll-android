@@ -111,4 +111,9 @@
     <string name="slower">לאט יותר</string>
     <string name="faster">מהר יותר</string>
     <string name="resize">שינוי הגודל</string>
+    <string name="float_tip_with">פותחים את האפליקציה שבה מצלמים. התסריט מתחיל כשמקליטים שם.</string>
+    <string name="float_with">התחלה יחד עם ההקלטה</string>
+    <string name="float_with_note">התסריט רץ כשהאפליקציה האחרת מתחילה להקליט, ועוצר יחד איתה.</string>
+    <string name="remote">שלט בלוטות׳, דוושת רגל או מקלדת</string>
+    <string name="remote_note">לחצן עוצמת הקול או Enter מתחיל ומסיים טייק. Page Down או רווח מפעיל את התסריט ומשהה אותו, ו-Page Up חוזר אחורה.</string>
 </resources>

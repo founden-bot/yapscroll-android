@@ -111,4 +111,9 @@
     <string name="slower">Langzamer</string>
     <string name="faster">Sneller</string>
     <string name="resize">Grootte aanpassen</string>
+    <string name="float_tip_with">Open de app waarmee je filmt. Het script start als je daar opneemt.</string>
+    <string name="float_with">Starten met de opname</string>
+    <string name="float_with_note">Het script loopt zodra de andere app opneemt en stopt als de opname stopt.</string>
+    <string name="remote">Bluetooth-afstandsbediening, voetpedaal of toetsenbord</string>
+    <string name="remote_note">Volume of Enter start en stopt een take. Page Down of spatie start en pauzeert het script, Page Up gaat terug.</string>
 </resources>

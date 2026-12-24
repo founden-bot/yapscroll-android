@@ -111,4 +111,9 @@
     <string name="slower">Lassabban</string>
     <string name="faster">Gyorsabban</string>
     <string name="resize">Méret módosítása</string>
+    <string name="float_tip_with">Nyisd meg az appot, amivel filmezel. A szöveg a felvétellel együtt indul.</string>
+    <string name="float_with">Indulás a felvétellel</string>
+    <string name="float_with_note">A szöveg elindul, amikor a másik app felvételbe kezd, és vele együtt meg is áll.</string>
+    <string name="remote">Bluetooth-távirányító, lábpedál vagy billentyűzet</string>
+    <string name="remote_note">A hangerőgomb vagy az Enter indítja és leállítja a felvételt. A Page Down vagy a szóköz indítja és megállítja a szöveget, a Page Up visszalép.</string>
 </resources>

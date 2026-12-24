@@ -111,4 +111,9 @@
     <string name="slower">Más lento</string>
     <string name="faster">Más rápido</string>
     <string name="resize">Cambiar el tamaño</string>
+    <string name="float_tip_with">Abre la app con la que grabas. El guion empieza cuando grabas allí.</string>
+    <string name="float_with">Empezar con la grabación</string>
+    <string name="float_with_note">El guion avanza cuando la otra app empieza a grabar y se detiene con ella.</string>
+    <string name="remote">Control remoto Bluetooth, pedal o teclado</string>
+    <string name="remote_note">Volumen o Enter inicia y termina una toma. Av Pág o Espacio inicia y pausa el guion, Re Pág vuelve atrás.</string>
 </resources>

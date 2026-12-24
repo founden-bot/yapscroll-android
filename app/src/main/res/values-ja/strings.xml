@@ -111,4 +111,9 @@
     <string name="slower">遅く</string>
     <string name="faster">速く</string>
     <string name="resize">大きさを変える</string>
+    <string name="float_tip_with">撮影に使うアプリを開いてください。録画を始めると台本も動き出します。</string>
+    <string name="float_with">録画と同時に開始</string>
+    <string name="float_with_note">ほかのアプリで録画が始まると台本が動き出し、録画が終わると止まります。</string>
+    <string name="remote">Bluetoothリモコン、フットペダル、キーボード</string>
+    <string name="remote_note">音量ボタンかEnterで撮影を開始・終了。Page Downかスペースで台本を動かす・止める、Page Upで戻ります。</string>
 </resources>

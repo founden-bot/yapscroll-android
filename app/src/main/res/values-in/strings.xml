@@ -111,4 +111,9 @@
     <string name="slower">Lebih lambat</string>
     <string name="faster">Lebih cepat</string>
     <string name="resize">Ubah ukuran</string>
+    <string name="float_tip_with">Buka aplikasi yang kamu pakai merekam. Naskah mulai saat kamu merekam di sana.</string>
+    <string name="float_with">Mulai bersama rekaman</string>
+    <string name="float_with_note">Naskah berjalan saat aplikasi lain mulai merekam, dan berhenti bersamanya.</string>
+    <string name="remote">Remote Bluetooth, pedal kaki, atau keyboard</string>
+    <string name="remote_note">Volume atau Enter memulai dan mengakhiri take. Page Down atau Spasi menjalankan dan menahan naskah, Page Up mundur.</string>
 </resources>

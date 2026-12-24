@@ -111,4 +111,9 @@
     <string name="slower">Langsommere</string>
     <string name="faster">Hurtigere</string>
     <string name="resize">Skift størrelse</string>
+    <string name="float_tip_with">Åbn den app, du filmer med. Teksten starter, når du optager der.</string>
+    <string name="float_with">Start med optagelsen</string>
+    <string name="float_with_note">Teksten ruller, når den anden app begynder at optage, og stopper sammen med den.</string>
+    <string name="remote">Bluetooth-fjernbetjening, fodpedal eller tastatur</string>
+    <string name="remote_note">Lydstyrke eller Enter starter og slutter en take. Page Down eller mellemrum starter teksten og sætter den på pause, Page Up går tilbage.</string>
 </resources>

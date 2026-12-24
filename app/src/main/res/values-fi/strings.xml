@@ -111,4 +111,9 @@
     <string name="slower">Hitaammin</string>
     <string name="faster">Nopeammin</string>
     <string name="resize">Muuta kokoa</string>
+    <string name="float_tip_with">Avaa sovellus, jolla kuvaat. Teksti käynnistyy, kun kuvaat siellä.</string>
+    <string name="float_with">Käynnistä kuvauksen mukana</string>
+    <string name="float_with_note">Teksti lähtee liikkeelle, kun toinen sovellus alkaa kuvata, ja pysähtyy sen mukana.</string>
+    <string name="remote">Bluetooth-kaukosäädin, jalkapoljin tai näppäimistö</string>
+    <string name="remote_note">Äänenvoimakkuus tai Enter aloittaa ja lopettaa oton. Page Down tai välilyönti käynnistää ja pysäyttää tekstin, Page Up siirtyy taaksepäin.</string>
 </resources>

@@ -111,4 +111,9 @@
     <string name="slower">Mai încet</string>
     <string name="faster">Mai repede</string>
     <string name="resize">Schimbă dimensiunea</string>
+    <string name="float_tip_with">Deschide aplicația cu care filmezi. Textul pornește odată cu filmarea.</string>
+    <string name="float_with">Pornește odată cu filmarea</string>
+    <string name="float_with_note">Textul merge când cealaltă aplicație începe să filmeze și se oprește odată cu ea.</string>
+    <string name="remote">Telecomandă Bluetooth, pedală sau tastatură</string>
+    <string name="remote_note">Volum sau Enter pornește și încheie o dublă. Page Down sau Spațiu pornește textul și îl pune pe pauză, Page Up merge înapoi.</string>
 </resources>

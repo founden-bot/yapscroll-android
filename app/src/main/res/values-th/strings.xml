@@ -111,4 +111,9 @@
     <string name="slower">ช้าลง</string>
     <string name="faster">เร็วขึ้น</string>
     <string name="resize">เปลี่ยนขนาด</string>
+    <string name="float_tip_with">เปิดแอปที่คุณใช้ถ่าย สคริปต์จะเริ่มเมื่อคุณกดบันทึกในแอปนั้น</string>
+    <string name="float_with">เริ่มพร้อมการบันทึก</string>
+    <string name="float_with_note">สคริปต์จะเลื่อนเมื่อแอปอื่นเริ่มบันทึก และหยุดพร้อมกัน</string>
+    <string name="remote">รีโมตบลูทูธ แป้นเหยียบ หรือคีย์บอร์ด</string>
+    <string name="remote_note">ปุ่มปรับเสียงหรือ Enter ใช้เริ่มและจบเทค ส่วน Page Down หรือ Space ใช้เลื่อนและหยุดสคริปต์ และ Page Up ใช้ย้อนกลับ</string>
 </resources>

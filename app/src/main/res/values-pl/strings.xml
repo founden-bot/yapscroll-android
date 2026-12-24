@@ -111,4 +111,9 @@
     <string name="slower">Wolniej</string>
     <string name="faster">Szybciej</string>
     <string name="resize">Zmień rozmiar</string>
+    <string name="float_tip_with">Otwórz aplikację, w której nagrywasz. Tekst ruszy razem z nagraniem.</string>
+    <string name="float_with">Start razem z nagraniem</string>
+    <string name="float_with_note">Tekst rusza, gdy inna aplikacja zaczyna nagrywać, i zatrzymuje się razem z nią.</string>
+    <string name="remote">Pilot Bluetooth, pedał nożny lub klawiatura</string>
+    <string name="remote_note">Głośność lub Enter zaczyna i kończy ujęcie. Page Down lub spacja uruchamia i wstrzymuje tekst, Page Up cofa.</string>
 </resources>

@@ -111,4 +111,9 @@
     <string name="slower">Sporije</string>
     <string name="faster">Brže</string>
     <string name="resize">Promijeni veličinu</string>
+    <string name="float_tip_with">Otvori aplikaciju kojom snimaš. Tekst kreće zajedno sa snimanjem.</string>
+    <string name="float_with">Pokreni zajedno sa snimanjem</string>
+    <string name="float_with_note">Tekst kreće kad druga aplikacija počne snimati i staje zajedno s njom.</string>
+    <string name="remote">Bluetooth daljinski, nožna pedala ili tipkovnica</string>
+    <string name="remote_note">Tipka za glasnoću ili Enter pokreće i završava snimku. Page Down ili razmaknica pokreće i zaustavlja tekst, Page Up vraća natrag.</string>
 </resources>

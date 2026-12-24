@@ -111,4 +111,9 @@
     <string name="slower">Moins vite</string>
     <string name="faster">Plus vite</string>
     <string name="resize">Changer la taille</string>
+    <string name="float_tip_with">Ouvrez l’app pour filmer. Le texte démarre quand vous y enregistrez.</string>
+    <string name="float_with">Démarrer avec l’enregistrement</string>
+    <string name="float_with_note">Le texte avance quand l’autre app commence à enregistrer, et s’arrête avec elle.</string>
+    <string name="remote">Télécommande Bluetooth, pédale ou clavier</string>
+    <string name="remote_note">Volume ou Entrée lance et termine une prise. Page suivante ou Espace lance le texte ou le met en pause, Page précédente revient en arrière.</string>
 </resources>

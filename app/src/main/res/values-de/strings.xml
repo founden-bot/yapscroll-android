@@ -111,4 +111,9 @@
     <string name="slower">Langsamer</string>
     <string name="faster">Schneller</string>
     <string name="resize">Größe ändern</string>
+    <string name="float_tip_with">Öffne die App, mit der du filmst. Das Skript startet mit der Aufnahme.</string>
+    <string name="float_with">Mit der Aufnahme starten</string>
+    <string name="float_with_note">Das Skript läuft los, wenn die andere App aufnimmt, und stoppt mit ihr.</string>
+    <string name="remote">Bluetooth-Fernbedienung, Fußpedal oder Tastatur</string>
+    <string name="remote_note">Lautstärketaste oder Enter startet und beendet einen Take. „Bild ab“ oder Leertaste startet das Skript und hält es an, „Bild auf“ geht zurück.</string>
 </resources>

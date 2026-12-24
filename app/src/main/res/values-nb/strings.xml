@@ -111,4 +111,9 @@
     <string name="slower">Saktere</string>
     <string name="faster">Raskere</string>
     <string name="resize">Endre størrelse</string>
+    <string name="float_tip_with">Åpne appen du filmer med. Manuset starter når du tar opp der.</string>
+    <string name="float_with">Start med opptaket</string>
+    <string name="float_with_note">Manuset ruller når den andre appen begynner å ta opp, og stopper sammen med den.</string>
+    <string name="remote">Bluetooth-fjernkontroll, fotpedal eller tastatur</string>
+    <string name="remote_note">Volum eller Enter starter og avslutter et opptak. Page Down eller mellomrom starter manuset og setter det på pause, Page Up går tilbake.</string>
 </resources>

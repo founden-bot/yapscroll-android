@@ -111,4 +111,9 @@
     <string name="slower">أبطأ</string>
     <string name="faster">أسرع</string>
     <string name="resize">تغيير الحجم</string>
+    <string name="float_tip_with">افتح التطبيق الذي تصوّر به. يبدأ النص عندما تسجّل هناك.</string>
+    <string name="float_with">البدء مع التسجيل</string>
+    <string name="float_with_note">يتحرك النص عندما يبدأ التطبيق الآخر التسجيل، ويتوقف معه.</string>
+    <string name="remote">ريموت بلوتوث أو دواسة قدم أو لوحة مفاتيح</string>
+    <string name="remote_note">زر الصوت أو Enter يبدأ اللقطة وينهيها. ومفتاح Page Down أو المسافة يشغّل النص ويوقفه مؤقتًا، وPage Up يعود إلى الخلف.</string>
 </resources>

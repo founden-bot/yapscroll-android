@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -57,11 +58,16 @@ class MainActivity : ComponentActivity() {
     /** What the prompter does with a remote's buttons, while it is on the screen. */
     var remote: ((Key) -> Unit)? = null
 
+    /** Someone goes from button to button with a keyboard's Tab key: Enter and Space press the one they are at, until the screen is touched. */
+    private var tabbed = false
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean { tabbed = false; return super.dispatchTouchEvent(event) }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_TAB) tabbed = true
         val act = remote?.takeIf { page is Page.Prompter && !event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed } ?: return super.dispatchKeyEvent(event)
         val key = Key.of(event.keyCode) ?: return super.dispatchKeyEvent(event)
-        // Enter and Space first go to a button that was chosen with a keyboard's Tab key.
-        if (event.keyCode in Key.CHOOSING && super.dispatchKeyEvent(event)) return true
+        if (tabbed && event.keyCode in Key.PRESSING) return super.dispatchKeyEvent(event)
         if (event.action == KeyEvent.ACTION_DOWN && (event.repeatCount == 0 || key.again)) act(key)
         return true
     }

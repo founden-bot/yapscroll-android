@@ -111,4 +111,9 @@
     <string name="slower">Pomalšie</string>
     <string name="faster">Rýchlejšie</string>
     <string name="resize">Zmeniť veľkosť</string>
+    <string name="float_tip_with">Otvorte aplikáciu, v ktorej natáčate. Text sa spustí s nahrávaním.</string>
+    <string name="float_with">Spustiť s nahrávaním</string>
+    <string name="float_with_note">Text sa rozbehne, keď iná aplikácia začne nahrávať, a zastaví sa s ňou.</string>
+    <string name="remote">Bluetooth ovládač, nožný pedál alebo klávesnica</string>
+    <string name="remote_note">Hlasitosť alebo Enter spustí a ukončí záber. Page Down alebo medzerník spustí a pozastaví text, Page Up ho vráti späť.</string>
 </resources>

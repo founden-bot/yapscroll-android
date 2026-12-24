@@ -111,4 +111,9 @@
     <string name="slower">Медленнее</string>
     <string name="faster">Быстрее</string>
     <string name="resize">Изменить размер</string>
+    <string name="float_tip_with">Откройте приложение, в котором снимаете. Текст запустится вместе с записью.</string>
+    <string name="float_with">Запуск вместе с записью</string>
+    <string name="float_with_note">Текст идёт, когда другое приложение начинает запись, и останавливается вместе с ней.</string>
+    <string name="remote">Bluetooth-пульт, педаль или клавиатура</string>
+    <string name="remote_note">Громкость или Enter начинает и завершает дубль. Page Down или пробел запускает текст и ставит на паузу, Page Up возвращает назад.</string>
 </resources>

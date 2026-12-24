@@ -111,4 +111,9 @@
     <string name="slower">Πιο αργά</string>
     <string name="faster">Πιο γρήγορα</string>
     <string name="resize">Αλλαγή μεγέθους</string>
+    <string name="float_tip_with">Άνοιξε την εφαρμογή με την οποία τραβάς. Το κείμενο ξεκινά με την εγγραφή.</string>
+    <string name="float_with">Έναρξη με την εγγραφή</string>
+    <string name="float_with_note">Το κείμενο ξεκινά όταν η άλλη εφαρμογή αρχίσει εγγραφή και σταματά μαζί της.</string>
+    <string name="remote">Τηλεχειριστήριο Bluetooth, πεντάλ ή πληκτρολόγιο</string>
+    <string name="remote_note">Με την ένταση ή το Enter ξεκινάς και τελειώνεις μια λήψη. Με το Page Down ή το κενό ξεκινάς και σταματάς το κείμενο, με το Page Up πας πίσω.</string>
 </resources>

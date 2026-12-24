@@ -111,4 +111,9 @@
     <string name="slower">Långsammare</string>
     <string name="faster">Snabbare</string>
     <string name="resize">Ändra storlek</string>
+    <string name="float_tip_with">Öppna appen du filmar med. Manuset startar när du spelar in där.</string>
+    <string name="float_with">Starta med inspelningen</string>
+    <string name="float_with_note">Manuset rullar när den andra appen börjar spela in och stannar när den slutar.</string>
+    <string name="remote">Bluetooth-fjärrkontroll, fotpedal eller tangentbord</string>
+    <string name="remote_note">Volym eller Enter startar och avslutar en tagning. Page Down eller mellanslag startar och pausar manuset, Page Up går tillbaka.</string>
 </resources>

@@ -111,4 +111,9 @@
     <string name="slower">調慢</string>
     <string name="faster">調快</string>
     <string name="resize">調整大小</string>
+    <string name="float_tip_with">開啟你用來拍攝的 App。在那裡開始錄影，講稿就會捲動。</string>
+    <string name="float_with">隨錄影一起開始</string>
+    <string name="float_with_note">其他 App 開始錄影時，講稿隨之捲動；錄影停止，講稿也停下。</string>
+    <string name="remote">藍牙遙控器、腳踏板或鍵盤</string>
+    <string name="remote_note">音量鍵或 Enter 鍵開始和結束錄影。Page Down 或空白鍵讓講稿捲動或暫停，Page Up 往回捲。</string>
 </resources>

@@ -111,4 +111,9 @@
     <string name="slower">느리게</string>
     <string name="faster">빠르게</string>
     <string name="resize">크기 바꾸기</string>
+    <string name="float_tip_with">촬영할 앱을 여세요. 거기서 녹화를 시작하면 대본도 움직입니다.</string>
+    <string name="float_with">녹화와 함께 시작</string>
+    <string name="float_with_note">다른 앱이 녹화를 시작하면 대본이 움직이고, 녹화가 끝나면 함께 멈춥니다.</string>
+    <string name="remote">블루투스 리모컨, 발 페달, 키보드</string>
+    <string name="remote_note">음량 버튼이나 Enter로 촬영을 시작하고 끝냅니다. Page Down이나 스페이스바로 대본을 움직이고 멈추며, Page Up으로 뒤로 갑니다.</string>
 </resources>

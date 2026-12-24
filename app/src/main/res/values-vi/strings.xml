@@ -111,4 +111,9 @@
     <string name="slower">Chậm hơn</string>
     <string name="faster">Nhanh hơn</string>
     <string name="resize">Đổi kích thước</string>
+    <string name="float_tip_with">Mở ứng dụng bạn dùng để quay. Kịch bản chạy khi bạn bấm quay ở đó.</string>
+    <string name="float_with">Chạy cùng lúc bấm quay</string>
+    <string name="float_with_note">Kịch bản chạy khi ứng dụng kia bắt đầu quay và dừng khi quay xong.</string>
+    <string name="remote">Điều khiển Bluetooth, bàn đạp chân hoặc bàn phím</string>
+    <string name="remote_note">Nút âm lượng hoặc Enter để bắt đầu và kết thúc lượt quay. Page Down hoặc phím cách để chạy và dừng kịch bản, Page Up để lùi lại.</string>
 </resources>

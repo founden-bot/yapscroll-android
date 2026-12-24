@@ -111,4 +111,9 @@
     <string name="slower">Mais devagar</string>
     <string name="faster">Mais rápido</string>
     <string name="resize">Mudar o tamanho</string>
+    <string name="float_tip_with">Abra o app com que você grava. O texto começa junto com a gravação.</string>
+    <string name="float_with">Começar com a gravação</string>
+    <string name="float_with_note">O texto anda quando o outro app começa a gravar e para junto com ele.</string>
+    <string name="remote">Controle Bluetooth, pedal ou teclado</string>
+    <string name="remote_note">Volume ou Enter inicia e termina uma tomada. Page Down ou Espaço inicia e pausa o texto, Page Up volta atrás.</string>
 </resources>

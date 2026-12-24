@@ -21,7 +21,7 @@ enum class Key(val again: Boolean, private vararg val codes: Int) {
     companion object {
         private val all = entries.flatMap { key -> key.codes.map { it to key } }.toMap()
         fun of(code: Int): Key? = all[code]
-        /** The keys that press a button chosen with a keyboard. */
-        val CHOOSING = setOf(KEYCODE_ENTER, KEYCODE_NUMPAD_ENTER, KEYCODE_DPAD_CENTER, KEYCODE_SPACE)
+        /** The keys that press the button a keyboard's Tab key is at. */
+        val PRESSING = setOf(KEYCODE_ENTER, KEYCODE_NUMPAD_ENTER, KEYCODE_DPAD_CENTER, KEYCODE_SPACE)
     }
 }
