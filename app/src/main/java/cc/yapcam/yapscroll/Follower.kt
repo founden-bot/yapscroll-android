@@ -41,9 +41,11 @@ class Follower(script: String) {
     init {
         val spoken = ArrayList<String>()
         val starts = ArrayList<Int>().apply { add(0) }
+        // A script says most of its words again and again: each is taken apart once.
+        val known = HashMap<String, List<String>>()
         ranges.forEachIndexed { index, range ->
             val start = spoken.size
-            spoken += expand(fold(script.substring(range)))
+            spoken += known.getOrPut(script.substring(range)) { expand(fold(script.substring(range))) }
             for (end in start + 1 until spoken.size) lexicalAt[end] = index
             starts += spoken.size
             lexicalAt[spoken.size] = index + 1
@@ -182,7 +184,7 @@ class Follower(script: String) {
             return out
         }
 
-        fun fold(word: String): String =
+        fun fold(word: String): String = if (word.all { it < '\u0080' }) word.lowercase(Locale.ROOT) else
             Normalizer.normalize(MARKS.replace(Normalizer.normalize(word, Normalizer.Form.NFKD), ""), Normalizer.Form.NFC).lowercase(Locale.ROOT).replace('’', '\'').let { if (UNSPACED.containsMatchIn(it)) simplified(it) else it }
 
         /** Speech is heard in simplified Chinese characters; a script in traditional ones is matched in the same. Set by the app: only Android knows the table. */
