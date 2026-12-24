@@ -248,7 +248,9 @@ class Walk {
         say("$words words, ${body.length} characters")
         find("edit").click()
         find("body", 30_000).click(); SystemClock.sleep(2000)
-        shell("input text quokka"); until("what is typed shows", 30) { "quokka" in find("body").text }; SystemClock.sleep(1000); shot("long-edit")
+        // One letter at a time, as a person types: a word sent in one go carries one time, and Android drops the keys of it that are more than ten seconds old when a slow phone gets to them.
+        for (n in 1..6) { shell("input text ${"quokka"[n - 1]}"); until("letter $n shows", 30) { "quokka".take(n) in find("body").text } }
+        SystemClock.sleep(1000); shot("long-edit")
         assertNotNull("the count of words", device.findObject(By.textContains(java.text.NumberFormat.getInstance().format(words))))
         away()
         until("what was typed is kept", 10) { library.current!!.body.let { "quokka" in it && it.length == body.length + 6 } }
