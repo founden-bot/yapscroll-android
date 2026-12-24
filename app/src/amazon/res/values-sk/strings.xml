@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Pre tento účet Amazon sa nenašiel nákup %s.</string>
+    <string name="unreachable">Amazon Appstore nie je dostupný. Skontrolujte pripojenie a skúste to znova.</string>
+    <string name="renews">Predplatné sa automaticky obnovuje za uvedenú cenu, kým ho nezrušíte vo svojom účte Amazon v časti Členstvá a predplatné. Doživotná verzia je jedna platba.</string>
+</resources>

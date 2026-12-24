@@ -243,7 +243,7 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
             Choice(stringResource(R.string.remote), stringResource(R.string.remote_note), tag = "remote")
             Column(Modifier.padding(vertical = 10.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(8.dp)) {
                 if (library.pro) {
-                    Choice(stringResource(R.string.pro_on, stringResource(R.string.pro_name)), stringResource(R.string.pro_manage), { activity.web("https://play.google.com/store/account/subscriptions?package=" + activity.packageName) })
+                    Choice(stringResource(R.string.pro_on, stringResource(R.string.pro_name)), stringResource(R.string.pro_manage), { activity.web(Store.SUBSCRIPTIONS) })
                 } else {
                     Choice(stringResource(R.string.get, stringResource(R.string.pro_name)), stringResource(R.string.some_left, library.freeLeft, Library.FREE_TAKES), { close(); activity.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }, "pro")
                     Choice(stringResource(R.string.restore), onClick = { shop.owned(ask = true) })
@@ -251,8 +251,8 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
                 shop.news?.let { Text(newsText(it), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 19.sp) }
             }
             Text(stringResource(R.string.stays), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 20.sp)
-            Choice(stringResource(R.string.rate, stringResource(R.string.app_name)), onClick = { runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + activity.packageName))) }.onFailure { activity.web(STORE + activity.packageName) } })
-            Choice(stringResource(R.string.share_app, stringResource(R.string.app_name)), onClick = { activity.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, STORE + activity.packageName), null)) })
+            Choice(stringResource(R.string.rate, stringResource(R.string.app_name)), onClick = { runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(Store.IN_APP))) }.onFailure { activity.web(Store.PAGE) } })
+            Choice(stringResource(R.string.share_app, stringResource(R.string.app_name)), onClick = { activity.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Store.PAGE), null)) })
             Choice(stringResource(R.string.contact), onClick = { activity.web("https://yapcam.cc/support") })
             Choice(stringResource(R.string.privacy), onClick = { activity.web("https://yapcam.cc/legal/privacy") })
             Choice(stringResource(R.string.terms), onClick = { activity.web("https://yapcam.cc/legal/terms") })
@@ -261,8 +261,6 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
         }
     }
 }
-
-private const val STORE = "https://play.google.com/store/apps/details?id="
 
 @Composable
 internal fun Label(name: String, value: String) = Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp)) { Text(name, Modifier.weight(1f)); Text(value, color = Quiet) }
@@ -275,7 +273,7 @@ private fun newsText(news: Shop.News) = when (news) {
     Shop.News.NOTHING_FOUND -> stringResource(R.string.nothing_found, stringResource(R.string.pro_name))
 }
 
-/** What Pro is and costs, in Google Play's own prices for this person. */
+/** What Pro is and costs, in the store's own prices for this person. */
 @Composable
 fun ProPage(activity: MainActivity, why: MainActivity.Why) {
     val library = Library.of(activity)
@@ -357,12 +355,12 @@ private fun per(p: Shop.Plan) = stringResource(if (p.period == Shop.Period.YEAR)
 @Composable
 private fun PlanCard(p: Shop.Plan, on: Boolean, choose: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
-    val monthly = if (p.period == Shop.Period.YEAR) NumberFormat.getCurrencyInstance(Locale.getDefault()).apply { currency = Currency.getInstance(p.currency); if ((currency?.defaultFractionDigits ?: 2) == 0) maximumFractionDigits = 0 }.format(p.micros / 12 / 1_000_000.0) else ""
+    val monthly = if (p.period == Shop.Period.YEAR && p.micros > 0) NumberFormat.getCurrencyInstance(Locale.getDefault()).apply { currency = Currency.getInstance(p.currency); if ((currency?.defaultFractionDigits ?: 2) == 0) maximumFractionDigits = 0 }.format(p.micros / 12 / 1_000_000.0) else ""
     Row(Modifier.fillMaxWidth().clip(shape).background(if (on) Color(0x33438CFF) else Card).border(if (on) 2.dp else 1.dp, if (on) Blue else Line, shape).clickable(role = Role.RadioButton, onClick = choose).testTag("plan-${p.period}").padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 10.dp)) {
             Text(stringResource(when (p.period) { Shop.Period.YEAR -> R.string.yearly; Shop.Period.MONTH -> R.string.monthly; else -> R.string.lifetime }), fontWeight = FontWeight.SemiBold)
             Text(when (p.period) {
-                Shop.Period.YEAR -> if (p.trialDays > 0) stringResource(R.string.free_then, lengthOf(p.trialDays), per(p)) else stringResource(R.string.month_billed_yearly, monthly)
+                Shop.Period.YEAR -> if (p.trialDays > 0) stringResource(R.string.free_then, lengthOf(p.trialDays), per(p)) else if (monthly.isNotEmpty()) stringResource(R.string.month_billed_yearly, monthly) else stringResource(R.string.any_time)
                 Shop.Period.MONTH -> stringResource(R.string.any_time)
                 else -> stringResource(R.string.for_good)
             }, color = Quiet, fontSize = 14.sp, lineHeight = 19.sp)

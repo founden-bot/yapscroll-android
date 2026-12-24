@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Tidak ada pembelian %s untuk akun Amazon ini.</string>
+    <string name="unreachable">Amazon Appstore tidak dapat dijangkau. Periksa koneksimu dan coba lagi.</string>
+    <string name="renews">Langganan diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkannya di akun Amazon pada Keanggotaan dan langganan. Seumur hidup adalah satu kali bayar.</string>
+</resources>

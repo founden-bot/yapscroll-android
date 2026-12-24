@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Nie znaleziono zakupu %s na tym koncie Amazon.</string>
+    <string name="unreachable">Nie można połączyć się z Amazon Appstore. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="renews">Subskrypcje odnawiają się automatycznie po podanej cenie, dopóki ich nie anulujesz na swoim koncie Amazon w sekcji Członkostwa i subskrypcje. Dożywotnio to jedna płatność.</string>
+</resources>

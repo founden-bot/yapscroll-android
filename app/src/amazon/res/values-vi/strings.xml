@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Không tìm thấy giao dịch mua %s cho tài khoản Amazon này.</string>
+    <string name="unreachable">Không kết nối được với Amazon Appstore. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="renews">Gói đăng ký tự động gia hạn theo giá hiển thị cho đến khi bạn hủy trong tài khoản Amazon, mục Tư cách thành viên và gói đăng ký. Trọn đời là một lần thanh toán.</string>
+</resources>

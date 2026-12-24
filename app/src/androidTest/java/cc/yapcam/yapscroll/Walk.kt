@@ -326,15 +326,15 @@ class Walk {
         } finally { device.setOrientationNatural(); device.unfreezeRotation() }
     }
 
-    /** The price page with plans as Google Play gives them. */
+    /** The price page with plans as the store gives them. */
     private fun plansShown() {
-        val y = Shop.Plan(Shop.Period.YEAR, "$29.99", 29_990_000, "USD", 7, null, null)
-        val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0, null, null)
-        val o = Shop.Plan(Shop.Period.ONCE, "$79.99", 79_990_000, "USD", 0, null, null)
+        val y = Shop.Plan(Shop.Period.YEAR, "$29.99", 29_990_000, "USD", 7)
+        val m = Shop.Plan(Shop.Period.MONTH, "$7.99", 7_990_000, "USD", 0)
+        val o = Shop.Plan(Shop.Period.ONCE, "$79.99", 79_990_000, "USD", 0)
         val a = activity()
         main { a.page = MainActivity.Page.Pro(MainActivity.Why.SETTINGS) }
         find("buy")
-        // This phone has no Google Play: its own answer, that there are no plans, comes first.
+        // This phone has no store: its own answer, that there are no plans, comes first.
         val began = SystemClock.elapsedRealtime()
         while (!main { Shop.of(context).unreachable } && SystemClock.elapsedRealtime() - began < 10_000) SystemClock.sleep(200)
         main { Shop.of(context).plans = listOf(y, m, o) }

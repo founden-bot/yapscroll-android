@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">ไม่พบการซื้อ %s ในบัญชี Amazon นี้</string>
+    <string name="unreachable">ติดต่อ Amazon Appstore ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="renews">การสมัครจะต่ออายุอัตโนมัติตามราคาที่แสดงจนกว่าคุณจะยกเลิกในบัญชี Amazon ที่การเป็นสมาชิกและการสมัครใช้บริการ แบบตลอดชีพจ่ายครั้งเดียว</string>
+</resources>

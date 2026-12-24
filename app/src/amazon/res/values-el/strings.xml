@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Δεν βρέθηκε αγορά %s για αυτόν τον λογαριασμό Amazon.</string>
+    <string name="unreachable">Δεν ήταν δυνατή η σύνδεση με το Amazon Appstore. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="renews">Οι συνδρομές ανανεώνονται αυτόματα στην τιμή που φαίνεται μέχρι να τις ακυρώσεις στον λογαριασμό σου στο Amazon, στις Συνδρομές. Το Για πάντα είναι μία πληρωμή.</string>
+</resources>

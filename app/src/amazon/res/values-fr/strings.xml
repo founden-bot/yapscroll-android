@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Aucun achat %s n’a été trouvé pour ce compte Amazon.</string>
+    <string name="unreachable">L’Amazon Appstore est injoignable. Vérifiez votre connexion et réessayez.</string>
+    <string name="renews">Les abonnements se renouvellent automatiquement au prix affiché jusqu’à leur résiliation dans votre compte Amazon, sous Abonnements. À vie est un paiement unique.</string>
+</resources>

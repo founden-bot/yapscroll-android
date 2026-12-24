@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Der blev ikke fundet noget køb af %s på denne Amazon-konto.</string>
+    <string name="unreachable">Amazon Appstore kunne ikke nås. Tjek forbindelsen, og prøv igen.</string>
+    <string name="renews">Abonnementer fornyes automatisk til den viste pris, indtil du opsiger dem på din Amazon-konto under Medlemskaber og abonnementer. Livstid er én betaling.</string>
+</resources>

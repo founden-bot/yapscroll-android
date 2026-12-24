@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">لم يتم العثور على عملية شراء %s لحساب Amazon هذا.</string>
+    <string name="unreachable">تعذر الوصول إلى Amazon Appstore. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="renews">تتجدد الاشتراكات تلقائيًا بالسعر المعروض حتى تلغيها في حسابك على Amazon ضمن العضويات والاشتراكات. مدى الحياة دفعة واحدة.</string>
+</resources>

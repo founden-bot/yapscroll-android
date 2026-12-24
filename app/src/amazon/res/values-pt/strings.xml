@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Nenhuma compra do %s foi encontrada nesta conta Amazon.</string>
+    <string name="unreachable">Não foi possível acessar a Amazon Appstore. Verifique sua conexão e tente de novo.</string>
+    <string name="renews">As assinaturas são renovadas automaticamente pelo preço mostrado até você cancelar na sua conta Amazon, em Assinaturas. Vitalício é um pagamento único.</string>
+</resources>

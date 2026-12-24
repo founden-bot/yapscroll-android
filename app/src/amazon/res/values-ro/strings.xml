@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Nu s-a găsit nicio achiziție %s pentru acest cont Amazon.</string>
+    <string name="unreachable">Amazon Appstore nu a putut fi contactat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="renews">Abonamentele se reînnoiesc automat la prețul afișat până le anulezi în contul tău Amazon, la Abonamente. Pe viață este o singură plată.</string>
+</resources>

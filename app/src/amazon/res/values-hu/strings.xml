@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Ehhez az Amazon-fiókhoz nem található %s vásárlás.</string>
+    <string name="unreachable">Az Amazon Appstore nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="renews">Az előfizetések a feltüntetett áron automatikusan megújulnak, amíg le nem mondod őket az Amazon-fiókodban a Tagságok és előfizetések résznél. Az örökös változat egyszeri fizetés.</string>
+</resources>

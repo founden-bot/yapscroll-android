@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Для цього облікового запису Amazon не знайдено покупки %s.</string>
+    <string name="unreachable">Не вдалося з’єднатися з Amazon Appstore. Перевірте з’єднання і спробуйте ще раз.</string>
+    <string name="renews">Підписки поновлюються автоматично за вказаною ціною, доки ви не скасуєте їх у своєму обліковому записі Amazon у розділі підписок. Назавжди це один платіж.</string>
+</resources>

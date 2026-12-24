@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">לא נמצאה רכישה של %s בחשבון Amazon הזה.</string>
+    <string name="unreachable">אין חיבור ל-Amazon Appstore. כדאי לבדוק את החיבור ולנסות שוב.</string>
+    <string name="renews">מינויים מתחדשים אוטומטית במחיר המוצג עד לביטול בחשבון Amazon שלך, תחת חברויות ומינויים. לכל החיים הוא תשלום אחד.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">找不到此 Amazon 帳戶的 %s 購買紀錄。</string>
+    <string name="unreachable">無法連線到 Amazon Appstore。請檢查網路連線後再試一次。</string>
+    <string name="renews">訂閱會依所示價格自動續訂，直到你在 Amazon 帳戶的「會員資格與訂閱」中取消。終身版只需付款一次。</string>
+</resources>

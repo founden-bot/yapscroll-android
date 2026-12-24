@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Tältä Amazon-tililtä ei löytynyt ostosta %s.</string>
+    <string name="unreachable">Amazon Appstoreen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="renews">Tilaukset uusiutuvat automaattisesti näytettyyn hintaan, kunnes perut ne Amazon-tililläsi kohdassa Jäsenyydet ja tilaukset. Elinikäinen on yksi maksu.</string>
+</resources>

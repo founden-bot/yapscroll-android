@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Za ovaj Amazon račun nije pronađena kupnja %s.</string>
+    <string name="unreachable">Amazon Appstore nije dostupan. Provjeri vezu i pokušaj ponovno.</string>
+    <string name="renews">Pretplate se automatski obnavljaju po prikazanoj cijeni dok ih ne otkažeš na svojem Amazon računu pod Članstva i pretplate. Doživotno je jedno plaćanje.</string>
+</resources>

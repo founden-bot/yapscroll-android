@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">이 Amazon 계정에서 %s 구매를 찾지 못했어요.</string>
+    <string name="unreachable">Amazon 앱스토어에 연결할 수 없어요. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="renews">구독은 Amazon 계정의 멤버십 및 구독에서 해지할 때까지 표시된 가격으로 자동 갱신돼요. 평생 이용은 한 번만 결제해요.</string>
+</resources>

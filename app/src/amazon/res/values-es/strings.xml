@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">No se encontró ninguna compra de %s en esta cuenta de Amazon.</string>
+    <string name="unreachable">No se pudo conectar con la Amazon Appstore. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="renews">Las suscripciones se renuevan automáticamente al precio indicado hasta que las canceles en tu cuenta de Amazon, en Suscripciones. De por vida es un pago único.</string>
+</resources>

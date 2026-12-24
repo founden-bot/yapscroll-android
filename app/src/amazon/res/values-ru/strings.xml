@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Для этого аккаунта Amazon покупка %s не найдена.</string>
+    <string name="unreachable">Не удалось связаться с Amazon Appstore. Проверьте соединение и попробуйте снова.</string>
+    <string name="renews">Подписки продлеваются автоматически по указанной цене, пока вы не отмените их в своём аккаунте Amazon в разделе подписок. Навсегда это один платёж.</string>
+</resources>

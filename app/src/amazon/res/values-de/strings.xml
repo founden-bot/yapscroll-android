@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Für dieses Amazon-Konto wurde kein Kauf von %s gefunden.</string>
+    <string name="unreachable">Der Amazon Appstore ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="renews">Abos verlängern sich automatisch zum angezeigten Preis, bis du sie in deinem Amazon-Konto unter „Mitgliedschaften und Abonnements“ kündigst. Lebenslang ist eine einmalige Zahlung.</string>
+</resources>

@@ -56,7 +56,7 @@ class Line:
 
 
 def side_by_side(pass_: str, work, items):
-    """work(line, item) for each, on four connections; the first refusal ends it all."""
+    """work(line, item) for each, on eight connections; the first refusal ends it all."""
     todo, bad = queue.Queue(), []
     for i in items: todo.put(i)
     def run():
@@ -66,7 +66,7 @@ def side_by_side(pass_: str, work, items):
             except queue.Empty: return
             try: work(line, i)
             except Exception as e: bad.append(e)
-    many = [threading.Thread(target=run) for _ in range(4)]
+    many = [threading.Thread(target=run) for _ in range(8)]
     for t in many: t.start()
     for t in many: t.join()
     if bad: raise bad[0]

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">No %s purchase was found for this Amazon account.</string>
+    <string name="unreachable">The Amazon Appstore could not be reached. Check your connection and try again.</string>
+    <string name="renews">Subscriptions renew automatically at the price shown until you cancel, in your Amazon account under Memberships and subscriptions. Lifetime is a single payment.</string>
+</resources>

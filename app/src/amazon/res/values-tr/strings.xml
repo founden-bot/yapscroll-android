@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Bu Amazon hesabında %s satın alımı bulunamadı.</string>
+    <string name="unreachable">Amazon Appstore’a ulaşılamadı. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="renews">Abonelikler, Amazon hesabındaki Üyelikler ve abonelikler bölümünden iptal edene kadar gösterilen fiyattan otomatik yenilenir. Ömür boyu tek ödemedir.</string>
+</resources>

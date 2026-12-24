@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Er is geen aankoop van %s gevonden voor dit Amazon-account.</string>
+    <string name="unreachable">De Amazon Appstore is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="renews">Abonnementen worden automatisch verlengd voor de getoonde prijs, tot je opzegt in je Amazon-account bij Lidmaatschappen en abonnementen. Levenslang is één betaling.</string>
+</resources>

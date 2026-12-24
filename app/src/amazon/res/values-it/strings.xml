@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">Nessun acquisto di %s trovato per questo account Amazon.</string>
+    <string name="unreachable">Impossibile raggiungere Amazon Appstore. Controlla la connessione e riprova.</string>
+    <string name="renews">Gli abbonamenti si rinnovano automaticamente al prezzo indicato finché non li annulli nel tuo account Amazon, in Iscrizioni e abbonamenti. A vita è un pagamento unico.</string>
+</resources>

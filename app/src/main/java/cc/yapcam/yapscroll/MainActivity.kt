@@ -23,8 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.lifecycleScope
-import com.android.installreferrer.api.InstallReferrerClient
-import com.android.installreferrer.api.InstallReferrerStateListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -48,7 +46,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Follower.simplified = simplify
         enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0))
-        if (savedInstanceState == null) { if (Library.of(this).fresh && ScriptLink.idOf(intent.data ?: Uri.EMPTY) == null) fromInstall(); take(intent) }
+        if (savedInstanceState == null) { if (Library.of(this).fresh && ScriptLink.idOf(intent.data ?: Uri.EMPTY) == null) Store.scriptOfInstall(this) { id -> if (!isFinishing && !isDestroyed) openLink(id, asked = false) }; take(intent) }
         setContent {
             YapTheme {
                 Box(Modifier.fillMaxSize().background(Ground).semantics { testTagsAsResourceId = true }) {
@@ -136,21 +134,6 @@ class MainActivity : ComponentActivity() {
             opening = null
             if (read != null) show(Script(id = own, title = read.title.ifEmpty { read.text.lineSequence().first().take(48) }, body = read.text))
             else if (asked) Toast.makeText(this@MainActivity, R.string.link_lost, Toast.LENGTH_LONG).show()
-        }
-    }
-
-    /** Whoever came to Google Play from their script on yapcam.cc finds it here at the first start: Google Play passes its id on. */
-    private fun fromInstall() {
-        val play = InstallReferrerClient.newBuilder(this).build()
-        runCatching {
-            play.startConnection(object : InstallReferrerStateListener {
-                override fun onInstallReferrerSetupFinished(code: Int) {
-                    val id = if (code == InstallReferrerClient.InstallReferrerResponse.OK) runCatching { ScriptLink.idIn(play.installReferrer.installReferrer) }.getOrNull() else null
-                    runCatching { play.endConnection() }
-                    if (id != null && !isFinishing && !isDestroyed) openLink(id, asked = false)
-                }
-                override fun onInstallReferrerServiceDisconnected() {}
-            })
         }
     }
 

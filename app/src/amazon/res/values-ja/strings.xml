@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nothing_found">このAmazonアカウントでは%sの購入が見つかりませんでした。</string>
+    <string name="unreachable">Amazonアプリストアに接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="renews">定期購入は、Amazonアカウントの「メンバーシップおよび購読」で解約するまで、表示の価格で自動的に更新されます。買い切りは1回のお支払いです。</string>
+</resources>
