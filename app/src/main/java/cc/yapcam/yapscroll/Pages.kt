@@ -38,6 +38,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -67,6 +70,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -148,14 +152,14 @@ fun Opening(giveUp: () -> Unit) {
 @Composable
 fun EditPage(activity: MainActivity, script: Script?) {
     val library = Library.of(activity)
-    var title by remember { mutableStateOf(script?.title ?: "") }
-    var body by remember { mutableStateOf(script?.body ?: "") }
+    val title = remember { TextFieldState(script?.title ?: "") }
+    val body = remember { TextFieldState(script?.body ?: "", TextRange.Zero) }
     /** This script as the library has it: one that was only just begun, or shared to the app, is not there yet. */
     var kept by remember { mutableStateOf(script?.takeIf { s -> library.scripts.any { it.id == s.id } }) }
     fun keep() {
-        val text = body.trim()
+        val text = body.text.trim().toString()
         if (text.isEmpty()) return
-        val name = title.trim().ifEmpty { text.lineSequence().first().take(48) }
+        val name = title.text.trim().toString().ifEmpty { text.lineSequence().first().take(48) }
         if (kept?.let { it.title == name && it.body == text } == true) return
         kept = (kept ?: script ?: Script(title = "", body = "")).copy(title = name, body = text, edited = System.currentTimeMillis()).also(library::put)
     }
@@ -171,17 +175,29 @@ fun EditPage(activity: MainActivity, script: Script?) {
         Head(stringResource(if (script == null) R.string.new_script else R.string.edit), ::leave) {
             Box(Modifier.clip(RoundedCornerShape(20.dp)).background(Blue).clickable(role = Role.Button) { leave() }.testTag("done").padding(horizontal = 18.dp, vertical = 10.dp)) { Text(stringResource(R.string.done), color = Color(0xFF00102B), fontWeight = FontWeight.SemiBold) }
         }
-        Field(title, { title = it }, stringResource(R.string.title), Modifier.fillMaxWidth().testTag("title"), TextStyle(Color.White, 20.sp, FontWeight.SemiBold, lineHeight = 26.sp), one = true)
-        Field(body, { body = it.take(ScriptFile.LONGEST) }, stringResource(R.string.paste), Modifier.fillMaxWidth().weight(1f).testTag("body"), TextStyle(Color.White, 18.sp, lineHeight = 27.sp), one = false)
-        Text(countOf(body, library.options.wpm), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 18.sp)
+        Field(title, stringResource(R.string.title), Modifier.fillMaxWidth().testTag("title"), TextStyle(Color.White, 20.sp, FontWeight.SemiBold, lineHeight = 26.sp), one = true)
+        Field(body, stringResource(R.string.paste), Modifier.fillMaxWidth().weight(1f).testTag("body"), TextStyle(Color.White, 18.sp, lineHeight = 27.sp), one = false)
+        Count(body, library.options.wpm)
     }
 }
 
+/** By itself, so a letter typed draws this line again and not the page. */
 @Composable
-private fun Field(value: String, change: (String) -> Unit, hint: String, modifier: Modifier, style: TextStyle, one: Boolean) {
-    BasicTextField(value, change, modifier.padding(8.dp), textStyle = style, singleLine = one, cursorBrush = SolidColor(Blue), keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)) { inner ->
-        Box { if (value.isEmpty()) Text(hint, color = Quiet, style = style.copy(color = Quiet)); inner() }
-    }
+private fun Count(body: TextFieldState, wpm: Int) {
+    val text by remember(body) { derivedStateOf { body.text.toString() } }
+    Text(countOf(text, wpm), Modifier.padding(8.dp), color = Quiet, fontSize = 14.sp, lineHeight = 18.sp)
+}
+
+/** The field holds its text itself. One that gets its text back from the page after every letter loses and doubles letters in a long script on a slow phone. */
+@Composable
+private fun Field(state: TextFieldState, hint: String, modifier: Modifier, style: TextStyle, one: Boolean) {
+    BasicTextField(
+        state, modifier.padding(8.dp),
+        inputTransformation = { if (length > ScriptFile.LONGEST) replace(ScriptFile.LONGEST, length, "") },
+        textStyle = style, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        lineLimits = if (one) TextFieldLineLimits.SingleLine else TextFieldLineLimits.Default, cursorBrush = SolidColor(Blue),
+        decorator = { inner -> Box { if (state.text.isEmpty()) Text(hint, color = Quiet, style = style.copy(color = Quiet)); inner() } },
+    )
 }
 
 @Composable
