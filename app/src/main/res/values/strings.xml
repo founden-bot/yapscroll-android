@@ -113,4 +113,9 @@
     <string name="slower">Slower</string>
     <string name="faster">Faster</string>
     <string name="resize">Change the size</string>
+    <string name="float_tip_with">Open the app you film with. The script starts when you record there.</string>
+    <string name="float_with">Start with the recording</string>
+    <string name="float_with_note">The script runs when the other app starts to record, and stops with it.</string>
+    <string name="remote">Bluetooth remote, foot pedal or keyboard</string>
+    <string name="remote_note">Volume or Enter starts and ends a take. Page Down or Space starts and holds the script, Page Up goes back.</string>
 </resources>

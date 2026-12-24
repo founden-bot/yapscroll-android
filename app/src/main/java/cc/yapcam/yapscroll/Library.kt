@@ -20,6 +20,8 @@ data class Options(
     val front: Boolean = true, val countdown: Boolean = true, val open: String? = null,
     /** The window over other apps: its text size, how much shows through it in percent, and the size it was pulled to in dp (0: its own). */
     val floatSize: Int = 21, val floatSee: Int = 15, val floatWide: Int = 0, val floatHigh: Int = 0,
+    /** Whether that window's script starts and stops with the recording of the app under it. */
+    val floatWith: Boolean = true,
 )
 
 /** Everything the app keeps, in one file on this phone. Nothing here leaves it. */
@@ -48,7 +50,7 @@ class Library private constructor(private val context: Context) {
                 val d = Options()
                 options = Options(o.optBoolean("voice", d.voice), o.optInt("wpm", d.wpm), o.optInt("textSize", d.textSize), o.optBoolean("mirror", d.mirror), o.optBoolean("camera", d.camera),
                     o.optBoolean("front", d.front), o.optBoolean("countdown", d.countdown), o.optString("open").ifEmpty { null },
-                    o.optInt("floatSize", d.floatSize), o.optInt("floatSee", d.floatSee), o.optInt("floatWide"), o.optInt("floatHigh"))
+                    o.optInt("floatSize", d.floatSize), o.optInt("floatSee", d.floatSee), o.optInt("floatWide"), o.optInt("floatHigh"), o.optBoolean("floatWith", d.floatWith))
             }
             pro = saved.optBoolean("pro"); takes = saved.optInt("takes"); floats = saved.optInt("floats"); week = saved.optString("week")
             finishedTakes = saved.optInt("finishedTakes"); offered = saved.optBoolean("offered")
@@ -97,7 +99,7 @@ class Library private constructor(private val context: Context) {
     private fun save() {
         val out = JSONObject()
             .put("scripts", JSONArray(scripts.map { JSONObject().put("id", it.id).put("title", it.title).put("body", it.body).put("edited", it.edited).put("language", it.language ?: "") }))
-            .put("options", options.run { JSONObject().put("voice", voice).put("wpm", wpm).put("textSize", textSize).put("mirror", mirror).put("camera", camera).put("front", front).put("countdown", countdown).put("open", open ?: "").put("floatSize", floatSize).put("floatSee", floatSee).put("floatWide", floatWide).put("floatHigh", floatHigh) })
+            .put("options", options.run { JSONObject().put("voice", voice).put("wpm", wpm).put("textSize", textSize).put("mirror", mirror).put("camera", camera).put("front", front).put("countdown", countdown).put("open", open ?: "").put("floatSize", floatSize).put("floatSee", floatSee).put("floatWide", floatWide).put("floatHigh", floatHigh).put("floatWith", floatWith) })
             .put("pro", pro).put("takes", takes).put("floats", floats).put("week", week).put("finishedTakes", finishedTakes).put("offered", offered)
         val next = File(context.filesDir, "library.next")
         next.writeText(out.toString())

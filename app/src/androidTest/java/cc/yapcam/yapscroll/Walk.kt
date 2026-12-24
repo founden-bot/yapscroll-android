@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
+import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
@@ -362,30 +363,109 @@ class Walk {
 
     private fun front(app: String) = shell("dumpsys activity activities").lineSequence().firstOrNull { "ResumedActivity" in it }.orEmpty().contains("$app/")
 
-    /** The phone's own camera app films with sound while the script runs over it. */
-    @Test fun theCameraAppKeepsItsSoundUnderTheWindow() {
+    /** The script floats over the phone's own camera app, which is given all it asks for. What comes back presses its button. */
+    private fun overTheCamera(title: String): () -> Unit {
         shell("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
         // Asked by the shell: an app itself does not see which others are there. Every phone image of these tests has a camera app.
         val answer = shell("cmd package resolve-activity --brief -a android.media.action.VIDEO_CAMERA")
         val camera = answer.lineSequence().map { it.trim() }.lastOrNull { "/" in it }?.substringBefore("/") ?: error("no camera app on this phone: $answer")
         for (p in listOf("CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_MEDIA_VIDEO", "READ_MEDIA_IMAGES")) shell("pm grant $camera android.permission.$p")
-        script("Over the camera", (1..200).joinToString(" ") { "word$it" })
+        script(title, (1..200).joinToString(" ") { "word$it" })
         find("float").click(); find("float-play")
         say(shell("am start -a android.media.action.VIDEO_CAMERA").trim()); SystemClock.sleep(6000); shot("camera-app")
         // Its welcome page has a button that can lie half under the phone's own bar.
         repeat(3) { device.findObject(By.res("$camera:id/confirm_button"))?.visibleBounds?.let { device.click(it.centerX(), it.top + 4) }; SystemClock.sleep(700) }
+        return {
+            val shutter = device.findObject(By.res("$camera:id/shutter_button")) ?: run { shot("no-shutter"); error("$camera has no button this test knows") }
+            shutter.visibleBounds.let { device.click(it.centerX(), it.top + 8) }
+        }
+    }
+
+    private fun microphones() = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
+
+    /** The phone's own camera app films with sound while the script runs over it. */
+    @Test fun theCameraAppKeepsItsSoundUnderTheWindow() {
+        val shutter = overTheCamera("Over the camera")
         find("float-play").click(); SystemClock.sleep(4000)
-        val shutter = device.findObject(By.res("$camera:id/shutter_button")) ?: run { shot("no-shutter"); error("$camera has no button this test knows") }
         val from = float().reader.place
-        shutter.visibleBounds.let { device.click(it.centerX(), it.top + 8) }; SystemClock.sleep(4000)
-        val now = context.getSystemService(android.media.AudioManager::class.java).activeRecordingConfigurations.map { it.clientAudioSource to it.isClientSilenced }
+        shutter(); SystemClock.sleep(4000)
+        val now = microphones()
         SystemClock.sleep(3000); shot("camera-app-films")
         val to = float().reader.place
-        say("over $camera: word ${from.toInt()} to ${to.toInt()}; microphones $now")
-        device.findObject(By.res("$camera:id/shutter_button"))?.click()
+        say("over the camera app: word ${from.toInt()} to ${to.toInt()}; microphones $now")
+        shutter()
         assertTrue("the text ran from $from to $to", to - from > 8)
         assertTrue("the camera app does not film", now.isNotEmpty())
         assertTrue("a microphone is silenced: $now", now.none { it.second })
+    }
+
+    /** Nobody touches the window: the script starts when the camera app begins to film, stands when it stops, and goes on with the next take. */
+    @Test fun theScriptStartsAndStopsWithTheCameraApp() {
+        val shutter = overTheCamera("With the camera")
+        assertTrue("it starts before anything is filmed, microphones ${microphones()}", !float().reader.running && float().reader.place == 0f)
+        find("float-tip"); shot("with-before")
+        fun until(runs: Boolean) { val began = SystemClock.elapsedRealtime(); while (float().reader.running != runs) { if (SystemClock.elapsedRealtime() - began > 8000) { shot("with-not-$runs"); error("running is not $runs after 8 s, microphones ${microphones()}") }; SystemClock.sleep(50) }; say("running $runs after ${SystemClock.elapsedRealtime() - began} ms, microphones ${microphones()}") }
+        shutter(); until(true); SystemClock.sleep(6000); shot("with-films")
+        val first = float().reader.place
+        shutter(); until(false); SystemClock.sleep(1500)
+        val stands = float().reader.place
+        SystemClock.sleep(1500)
+        assertTrue("6 seconds of filming led to $first", first > 8)
+        assertEquals("it stands", stands, float().reader.place)
+        shutter(); until(true); SystemClock.sleep(6500)
+        assertTrue("the next take goes on from $stands to ${float().reader.place}", float().reader.place > stands + 8)
+        // Held by hand while the camera still films: that is the reader's word.
+        val held = float().reader.place; find("float-play").click(); SystemClock.sleep(1500)
+        assertTrue("it does not hold", !float().reader.running); assertTrue("held after 5 seconds, it stays where it was", float().reader.place >= held - 1)
+        shutter(); SystemClock.sleep(2500)
+        // Held at once: whoever did not want it to start finds the script where it was.
+        val before = float().reader.place
+        shutter(); until(true); SystemClock.sleep(1200); find("float-play").click(); SystemClock.sleep(800)
+        assertEquals("a start nobody wanted is taken back", before.toInt(), float().reader.place.toInt())
+        shutter(); SystemClock.sleep(2500)
+        find("float-settings").click(); find("float-size"); shot("with-switch")
+        main { library.change { it.copy(floatWith = false) } }; find("float-settings").click()
+        val off = float().reader.place
+        shutter(); SystemClock.sleep(3500); val films = microphones(); shutter()
+        assertTrue("the camera app does not film", films.isNotEmpty())
+        assertEquals("switched off, it waits for a press", off, float().reader.place)
+    }
+
+    /** Clickers, pedals, shutter remotes and keyboards send keys; the first one after a touch counts too. */
+    @Test fun aRemoteAndTheVolumeButtonWorkTheApp() {
+        script("With a remote", (1..300).joinToString(" ") { "word$it" })
+        main { library.change { it.copy(voice = false, wpm = 200, countdown = false) }; library.markOffered() }
+        fun key(code: Int) { device.pressKeyCode(code); SystemClock.sleep(400) }
+        fun runs(what: String, yes: Boolean) = assertEquals(what, yes, reader().running)
+        find("settings").click(); find("remote"); shot("remote-settings"); device.pressBack(); find("record")
+        SystemClock.sleep(600)
+        key(KeyEvent.KEYCODE_PAGE_DOWN); runs("a pedal's first press", true)
+        SystemClock.sleep(8000); shot("remote-reads")
+        key(KeyEvent.KEYCODE_PAGE_DOWN); runs("and its second", false)
+        val at = reader().place
+        key(KeyEvent.KEYCODE_PAGE_UP); SystemClock.sleep(500)
+        val back = reader().place
+        say("back from word ${at.toInt()} to ${back.toInt()}"); assertTrue("back from $at to $back", back < at - 3)
+        key(KeyEvent.KEYCODE_SPACE); runs("space", true); key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE); runs("a headset", false)
+        key(KeyEvent.KEYCODE_DPAD_UP); key(KeyEvent.KEYCODE_DPAD_DOWN); key(KeyEvent.KEYCODE_DPAD_DOWN)
+        assertEquals("faster once, slower twice", 190, main { library.options.wpm })
+        key(KeyEvent.KEYCODE_M); assertTrue("mirrored", main { library.options.mirror }); key(KeyEvent.KEYCODE_M)
+        key(KeyEvent.KEYCODE_R); assertEquals("over again", 0f, reader().place)
+
+        val before = videos()
+        key(KeyEvent.KEYCODE_VOLUME_UP); find("timer", 20_000); SystemClock.sleep(3500)
+        runs("the take", true)
+        key(KeyEvent.KEYCODE_PAGE_DOWN); runs("held in the take", false); key(KeyEvent.KEYCODE_PAGE_DOWN); runs("and on", true)
+        key(KeyEvent.KEYCODE_VOLUME_UP); find("saved"); shot("remote-take")
+        assertEquals("one new video", before.size + 1, videos().size)
+        key(KeyEvent.KEYCODE_ENTER); find("timer", 20_000); SystemClock.sleep(2500); key(KeyEvent.KEYCODE_ENTER); find("saved")
+        assertEquals("and one more", before.size + 2, videos().size)
+
+        // A keyboard's Tab key still chooses a button, and Enter then presses it.
+        repeat(12) { if (device.findObject(By.res("scripts"))?.isFocused != true) key(KeyEvent.KEYCODE_TAB) }
+        assertTrue("Tab does not reach the scripts", find("scripts").isFocused)
+        key(KeyEvent.KEYCODE_ENTER); find("list")
+        find("back").click(); find("record")
     }
 
     companion object {

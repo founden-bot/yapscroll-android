@@ -3,6 +3,7 @@ package cc.yapcam.yapscroll
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -51,6 +52,18 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** What the prompter does with a remote's buttons, while it is on the screen. */
+    var remote: ((Key) -> Unit)? = null
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val act = remote?.takeIf { page is Page.Prompter && !event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed } ?: return super.dispatchKeyEvent(event)
+        val key = Key.of(event.keyCode) ?: return super.dispatchKeyEvent(event)
+        // Enter and Space first go to a button that was chosen with a keyboard's Tab key.
+        if (event.keyCode in Key.CHOOSING && super.dispatchKeyEvent(event)) return true
+        if (event.action == KeyEvent.ACTION_DOWN && (event.repeatCount == 0 || key.again)) act(key)
+        return true
     }
 
     override fun onResume() { super.onResume(); Shop.of(this).open() }

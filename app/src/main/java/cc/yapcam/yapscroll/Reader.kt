@@ -122,12 +122,14 @@ class Reader(val script: Script) : Listener.Events {
         follower.seek(to)
         place = follower.position.toFloat()
         ended = false
-        placedByHand = false
     }
 
-    /** The reader dragged the script to where they want to begin. */
-    var placedByHand = false
+    /** Where a take begins: at the first word, or where the reader put the script while it stood still. */
+    var beginning = 0
         private set
+    private fun put(at: Int) { seek(at); if (!running) beginning = at }
+
+    fun top() = put(0)
 
     fun drag(by: Float) {
         val layout = layout ?: return
@@ -140,8 +142,15 @@ class Reader(val script: Script) : Listener.Events {
         val layout = layout ?: return
         held = false
         val from = layout.getLineStart(layout.getLineForVertical(scroll.value.toInt()))
-        seek(follower.ranges.indexOfFirst { it.last >= from }.let { if (it < 0) max(0, words - 1) else it })
-        placedByHand = true
+        put(follower.ranges.indexOfFirst { it.last >= from }.let { if (it < 0) max(0, words - 1) else it })
+    }
+
+    /** Back by some lines, for the button of a remote: what was missed is read once more. While it goes on, it goes on from there. */
+    fun back(lines: Int) {
+        val layout = layout ?: return
+        val line = layout.getLineForOffset(charAt(place).coerceIn(0, text.length))
+        val from = layout.getLineStart(max(0, line - lines))
+        put(follower.ranges.indexOfFirst { it.last >= from }.coerceAtLeast(0))
     }
 
     /** @param ear null for a fixed speed; otherwise the folder of the language's speech files, or none yet. */

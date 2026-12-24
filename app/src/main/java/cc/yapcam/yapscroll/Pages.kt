@@ -198,6 +198,7 @@ fun SettingsSheet(activity: MainActivity, script: Script?, language: String?, cl
             Choice(stringResource(R.string.show_camera), stringResource(R.string.show_camera_note), tag = "camera") { Switch(o.camera, { v -> library.change { it.copy(camera = v) } }) }
             Choice(stringResource(R.string.countdown)) { Switch(o.countdown, { v -> library.change { it.copy(countdown = v) } }) }
             Choice(stringResource(R.string.mirror)) { Switch(o.mirror, { v -> library.change { it.copy(mirror = v) } }) }
+            Choice(stringResource(R.string.remote), stringResource(R.string.remote_note), tag = "remote")
             Column(Modifier.padding(vertical = 10.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(8.dp)) {
                 if (library.pro) {
                     Choice(stringResource(R.string.pro_on, stringResource(R.string.pro_name)), stringResource(R.string.pro_manage), { activity.web("https://play.google.com/store/account/subscriptions?package=" + activity.packageName) })

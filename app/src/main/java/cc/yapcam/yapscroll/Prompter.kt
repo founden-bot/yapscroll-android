@@ -62,6 +62,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +73,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -247,8 +251,8 @@ fun Prompter(activity: MainActivity) {
         if (options.voice && !library.mayFollow) { activity.page = MainActivity.Page.Pro(MainActivity.Why.USED); return }
         if (!options.camera) library.change { it.copy(camera = true) }
         reader.stop()
-        // Someone who dragged the script to a line records from there; everyone else from the start.
-        if (!reader.placedByHand) reader.seek(0)
+        // Someone who put the script at a line records from there, every time; everyone else from the start.
+        reader.seek(reader.beginning)
         count = scope.launch { if (options.countdown) for (n in 3 downTo 1) { counting = n; delay(1000) }; record() }
     }
 
@@ -267,7 +271,7 @@ fun Prompter(activity: MainActivity) {
     fun pressFloat() {
         val now = script ?: return
         reader.stop()
-        val from = if (reader.placedByHand) reader.place.toInt() else 0
+        val from = reader.beginning
         when {
             !library.mayFloat -> activity.page = MainActivity.Page.Pro(MainActivity.Why.FLOATS_USED)
             !Floating.allowed(context) -> askFloat = { askFloat = null; Floating.ask(activity, now, from) }
@@ -276,6 +280,25 @@ fun Prompter(activity: MainActivity) {
     }
 
     fun stopRecording() { count?.cancel(); counting = 0; recording?.stop() }
+
+    /** The buttons of a remote, a pedal or a keyboard. A take that follows the voice needs no holding: it waits by itself. */
+    fun press(key: Key) {
+        val filming = recording != null || counting > 0
+        when (key) {
+            Key.RECORD -> if (filming) stopRecording() else pressRecord()
+            Key.GO -> if (!filming) { if (!script?.body.isNullOrBlank()) pressRead() } else if (recording != null && !options.voice) { if (reader.running) reader.stop() else reader.start(null) }
+            Key.BACK -> reader.back(BACK_LINES)
+            Key.TOP -> reader.top()
+            Key.FASTER, Key.SLOWER -> library.change { it.copy(wpm = (it.wpm + if (key == Key.FASTER) 10 else -10).coerceIn(60, 260)) }
+            Key.LARGER, Key.SMALLER -> library.change { it.copy(textSize = (it.textSize + if (key == Key.LARGER) 2 else -2).coerceIn(18, 72)) }
+            Key.MIRROR -> library.change { it.copy(mirror = !it.mirror) }
+        }
+    }
+    SideEffect { activity.remote = ::press }
+    DisposableEffect(Unit) { onDispose { activity.remote = null } }
+    // Without something chosen on the screen, Android takes the first key after a touch for choosing it, and a pedal's first press would be lost.
+    val keys = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { keys.requestFocus() } }
 
     LaunchedEffect(reader.ended) { if (reader.ended && recording == null) { delay(900); finishRead() } }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { count?.cancel(); counting = 0; recording?.stop(); reader.stop() }
@@ -286,7 +309,7 @@ fun Prompter(activity: MainActivity) {
         onDispose { }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().focusRequester(keys).focusTarget()) {
         val wide = maxWidth > maxHeight
         val showCamera = camera && options.camera
         if (showCamera) {
@@ -349,6 +372,9 @@ fun Prompter(activity: MainActivity) {
     }
     if (settings) SettingsSheet(activity, script, language) { settings = false }
 }
+
+/** How far one press of "back" goes, as on yapcam.cc. */
+private const val BACK_LINES = 2
 
 private enum class Lens { LEFT, RIGHT }
 

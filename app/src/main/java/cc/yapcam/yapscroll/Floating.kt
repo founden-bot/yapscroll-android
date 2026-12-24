@@ -8,6 +8,9 @@ import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.hardware.display.DisplayManager
+import android.media.AudioManager
+import android.media.AudioRecordingConfiguration
+import android.media.MediaRecorder.AudioSource
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -84,7 +87,8 @@ import kotlin.math.roundToInt
 
 /**
  * The script in a small window over whatever app the person films in. The clock alone moves it: Android gives the
- * microphone to the app that records, and taking it would leave that video without sound. No service keeps it alive:
+ * microphone to the app that records, and taking it would leave that video without sound. Android does tell when an app
+ * begins to record sound and when it stops, never which app or what is said: the script starts and stops with it. No service keeps it alive:
  * Android holds on to an app whose window is on the screen, and says in its own notification that the window is there.
  */
 class Floating private constructor(app: Context, script: Script, from: Int) : LifecycleOwner, SavedStateRegistryOwner {
@@ -181,6 +185,32 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
 
     private fun move() { runCatching { windows.updateViewLayout(frame, place) } }
 
+    private val sound = app.getSystemService(AudioManager::class.java)
+    private val recordings = object : AudioManager.AudioRecordingCallback() { override fun onRecordingConfigChanged(all: List<AudioRecordingConfiguration>) = films(all) }
+    private var filming = films(sound.activeRecordingConfigurations, tell = false)
+    /** Where the text stood when a recording started it, and when that was. */
+    private var began = 0
+    private var beganAt = 0L
+    private val withFilm = Runnable {
+        if (!filming || reader.running || counting > 0 || tuning) return@Runnable
+        if (reader.ended) reader.seek(0)
+        began = reader.place.toInt(); beganAt = SystemClock.elapsedRealtime()
+        told = true; played = true
+        reader.start(null)
+    }
+
+    /** A camera, a recorder or a live video. A call has the microphone too, and so do dictation and the assistant: no reading begins with those. */
+    private fun films(all: List<AudioRecordingConfiguration>, tell: Boolean = true): Boolean {
+        val now = all.any { it.clientAudioSource in FILMS }
+        if (!tell || now == filming) return now
+        filming = now
+        main.removeCallbacks(withFilm)
+        if (!library.options.floatWith) return now
+        // Some apps open the microphone for an instant to see whether they may: that is no recording yet.
+        if (now) main.postDelayed(withFilm, 400) else { count?.cancel(); counting = 0; reader.stop() }
+        return now
+    }
+
     private fun open(): Boolean {
         saved.performRestore(null)
         life.currentState = Lifecycle.State.CREATED
@@ -191,13 +221,15 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         return runCatching { windows.addView(frame, place) }.onSuccess {
             life.currentState = Lifecycle.State.RESUMED
             context.getSystemService(DisplayManager::class.java).registerDisplayListener(turned, main)
+            sound.registerAudioRecordingCallback(recordings, main)
         }.onFailure { Log.w(Listener.TAG, "no floating window", it) }.isSuccess
     }
 
     private fun shut() {
         reader.stop()
         context.getSystemService(DisplayManager::class.java).unregisterDisplayListener(turned)
-        main.removeCallbacks(look)
+        sound.unregisterAudioRecordingCallback(recordings)
+        main.removeCallbacks(look); main.removeCallbacks(withFilm)
         life.currentState = Lifecycle.State.DESTROYED
         runCatching { windows.removeViewImmediate(frame) }
     }
@@ -219,7 +251,14 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
 
         fun press() {
             tuning = false; told = true
-            if (going) { count?.cancel(); counting = 0; reader.stop(); return }
+            if (going) {
+                count?.cancel(); counting = 0; reader.stop()
+                // An app that opens the microphone before it films started the script too soon: held at once, it stands where it was.
+                if (beganAt > 0 && SystemClock.elapsedRealtime() - beganAt < 5000) reader.seek(began)
+                beganAt = 0
+                return
+            }
+            beganAt = 0
             // Whoever stopped half way goes on at once; a reading that begins leaves time to look into the lens.
             val begins = reader.ended || reader.place < 1f
             if (reader.ended) reader.seek(0)
@@ -238,7 +277,7 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
                     else {
                         PromptText(reader, o.copy(textSize = o.floatSize, mirror = false), Modifier.fillMaxSize().clickable(interactionSource = null, indication = null, role = Role.Button, onClickLabel = stringResource(if (going) R.string.pause else R.string.practice)) { press() }.padding(horizontal = 14.dp), 0.08f)
                         if (counting > 0) Box(Modifier.size(84.dp).clip(CircleShape).background(Color(0xCC000000)), Alignment.Center) { Text("$counting", Modifier.testTag("float-countdown"), fontSize = 52.sp, lineHeight = 56.sp, fontWeight = FontWeight.Bold) }
-                        else if (!told) Text(stringResource(R.string.float_tip), Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Blue).padding(horizontal = 12.dp, vertical = 8.dp), color = Color(0xFF00102B), fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
+                        else if (!told) Text(stringResource(if (o.floatWith) R.string.float_tip_with else R.string.float_tip), Modifier.testTag("float-tip").align(Alignment.BottomCenter).fillMaxWidth().background(Blue).padding(horizontal = 12.dp, vertical = 8.dp), color = Color(0xFF00102B), fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center)
                     }
                 }
                 Bar(going, ::press)
@@ -280,6 +319,7 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
             Slider(o.floatSize.toFloat(), { v -> library.change { it.copy(floatSize = v.roundToInt()) } }, Modifier.testTag("float-size"), valueRange = 14f..56f)
             Label(stringResource(R.string.see_through), "${o.floatSee}%")
             Slider(o.floatSee.toFloat(), { v -> library.change { it.copy(floatSee = v.roundToInt()) } }, Modifier.testTag("float-see"), valueRange = 0f..90f)
+            Choice(stringResource(R.string.float_with), stringResource(R.string.float_with_note), tag = "float-with") { Switch(o.floatWith, { v -> library.change { it.copy(floatWith = v) } }) }
             Choice(stringResource(R.string.countdown)) { Switch(o.countdown, { v -> library.change { it.copy(countdown = v) } }) }
             Choice(stringResource(R.string.scripts), onClick = {
                 val app = context.applicationContext
@@ -295,6 +335,7 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         private const val LEAST_HIGH = 116
         /** Seconds the text runs before an opening counts as used: a look at it is free. */
         private const val COUNTS_AFTER = 10
+        private val FILMS = setOf(AudioSource.DEFAULT, AudioSource.MIC, AudioSource.CAMCORDER, AudioSource.UNPROCESSED, AudioSource.VOICE_PERFORMANCE)
 
         var open: Floating? by mutableStateOf(null)
             private set
