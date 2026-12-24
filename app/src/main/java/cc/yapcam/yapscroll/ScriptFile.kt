@@ -16,7 +16,9 @@ object ScriptFile {
     class Read(val title: String, val text: String)
 
     fun read(resolver: ContentResolver, uri: Uri): Read? = runCatching {
-        val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } ?: ""
+        // Not every app tells the file's name; then the address may end with it.
+        val name = runCatching { resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } }.getOrNull()
+            ?: uri.lastPathSegment?.substringAfterLast('/')?.takeIf { '.' in it } ?: ""
         val text = resolver.openInputStream(uri)?.use { textOf(it) } ?: return null
         if (text.isBlank()) null else Read(name.substringBeforeLast('.').trim(), text.take(LONGEST))
     }.getOrNull()
