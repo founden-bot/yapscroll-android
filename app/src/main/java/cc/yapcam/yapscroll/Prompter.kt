@@ -1,6 +1,5 @@
 package cc.yapcam.yapscroll
 
-import android.hardware.display.DisplayManager
 import android.view.Surface
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.union
@@ -84,6 +83,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -383,18 +383,11 @@ private enum class Lens { LEFT, RIGHT }
 private fun lensSide(): Lens? {
     val view = LocalView.current
     val context = LocalContext.current
+    val size = LocalConfiguration.current
     var turn by remember { mutableStateOf(view.display?.rotation ?: Surface.ROTATION_0) }
-    DisposableEffect(view) {
-        val displays = context.getSystemService(DisplayManager::class.java)
-        val listener = object : DisplayManager.DisplayListener {
-            override fun onDisplayAdded(id: Int) = Unit
-            override fun onDisplayRemoved(id: Int) = Unit
-            override fun onDisplayChanged(id: Int) { view.display?.let { if (it.displayId == id) turn = it.rotation } }
-        }
-        displays.registerDisplayListener(listener, null)
-        turn = view.display?.rotation ?: turn
-        onDispose { displays.unregisterDisplayListener(listener) }
-    }
+    val turns = remember(view) { Turns(context, { view.display }) { view.display?.let { turn = it.rotation } } }
+    DisposableEffect(turns) { turns.start(); onDispose { turns.stop() } }
+    LaunchedEffect(turns, size) { turns.turned() }
     return when (turn) { Surface.ROTATION_90 -> Lens.LEFT; Surface.ROTATION_270 -> Lens.RIGHT; else -> null }
 }
 

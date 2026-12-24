@@ -73,7 +73,8 @@ class Shop private constructor(context: Context) {
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(one)).build()) { _, answer -> main.post {
             answer.productDetailsList.forEach { found[it.productId] = it }
             answered++
-            plans = plansOf(found[PRO], found[LIFETIME])
+            // An answer without plans takes none away.
+            plansOf(found[PRO], found[LIFETIME]).let { if (it.isNotEmpty()) plans = it }
             unreachable = answered >= 2 && plans.isEmpty()
         } }
     }
