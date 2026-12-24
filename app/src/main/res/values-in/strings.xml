@@ -68,6 +68,7 @@
     <string name="preparing">Bersiap mendengarkan...</string>
     <string name="paced">Bergerak sesuai kecepatanmu saat kamu bicara</string>
     <string name="unreadable">File ini tidak bisa dibaca. Salin teksnya dan tempel di sini.</string>
+    <string name="link_lost">Naskah ini tidak bisa diambil. Periksa koneksimu. Tautan berhenti berfungsi setelah beberapa waktu. Kalau begitu, buat yang baru.</string>
     <string name="size">Ukuran teks</string>
     <string name="wpm">%1$d kata/menit</string>
     <string name="voice_language">Bahasa suara</string>

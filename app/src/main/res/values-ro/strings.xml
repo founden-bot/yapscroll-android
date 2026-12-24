@@ -68,6 +68,7 @@
     <string name="preparing">Se pregătește să asculte...</string>
     <string name="paced">Merge în ritmul tău cât timp vorbești</string>
     <string name="unreadable">Fișierul nu a putut fi citit. Copiază textul lui și lipește-l aici.</string>
+    <string name="link_lost">Textul nu a putut fi preluat. Verifică-ți conexiunea. Un link expiră după un timp. Creează atunci unul nou.</string>
     <string name="size">Mărimea textului</string>
     <string name="wpm">%1$d cuv./min</string>
     <string name="voice_language">Limba vocii</string>

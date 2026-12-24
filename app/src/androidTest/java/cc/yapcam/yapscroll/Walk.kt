@@ -285,6 +285,25 @@ class Walk {
         assertEquals("Shared words to read.", main { library.current!!.body })
     }
 
+    /** A script by its link, here one of the templates yapcam.cc has for everyone: under the lens at once, and opened again as it was left. */
+    @Test fun opensAScriptByItsLink() {
+        fun open(id: String) = context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("yapscroll://script?id=$id")).addCategory(Intent.CATEGORY_BROWSABLE).setPackage(context.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        fun until(what: String, there: () -> Boolean) { val began = SystemClock.elapsedRealtime(); while (!main(there)) { if (SystemClock.elapsedRealtime() - began > 40_000) { shot("link-missed"); error(what) }; SystemClock.sleep(100) } }
+        val id = "link-templateyoutubev"
+        open("templateyoutubev"); until("the template is here") { library.current?.id == id }
+        find("record"); shot("link")
+        val script = main { library.current!! }
+        assertEquals("Full YouTube video", script.title); assertTrue(script.body.startsWith("[The hook"))
+        val before = main { library.scripts.size }
+        main { library.put(script.copy(body = "Changed on this phone")); library.put(Script(title = "Another", body = "Another one")) }
+        open("templateyoutubev"); until("it is open again") { library.current?.id == id }
+        assertEquals("Changed on this phone", main { library.current!!.body }); assertEquals(before + 1, main { library.scripts.size })
+        // One that is gone changes nothing here.
+        open("nosuchscript1"); SystemClock.sleep(6000); find("record"); shot("link-gone")
+        assertEquals(id, main { library.current!!.id }); assertEquals(before + 1, main { library.scripts.size })
+        assertEquals(null, ScriptLink.read("{\"title\":null,\"script\":\" \"}")); assertEquals("", ScriptLink.read("{\"title\":null,\"script\":\"Words\"}")!!.title)
+    }
+
     /** A phone held sideways has its lens at the short side: the script stands beside it, whichever way the phone is turned. */
     @Test fun keepsTheTextBesideTheLens() {
         try {

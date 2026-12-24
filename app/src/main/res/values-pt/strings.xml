@@ -68,6 +68,7 @@
     <string name="preparing">Preparando para ouvir...</string>
     <string name="paced">Anda na sua velocidade enquanto você fala</string>
     <string name="unreadable">Não foi possível ler este arquivo. Copie o texto e cole aqui.</string>
+    <string name="link_lost">Não foi possível carregar este roteiro. Verifique sua conexão. Um link expira depois de um tempo. Nesse caso, crie outro.</string>
     <string name="size">Tamanho do texto</string>
     <string name="wpm">%1$d ppm</string>
     <string name="voice_language">Idioma da voz</string>

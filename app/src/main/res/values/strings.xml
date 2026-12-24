@@ -70,6 +70,7 @@
     <string name="preparing">Getting ready to listen...</string>
     <string name="paced">Moving at your speed while you speak</string>
     <string name="unreadable">This file could not be read. Copy its text and paste it here.</string>
+    <string name="link_lost">This script could not be fetched. Check your connection. A link stops working after a while; then make a new one.</string>
     <string name="size">Text size</string>
     <string name="wpm">%1$d wpm</string>
     <string name="voice_language">Voice language</string>

@@ -68,6 +68,7 @@
     <string name="preparing">กำลังเตรียมฟัง...</string>
     <string name="paced">เลื่อนตามความเร็วของคุณขณะพูด</string>
     <string name="unreadable">อ่านไฟล์นี้ไม่ได้ คัดลอกข้อความแล้ววางที่นี่</string>
+    <string name="link_lost">ดึงสคริปต์นี้ไม่ได้ โปรดตรวจสอบการเชื่อมต่อ ลิงก์จะหมดอายุหลังจากผ่านไประยะหนึ่ง หากหมดอายุแล้วให้สร้างลิงก์ใหม่</string>
     <string name="size">ขนาดตัวอักษร</string>
     <string name="wpm">%1$d คำ/นาที</string>
     <string name="voice_language">ภาษาของเสียง</string>

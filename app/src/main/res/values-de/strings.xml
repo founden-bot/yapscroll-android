@@ -68,6 +68,7 @@
     <string name="preparing">Gleich geht es los...</string>
     <string name="paced">Läuft in deinem Tempo, solange du sprichst</string>
     <string name="unreadable">Diese Datei ließ sich nicht lesen. Kopiere ihren Text und füge ihn hier ein.</string>
+    <string name="link_lost">Dieses Skript konnte nicht geladen werden. Prüfe deine Verbindung. Ein Link gilt nur eine Zeit lang, erstelle danach einen neuen.</string>
     <string name="size">Textgröße</string>
     <string name="wpm">%1$d W/min</string>
     <string name="voice_language">Sprache der Stimme</string>

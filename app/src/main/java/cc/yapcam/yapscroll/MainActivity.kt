@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.lifecycleScope
+import com.android.installreferrer.api.InstallReferrerClient
+import com.android.installreferrer.api.InstallReferrerStateListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -46,7 +48,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Follower.simplified = simplify
         enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0))
-        if (savedInstanceState == null) take(intent)
+        if (savedInstanceState == null) { if (Library.of(this).fresh && ScriptLink.idOf(intent.data ?: Uri.EMPTY) == null) fromInstall(); take(intent) }
         setContent {
             YapTheme {
                 Box(Modifier.fillMaxSize().background(Ground).semantics { testTagsAsResourceId = true }) {
@@ -105,7 +107,7 @@ class MainActivity : ComponentActivity() {
             val words = i.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
             @Suppress("DEPRECATION") val file = i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
             if (file != null) openFile(file) else if (!words.isNullOrBlank()) page = Page.Edit(Script(title = i.getStringExtra(Intent.EXTRA_SUBJECT) ?: "", body = words.take(ScriptFile.LONGEST)))
-        } else if (i.action == Intent.ACTION_VIEW) i.data?.let { openFile(it) }
+        } else if (i.action == Intent.ACTION_VIEW) i.data?.let { at -> val id = ScriptLink.idOf(at); if (id != null) openLink(id) else openFile(at) }
         else if (i.action == SCRIPTS) { Floating.close(); page = Page.Scripts }
     }
 
@@ -119,6 +121,36 @@ class MainActivity : ComponentActivity() {
             opening = null
             if (read == null) Toast.makeText(this@MainActivity, R.string.unreadable, Toast.LENGTH_LONG).show()
             else page = Page.Edit(Script(title = read.title, body = read.text))
+        }
+    }
+
+    /** A script from yapcam.cc, put under the lens at once. One that was opened here before is there as it was left, with what was changed in it. */
+    private fun openLink(id: String, asked: Boolean = true) {
+        val library = Library.of(this)
+        val own = "link-$id"
+        fun show(script: Script) { library.put(script); page = Page.Prompter }
+        library.scripts.firstOrNull { it.id == own }?.let { return show(it) }
+        opening?.cancel()
+        opening = lifecycleScope.launch {
+            val read = runInterruptible(Dispatchers.IO) { ScriptLink.fetch(id) }
+            opening = null
+            if (read != null) show(Script(id = own, title = read.title.ifEmpty { read.text.lineSequence().first().take(48) }, body = read.text))
+            else if (asked) Toast.makeText(this@MainActivity, R.string.link_lost, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    /** Whoever came to Google Play from their script on yapcam.cc finds it here at the first start: Google Play passes its id on. */
+    private fun fromInstall() {
+        val play = InstallReferrerClient.newBuilder(this).build()
+        runCatching {
+            play.startConnection(object : InstallReferrerStateListener {
+                override fun onInstallReferrerSetupFinished(code: Int) {
+                    val id = if (code == InstallReferrerClient.InstallReferrerResponse.OK) runCatching { ScriptLink.idIn(play.installReferrer.installReferrer) }.getOrNull() else null
+                    runCatching { play.endConnection() }
+                    if (id != null && !isFinishing && !isDestroyed) openLink(id, asked = false)
+                }
+                override fun onInstallReferrerServiceDisconnected() {}
+            })
         }
     }
 

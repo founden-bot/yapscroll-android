@@ -68,6 +68,7 @@
     <string name="preparing">Bijna klaar om te luisteren...</string>
     <string name="paced">Loopt op jouw snelheid zolang je praat</string>
     <string name="unreadable">Dit bestand kon niet worden gelezen. Kopieer de tekst en plak die hier.</string>
+    <string name="link_lost">Dit script kon niet worden opgehaald. Controleer je verbinding. Een link werkt na een tijdje niet meer. Maak er dan een nieuwe.</string>
     <string name="size">Tekstgrootte</string>
     <string name="wpm">%1$d w/min</string>
     <string name="voice_language">Taal van je stem</string>

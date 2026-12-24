@@ -68,6 +68,7 @@
     <string name="preparing">Готовлюсь слушать...</string>
     <string name="paced">Идёт в вашем темпе, пока вы говорите</string>
     <string name="unreadable">Этот файл не удалось прочитать. Скопируйте его текст и вставьте сюда.</string>
+    <string name="link_lost">Не удалось загрузить этот текст. Проверьте подключение. Ссылка действует ограниченное время. Если срок истёк, создайте новую.</string>
     <string name="size">Размер текста</string>
     <string name="wpm">%1$d сл./мин</string>
     <string name="voice_language">Язык голоса</string>

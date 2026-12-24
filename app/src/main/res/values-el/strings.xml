@@ -68,6 +68,7 @@
     <string name="preparing">Ετοιμάζεται να ακούσει...</string>
     <string name="paced">Κινείται στον ρυθμό σας όσο μιλάτε</string>
     <string name="unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου. Αντιγράψτε το κείμενό του και επικολλήστε το εδώ.</string>
+    <string name="link_lost">Δεν ήταν δυνατή η λήψη του κειμένου. Ελέγξτε τη σύνδεσή σας. Ένας σύνδεσμος παύει να ισχύει μετά από καιρό. Τότε φτιάξτε νέο.</string>
     <string name="size">Μέγεθος κειμένου</string>
     <string name="wpm">%1$d λέξεις/λεπτό</string>
     <string name="voice_language">Γλώσσα ομιλίας</string>

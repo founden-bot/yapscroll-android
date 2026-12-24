@@ -68,6 +68,7 @@
     <string name="preparing">正在準備聆聽...</string>
     <string name="paced">在你說話時以設定的速度移動</string>
     <string name="unreadable">無法讀取這個檔案。請複製其中的文字並貼到這裡。</string>
+    <string name="link_lost">無法取得這份稿子。請檢查網路連線。連結在一段時間後會失效，屆時請重新建立。</string>
     <string name="size">文字大小</string>
     <string name="wpm">%1$d 詞/分</string>
     <string name="voice_language">說話的語言</string>

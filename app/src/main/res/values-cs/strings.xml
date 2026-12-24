@@ -68,6 +68,7 @@
     <string name="preparing">Připravuji se poslouchat...</string>
     <string name="paced">Posouvá se vaším tempem, když mluvíte</string>
     <string name="unreadable">Tento soubor nelze přečíst. Zkopírujte jeho text a vložte ho sem.</string>
+    <string name="link_lost">Tento text se nepodařilo načíst. Zkontrolujte připojení. Odkaz po čase přestane fungovat, pak vytvořte nový.</string>
     <string name="size">Velikost textu</string>
     <string name="wpm">%1$d sl./min</string>
     <string name="voice_language">Jazyk hlasu</string>

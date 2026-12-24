@@ -68,6 +68,7 @@
     <string name="preparing">الاستعداد للاستماع...</string>
     <string name="paced">يتحرك بسرعتك أثناء كلامك</string>
     <string name="unreadable">تعذرت قراءة هذا الملف. انسخ نصه والصقه هنا.</string>
+    <string name="link_lost">تعذر جلب هذا النص. تحقق من اتصالك. يتوقف الرابط عن العمل بعد مدة، وعندها أنشئ رابطًا جديدًا.</string>
     <string name="size">حجم النص</string>
     <string name="wpm">%1$d كلمة/دقيقة</string>
     <string name="voice_language">لغة الصوت</string>

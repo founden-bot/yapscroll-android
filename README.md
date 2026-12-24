@@ -8,7 +8,7 @@ Kotlin and Jetpack Compose, Android 10 and later. By the makers of [YapCam](http
 - **Camera** (`Prompter.kt`): CameraX. Videos go to Movies/YapScroll.
 - **Over other apps** (`Floating.kt`): the script in a small window over the app the person films in, moved by the clock alone, since Android gives the microphone to the app that records. It starts and stops with that app's recording, which Android tells of without a permission. No service: Android keeps an app alive while its window is on the screen.
 - **Remotes** (`Key.kt`): the volume buttons, a Bluetooth selfie remote, a clicker, a foot pedal or a keyboard start a take and move the script.
-- **Scripts** (`Library.kt`, `ScriptFile.kt`): kept on the phone. Opens Word, PowerPoint (speaker notes), OpenDocument, RTF and text files.
+- **Scripts** (`Library.kt`, `ScriptFile.kt`, `ScriptLink.kt`): kept on the phone. Opens Word, PowerPoint (speaker notes), OpenDocument, RTF and text files, and scripts from yapcam.cc by their link (`yapscroll://script?id=`), also the one whose page someone installed the app from.
 - **Paying** (`Shop.kt`): Google Play Billing only.
 - **Build and test**: the `build` workflow runs the rules, builds the app and uses it on emulators with a recorded voice in place of the microphone (`Walk.kt`). Nothing is signed there.
 - **Google Play page** (`store/`): `listing/` holds its texts, one file per language; `listing.py` checks and joins them, `play.py` reads what people type there and where the app stands, `package.py` puts a release together, `publish.py` sends it to Google Play and reads back what is there (a service account that may do this for this app alone; its key is only on the Mac that releases).

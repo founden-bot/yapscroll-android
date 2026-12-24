@@ -68,6 +68,7 @@
     <string name="preparing">Gör sig redo att lyssna...</string>
     <string name="paced">Går i din hastighet medan du talar</string>
     <string name="unreadable">Filen gick inte att läsa. Kopiera texten och klistra in den här.</string>
+    <string name="link_lost">Manuset gick inte att hämta. Kontrollera anslutningen. En länk slutar fungera efter ett tag. Skapa då en ny.</string>
     <string name="size">Textstorlek</string>
     <string name="wpm">%1$d ord/min</string>
     <string name="voice_language">Röstens språk</string>

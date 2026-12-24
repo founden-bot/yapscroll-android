@@ -68,6 +68,7 @@
     <string name="preparing">Gør klar til at lytte...</string>
     <string name="paced">Følger din hastighed, mens du taler</string>
     <string name="unreadable">Filen kunne ikke læses. Kopiér teksten, og indsæt den her.</string>
+    <string name="link_lost">Manuskriptet kunne ikke hentes. Tjek din forbindelse. Et link holder op med at virke efter et stykke tid. Lav så et nyt.</string>
     <string name="size">Tekststørrelse</string>
     <string name="wpm">%1$d ord/min</string>
     <string name="voice_language">Stemmens sprog</string>

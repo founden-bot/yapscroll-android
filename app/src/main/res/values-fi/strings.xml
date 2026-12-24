@@ -68,6 +68,7 @@
     <string name="preparing">Valmistaudutaan kuuntelemaan...</string>
     <string name="paced">Liikkuu omaan tahtiisi, kun puhut</string>
     <string name="unreadable">Tiedostoa ei voitu lukea. Kopioi sen teksti ja liitä se tähän.</string>
+    <string name="link_lost">Tekstiä ei voitu hakea. Tarkista verkkoyhteys. Linkki lakkaa toimimasta jonkin ajan kuluttua. Tee silloin uusi.</string>
     <string name="size">Tekstin koko</string>
     <string name="wpm">%1$d sanaa/min</string>
     <string name="voice_language">Puheen kieli</string>

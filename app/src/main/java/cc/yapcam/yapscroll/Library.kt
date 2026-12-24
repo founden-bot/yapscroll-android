@@ -41,6 +41,9 @@ class Library private constructor(private val context: Context) {
         private set
     var offered = false
         private set
+    /** This is the app's first start on this phone. */
+    var fresh = false
+        private set
 
     init {
         val saved = runCatching { JSONObject(file.readText()) }.getOrNull()
@@ -55,6 +58,7 @@ class Library private constructor(private val context: Context) {
             pro = saved.optBoolean("pro"); takes = saved.optInt("takes"); floats = saved.optInt("floats"); week = saved.optString("week")
             finishedTakes = saved.optInt("finishedTakes"); offered = saved.optBoolean("offered")
         } else {
+            fresh = true
             // A first open shows a short script that explains itself as it is read.
             val first = Script(title = context.getString(R.string.starter_title), body = context.getString(R.string.starter_body))
             scripts = listOf(first)

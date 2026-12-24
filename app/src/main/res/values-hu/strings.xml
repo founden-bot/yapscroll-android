@@ -68,6 +68,7 @@
     <string name="preparing">Felkészülés a figyelésre...</string>
     <string name="paced">A te tempódban halad, amíg beszélsz</string>
     <string name="unreadable">Ezt a fájlt nem sikerült beolvasni. Másold ki a szövegét, és illeszd be ide.</string>
+    <string name="link_lost">Ezt a szöveget nem sikerült letölteni. Ellenőrizd a kapcsolatot. A link egy idő után lejár, ilyenkor készíts újat.</string>
     <string name="size">Betűméret</string>
     <string name="wpm">%1$d szó/perc</string>
     <string name="voice_language">A beszéd nyelve</string>

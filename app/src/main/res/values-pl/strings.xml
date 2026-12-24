@@ -68,6 +68,7 @@
     <string name="preparing">Przygotowuję się do słuchania...</string>
     <string name="paced">Przesuwa się w Twoim tempie, gdy mówisz</string>
     <string name="unreadable">Nie udało się odczytać tego pliku. Skopiuj tekst i wklej go tutaj.</string>
+    <string name="link_lost">Nie udało się pobrać tego tekstu. Sprawdź połączenie. Link po pewnym czasie przestaje działać. Utwórz wtedy nowy.</string>
     <string name="size">Rozmiar tekstu</string>
     <string name="wpm">%1$d sł./min</string>
     <string name="voice_language">Język głosu</string>

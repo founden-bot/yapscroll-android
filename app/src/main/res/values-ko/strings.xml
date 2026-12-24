@@ -68,6 +68,7 @@
     <string name="preparing">들을 준비를 하는 중...</string>
     <string name="paced">말하는 동안 정해진 속도로 움직입니다</string>
     <string name="unreadable">이 파일을 읽을 수 없습니다. 텍스트를 복사해서 여기에 붙여 넣으세요.</string>
+    <string name="link_lost">이 대본을 가져올 수 없습니다. 연결 상태를 확인하세요. 링크는 일정 기간이 지나면 만료됩니다. 그때는 새로 만들어 주세요.</string>
     <string name="size">글자 크기</string>
     <string name="wpm">%1$d단어/분</string>
     <string name="voice_language">말하는 언어</string>

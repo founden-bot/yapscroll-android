@@ -68,6 +68,7 @@
     <string name="preparing">מתכונן להאזין...</string>
     <string name="paced">זז בקצב שלך בזמן הדיבור</string>
     <string name="unreadable">לא ניתן לקרוא את הקובץ. אפשר להעתיק את הטקסט ולהדביק כאן.</string>
+    <string name="link_lost">לא ניתן היה להביא את הטקסט. כדאי לבדוק את החיבור. קישור מפסיק לעבוד אחרי זמן מה, ואז צריך ליצור חדש.</string>
     <string name="size">גודל הטקסט</string>
     <string name="wpm">%1$d מילים לדקה</string>
     <string name="voice_language">שפת הקול</string>

@@ -49,6 +49,7 @@ dependencies {
     implementation("androidx.camera:camera-view:1.7.0")
     implementation("com.android.billingclient:billing:9.2.1")
     implementation("com.google.android.play:review:2.0.2")
+    implementation("com.android.installreferrer:installreferrer:2.2")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

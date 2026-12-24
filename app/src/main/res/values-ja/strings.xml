@@ -68,6 +68,7 @@
     <string name="preparing">聞き取りの準備をしています...</string>
     <string name="paced">話している間、設定した速さで進みます</string>
     <string name="unreadable">このファイルを読み取れませんでした。文章をコピーしてここに貼り付けてください。</string>
+    <string name="link_lost">この台本を取得できませんでした。接続を確認してください。リンクには期限があります。切れている場合は新しく作成してください。</string>
     <string name="size">文字の大きさ</string>
     <string name="wpm">%1$d語/分</string>
     <string name="voice_language">話す言語</string>

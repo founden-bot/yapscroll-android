@@ -68,6 +68,7 @@
     <string name="preparing">Dinlemeye hazırlanıyor...</string>
     <string name="paced">Sen konuştukça senin hızında ilerliyor</string>
     <string name="unreadable">Bu dosya okunamadı. Metnini kopyalayıp buraya yapıştır.</string>
+    <string name="link_lost">Bu metin alınamadı. Bağlantını kontrol et. Bağlantı adresi bir süre sonra geçersiz olur. O zaman yenisini oluştur.</string>
     <string name="size">Metin boyutu</string>
     <string name="wpm">%1$d söz/dk</string>
     <string name="voice_language">Konuşma dili</string>

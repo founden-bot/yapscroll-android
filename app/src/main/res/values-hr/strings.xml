@@ -68,6 +68,7 @@
     <string name="preparing">Pripremam se za slušanje...</string>
     <string name="paced">Kreće se vašim tempom dok govorite</string>
     <string name="unreadable">Datoteku nije moguće pročitati. Kopirajte njezin tekst i zalijepite ga ovdje.</string>
+    <string name="link_lost">Tekst nije bilo moguće dohvatiti. Provjerite vezu. Poveznica nakon nekog vremena prestaje vrijediti. Tada izradite novu.</string>
     <string name="size">Veličina teksta</string>
     <string name="wpm">%1$d rij./min</string>
     <string name="voice_language">Jezik govora</string>

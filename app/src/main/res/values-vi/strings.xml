@@ -68,6 +68,7 @@
     <string name="preparing">Đang chuẩn bị nghe...</string>
     <string name="paced">Chạy theo tốc độ của bạn khi bạn nói</string>
     <string name="unreadable">Không đọc được tệp này. Hãy sao chép nội dung và dán vào đây.</string>
+    <string name="link_lost">Không tải được kịch bản này. Hãy kiểm tra kết nối. Liên kết sẽ hết hạn sau một thời gian. Khi đó hãy tạo liên kết mới.</string>
     <string name="size">Cỡ chữ</string>
     <string name="wpm">%1$d từ/phút</string>
     <string name="voice_language">Ngôn ngữ nói</string>
