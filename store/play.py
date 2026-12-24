@@ -6,7 +6,7 @@ came to 420 a minute and took room on the Mac's router from every other company 
 
     python3 store/play.py rank <country> <language> "<search>" ...      our place, and who stands above it
     python3 store/play.py suggest <country> <language> "<start>" ...    what people type
-    python3 store/play.py app <package> ...                             title, first day, installs, installs a day
+    python3 store/play.py app <package> ...                             title, version, first day, installs, installs a day
 """
 import datetime, html, http.client, json, queue, re, sys, threading, time, urllib.parse
 
@@ -74,16 +74,17 @@ def suggest(line, q):
 
 
 def app(line, package):
-    """The public page of an app: title, first day, installs, installs a day since then. None when it has no page."""
+    """The public page of an app: title, version, first day, installs, installs a day since then. None when it has no page."""
     status, page = line.ask("GET", f"/store/apps/details?id={package}&hl=en&gl=US")
     if status != 200: return None
     title = re.search(r"<title[^>]*>(.*?) - Apps on Google Play", page)
     # The page holds the first day and the last update; the first day is the earlier one.
     days = [datetime.datetime.strptime(d, "%b %d, %Y").date() for d in re.findall(r'\["(\w{3} \d{1,2}, \d{4})",\[\d+', page)]
     count = re.search(r'\["[\d,]+\+",(\d+),(\d+),"[^"]*"\]', page)
+    version = re.search(r'\[\[\["(\d[^"]*)"\]\]', page)  # none for an app whose version differs by phone
     first = min(days) if days else None; installs = int(count.group(2)) if count else None
     rate = round(installs / max((datetime.date.today() - first).days, 1), 1) if first and installs is not None else None
-    return {"package": package, "title": html.unescape(title.group(1)) if title else package, "first": first and first.isoformat(), "installs": installs, "a_day": rate, "ads": "Contains ads" in page}
+    return {"package": package, "title": html.unescape(title.group(1)) if title else package, "version": version and version.group(1), "first": first and first.isoformat(), "installs": installs, "a_day": rate, "ads": "Contains ads" in page}
 
 
 def main():
