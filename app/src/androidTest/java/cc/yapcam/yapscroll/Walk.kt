@@ -248,7 +248,7 @@ class Walk {
         say("$words words, ${body.length} characters")
         find("edit").click()
         find("body", 30_000).click(); SystemClock.sleep(2000)
-        shell("input text quokka"); SystemClock.sleep(3000); shot("long-edit")
+        shell("input text quokka"); until("what is typed shows", 30) { "quokka" in find("body").text }; SystemClock.sleep(1000); shot("long-edit")
         assertNotNull("the count of words", device.findObject(By.textContains(java.text.NumberFormat.getInstance().format(words))))
         away()
         until("what was typed is kept", 10) { library.current!!.body.let { "quokka" in it && it.length == body.length + 6 } }
