@@ -44,15 +44,8 @@ class Pictures {
             override fun read(into: ShortArray): Int { Thread.sleep(into.size / 16L); for (i in into.indices) into[i] = if (hears) 0 else dice.nextInt(9000).toShort(); return into.size }
             override fun close() = Unit
         } }
-        // The presenter sits lower than in the footage, so the script lies above the eyes; what is left open above is under the script.
         val film = test.context.assets.open("presenter.jpg").use(BitmapFactory::decodeStream)
-        val stage = Bitmap.createBitmap(film.width, film.height, Bitmap.Config.ARGB_8888).also { b ->
-            val down = film.height * 0.2f; val c = Canvas(b); val smooth = Paint(Paint.FILTER_BITMAP_FLAG)
-            // Upside down, so its lowest row is the photo's own first row and no edge shows between the two.
-            c.save(); c.scale(1f, -1f, 0f, (down + 1) / 2)
-            c.drawBitmap(film, android.graphics.Rect(0, 0, film.width, 40), RectF(0f, 0f, film.width.toFloat(), down + 1), smooth); c.restore()
-            c.drawBitmap(film, 0f, down, smooth)
-        }
+        val stage = Bitmap.createBitmap(film.width, film.height, Bitmap.Config.ARGB_8888).also { OtherApp.presenter(Canvas(it), film, film.width.toFloat(), film.height.toFloat()) }
         val library = Library.of(context)
         val tablet = Library.tablet(context)
         val starter = library.current!!
