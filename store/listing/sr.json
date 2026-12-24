@@ -1,0 +1,10 @@
+{
+ "title": "Glasovni lebdeći teleprompter",
+ "shortDescription": "Besplatan teleprompter za video: tekst prati glas ili lebdi iznad aplikacija",
+ "fullDescription": "Teleprompter za video koji radi na dva načina: tekst je odmah ispod kamere i prati tvoj glas ili lebdi u prozoru iznad bilo koje aplikacije kojom snimaš. Počinješ besplatno, bez reklama, bez naloga i bez vodenog žiga.\n\nLEBDEĆI TELEPROMPTER IZNAD SVAKE APLIKACIJE\nTekst stoji iznad kamere, društvene mreže, prenosa uživo ili video-poziva. Pokreni tamo snimanje i tekst kreće sam. Zaustaviš snimanje, a stane i on. Veličinu, providnost i stalnu brzinu biraš ti.\n\nTEKST KOJI IDE UZ TVOJ GLAS\nSnimaj u samom YapScroll-u, prednjom ili zadnjom kamerom. Tekst je uvek uz objektiv i nikad ne ulazi u video. Na srpskom se pomera tvojim tempom dok govoriš i čeka kad zastaneš. Na 18 jezika, među njima engleskom, nemačkom, francuskom i ruskom, prati svaku reč i pronađe te i kad preskočiš red.\n\nTVOJ TEKST\nNapiši ga, nalepi ili otvori Word, PowerPoint, OpenDocument, RTF ili običan tekstualni fajl. Snimanje pokrećeš i tasterom za jačinu zvuka, Bluetooth daljinskim, pedalom ili tastaturom.\n\nRADI BEZ INTERNETA\nGlas se prepoznaje na samom telefonu i ništa se nikuda ne šalje. Fajlovi za govor preuzimaju se samo jednom.\n\nBESPLATNO ILI BEZ OGRANIČENJA\nVežbanje i snimanje stalnom brzinom su besplatni koliko god puta želiš. Svake nedelje besplatna su i tri snimka uz „Follow voice” i tri lebdeća teksta. YapScroll Pro uklanja oba ograničenja: mesečno, godišnje sa besplatnom prvom nedeljom ili jednim plaćanjem zauvek.\n\nDugmići u aplikaciji su na engleskom, a tekst može da bude na bilo kom jeziku.",
+ "updateNotes": "Novo: lebdeći tekst kreće sam kad počneš da snimaš u drugoj aplikaciji i staje zajedno sa snimanjem. Snimanjem i tekstom sada upravljaš i Bluetooth daljinskim, pedalom, tastaturom i tasterima za jačinu zvuka.",
+ "product": {
+  "title": "YapScroll Pro",
+  "description": "„Follow voice” i lebdeći tekstovi bez nedeljnog ograničenja."
+ }
+}

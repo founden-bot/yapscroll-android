@@ -33,7 +33,8 @@ jobs:
           docker run -d --privileged --name phone -p 5555:5555 redroid/redroid:${{ matrix.android }}-latest \
             androidboot.redroid_width=540 androidboot.redroid_height=1200 androidboot.redroid_dpi=210 androidboot.redroid_gpu_mode=guest \
             androidboot.redroid_net_ndns=2 androidboot.redroid_net_dns1=8.8.8.8 androidboot.redroid_net_dns2=1.1.1.1
-          for i in $(seq 60); do adb connect localhost:5555 >/dev/null; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+          # Android 11 now and then stops while it starts: the container is started again.
+          for i in $(seq 60); do adb connect localhost:5555 >/dev/null; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; [ "$(docker inspect -f '{{.State.Running}}' phone)" = true ] || docker start phone >/dev/null; sleep 2; done
           docker exec phone sh -c 'grep -m3 -E "CPU part|Features|CPU arch" /proc/cpuinfo; ps -A | grep zygote'
           echo "PHONE $(adb shell getprop ro.build.version.release) $(adb shell getprop ro.product.cpu.abilist) after $((i*2)) s"
           adb shell 'settings put global hide_error_dialogs 1; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; wm dismiss-keyguard'
