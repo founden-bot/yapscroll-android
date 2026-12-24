@@ -11,7 +11,7 @@ Kotlin and Jetpack Compose, Android 10 and later. By the makers of [YapCam](http
 - **Scripts** (`Library.kt`, `ScriptFile.kt`): kept on the phone. Opens Word, PowerPoint (speaker notes), OpenDocument, RTF and text files.
 - **Paying** (`Shop.kt`): Google Play Billing only.
 - **Build and test**: the `build` workflow runs the rules, builds the app and uses it on emulators with a recorded voice in place of the microphone (`Walk.kt`). Nothing is signed there.
-- **Google Play page** (`store/`): `listing/` holds its texts, one file per language; `listing.py` checks and joins them, `play.py` reads what people type there and where the app stands, `package.py` puts a release together.
-- **Release**: raise `VERSION`, run `build`, sign the build's `app-release.aab` with the upload key (it exists only where releases are made) and hand it to Google Play.
+- **Google Play page** (`store/`): `listing/` holds its texts, one file per language; `listing.py` checks and joins them, `play.py` reads what people type there and where the app stands, `package.py` puts a release together, `publish.py` sends it to Google Play and reads back what is there (a service account that may do this for this app alone; its key is only on the Mac that releases).
+- **Release**: raise `VERSION`, run `build`, sign the build's `app-release.aab` with the upload key (it exists only where releases are made), then `publish.py release` tries it at Google Play and, with `--send`, releases it.
 
 What it is built with, and whose work that is: [NOTICE.md](NOTICE.md).
