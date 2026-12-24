@@ -186,8 +186,10 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
     private fun move() { runCatching { windows.updateViewLayout(frame, place) } }
 
     private val sound = app.getSystemService(AudioManager::class.java)
-    private val recordings = object : AudioManager.AudioRecordingCallback() { override fun onRecordingConfigChanged(all: List<AudioRecordingConfiguration>) = films(all) }
-    private var filming = films(sound.activeRecordingConfigurations, tell = false)
+    private val recordings = object : AudioManager.AudioRecordingCallback() {
+        override fun onRecordingConfigChanged(all: List<AudioRecordingConfiguration>) { filming(films(all)) }
+    }
+    private var filming = films(sound.activeRecordingConfigurations)
     /** Where the text stood when a recording started it, and when that was. */
     private var began = 0
     private var beganAt = 0L
@@ -199,16 +201,13 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         reader.start(null)
     }
 
-    /** A camera, a recorder or a live video. A call has the microphone too, and so do dictation and the assistant: no reading begins with those. */
-    private fun films(all: List<AudioRecordingConfiguration>, tell: Boolean = true): Boolean {
-        val now = all.any { it.clientAudioSource in FILMS }
-        if (!tell || now == filming) return now
+    private fun filming(now: Boolean) {
+        if (now == filming) return
         filming = now
         main.removeCallbacks(withFilm)
-        if (!library.options.floatWith) return now
+        if (!library.options.floatWith) return
         // Some apps open the microphone for an instant to see whether they may: that is no recording yet.
         if (now) main.postDelayed(withFilm, 400) else { count?.cancel(); counting = 0; reader.stop() }
-        return now
     }
 
     private fun open(): Boolean {
@@ -335,6 +334,8 @@ class Floating private constructor(app: Context, script: Script, from: Int) : Li
         private const val LEAST_HIGH = 116
         /** Seconds the text runs before an opening counts as used: a look at it is free. */
         private const val COUNTS_AFTER = 10
+        /** A camera, a recorder or a live video. A call has the microphone too, and so do dictation and the assistant: no reading begins with those. */
+        private fun films(all: List<AudioRecordingConfiguration>) = all.any { it.clientAudioSource in FILMS }
         private val FILMS = setOf(AudioSource.DEFAULT, AudioSource.MIC, AudioSource.CAMCORDER, AudioSource.UNPROCESSED, AudioSource.VOICE_PERFORMANCE)
 
         var open: Floating? by mutableStateOf(null)
