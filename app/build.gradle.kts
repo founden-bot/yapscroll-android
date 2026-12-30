@@ -37,6 +37,9 @@ android {
             getByName("test") { kotlin.directories.add("src/amazonTest/java") }
             // The build type's files are laid over the app's own: Amazon's receiver in the manifest, and the lines that name the store.
             for (type in listOf("debug", "release")) getByName(type) { res.directories.add("src/amazon/res"); manifest.srcFile("src/amazon/AndroidManifest.xml") }
+        } else {
+            getByName("test") { kotlin.directories.add("src/playTest/java") }
+            for (type in listOf("debug", "release")) getByName(type) { manifest.srcFile("src/play/AndroidManifest.xml") }
         }
     }
     compileOptions {
