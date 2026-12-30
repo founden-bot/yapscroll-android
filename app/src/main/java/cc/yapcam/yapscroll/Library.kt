@@ -31,8 +31,9 @@ class Library private constructor(private val context: Context) {
         private set
     var options by mutableStateOf(Options())
         private set
-    var pro by mutableStateOf(false)
-        private set
+    private var purchased by mutableStateOf(false)
+    private var reviewUnlocked by mutableStateOf(ReviewAccess.isUnlocked(context))
+    val pro: Boolean get() = purchased || reviewUnlocked
     /** Takes that followed the voice this week, openings of the window over other apps, and the Monday that week began. */
     private var takes by mutableStateOf(0)
     private var floats by mutableStateOf(0)
@@ -55,7 +56,7 @@ class Library private constructor(private val context: Context) {
                     o.optBoolean("front", d.front), o.optBoolean("countdown", d.countdown), o.optString("open").ifEmpty { null },
                     o.optInt("floatSize", d.floatSize), o.optInt("floatSee", d.floatSee), o.optInt("floatWide"), o.optInt("floatHigh"), o.optBoolean("floatWith", d.floatWith))
             }
-            pro = saved.optBoolean("pro"); takes = saved.optInt("takes"); floats = saved.optInt("floats"); week = saved.optString("week")
+            purchased = saved.optBoolean("pro"); takes = saved.optInt("takes"); floats = saved.optInt("floats"); week = saved.optString("week")
             finishedTakes = saved.optInt("finishedTakes"); offered = saved.optBoolean("offered")
         } else {
             fresh = true
@@ -79,7 +80,9 @@ class Library private constructor(private val context: Context) {
 
     fun change(what: (Options) -> Options) { options = what(options); save() }
 
-    fun own(isPro: Boolean) { if (pro != isPro) { pro = isPro; save() } }
+    fun own(isPro: Boolean) { if (purchased != isPro) { purchased = isPro; save() } }
+
+    fun grantReviewAccess() { ReviewAccess.setUnlocked(context, true); reviewUnlocked = true }
 
     private fun monday() = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).toString()
 
@@ -104,7 +107,7 @@ class Library private constructor(private val context: Context) {
         val out = JSONObject()
             .put("scripts", JSONArray(scripts.map { JSONObject().put("id", it.id).put("title", it.title).put("body", it.body).put("edited", it.edited).put("language", it.language ?: "") }))
             .put("options", options.run { JSONObject().put("voice", voice).put("wpm", wpm).put("textSize", textSize).put("mirror", mirror).put("camera", camera).put("front", front).put("countdown", countdown).put("open", open ?: "").put("floatSize", floatSize).put("floatSee", floatSee).put("floatWide", floatWide).put("floatHigh", floatHigh).put("floatWith", floatWith) })
-            .put("pro", pro).put("takes", takes).put("floats", floats).put("week", week).put("finishedTakes", finishedTakes).put("offered", offered)
+            .put("pro", purchased).put("takes", takes).put("floats", floats).put("week", week).put("finishedTakes", finishedTakes).put("offered", offered)
         val next = File(context.filesDir, "library.next")
         next.writeText(out.toString())
         next.renameTo(file)

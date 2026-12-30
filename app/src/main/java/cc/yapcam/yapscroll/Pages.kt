@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +56,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -282,11 +284,22 @@ fun ProPage(activity: MainActivity, why: MainActivity.Why) {
     val plans = shop.plans
     var chosen by remember { mutableStateOf(Shop.Period.YEAR) }
     val plan = plans.firstOrNull { it.period == chosen } ?: plans.firstOrNull()
+    var reviewTaps by remember { mutableIntStateOf(0) }
+    var reviewDialog by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shop.news = null; shop.open() }
     fun leave() { activity.page = MainActivity.Page.Prompter }
     val close: @Composable () -> Unit = { RoundIcon(R.drawable.ic_close, stringResource(R.string.close), Modifier.testTag("back"), ground = Color.Transparent, onClick = ::leave) }
     val what: @Composable () -> Unit = {
-        Text(when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro }, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold)
+        Text(
+            when { why == MainActivity.Why.FIRST_TAKE -> stringResource(R.string.saved); why == MainActivity.Why.FIRST_READ -> stringResource(R.string.that_was); else -> pro },
+            Modifier.testTag("pro-headline").clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                if (!library.pro) {
+                    reviewTaps++
+                    if (reviewTaps >= 5) { reviewTaps = 0; reviewDialog = true }
+                }
+            },
+            fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold,
+        )
         val trial = plans.firstOrNull { it.period == Shop.Period.YEAR }?.trialDays ?: 0
         Text(when {
             library.pro -> stringResource(R.string.yours)
@@ -341,6 +354,7 @@ fun ProPage(activity: MainActivity, why: MainActivity.Why) {
             Column(Modifier.widthIn(max = 520.dp).padding(horizontal = 22.dp, vertical = 12.dp), Arrangement.spacedBy(8.dp)) { buttons() }
         }
     }
+    if (reviewDialog) ReviewCodeDialog(onUnlocked = { library.grantReviewAccess() }, onDismiss = { reviewDialog = false })
 }
 
 @Composable
